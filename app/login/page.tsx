@@ -9,10 +9,10 @@ import OAuthButtons from '@/components/OAuthButtons';
 import { useI18n } from '@/components/I18nProvider';
 
 function sanitizeLocalRedirect(raw: string | null): string {
-  if (!raw) return '/dashboard';
+  if (!raw) return '/hesabim';
   const trimmed = raw.trim();
   if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.startsWith('/\\')) {
-    return '/dashboard';
+    return '/hesabim';
   }
   return trimmed;
 }

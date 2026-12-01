@@ -9,11 +9,9 @@ import {
 import { getUserProfile } from '@/lib/account-store';
 import {
   appendOrderMessage,
-  cleanupExpiredPendingShopierOrders,
   createOrderWithWelcomeMessage,
   generateSupportReferenceCode,
   getOrderWithMessages,
-  isPendingShopierOrderExpired,
   listOrdersForUser,
   type OrderMessageRecord,
   type OrderRecord,
@@ -40,22 +38,10 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const requestedRef = url.searchParams.get('ref')?.trim().toUpperCase() || '';
 
-  const [{ profile }, initialThreads] = await Promise.all([
+  const [{ profile }, threads] = await Promise.all([
     getUserProfile(session.user),
     listOrdersForUser(session.user.id),
   ]);
-
-  let threads = initialThreads;
-  if (threads.some((o) => isPendingShopierOrderExpired(o))) {
-    const cleaned = await cleanupExpiredPendingShopierOrders({
-      force: true,
-      candidateOrders: threads,
-      request,
-    });
-    if (cleaned.cancelledRefs.length > 0 || cleaned.promotedRefs.length > 0) {
-      threads = await listOrdersForUser(session.user.id);
-    }
-  }
 
   const targetRef =
     requestedRef && threads.some((t) => t.referenceCode === requestedRef)
@@ -197,8 +183,6 @@ export async function POST(request: Request) {
     title: cleanTopic,
     items: [],
     totalAmount: 0,
-    shopierProductId: null,
-    shopierCheckoutUrl: null,
     initialStatus: 'preparing',
   });
 

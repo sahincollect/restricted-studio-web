@@ -84,7 +84,7 @@ const TR_DOCS: Record<LegalDocSlug, LegalDocument> = {
         heading: '1. Gizlilik ve Veri Minimizasyonu İlkesi',
         paragraphs: [
           'Platformumuz yalnızca hizmetin çalışması için zorunlu olan verileri toplar. Katalog incelemek veya açık vitrin sayfalarını gezmek için hesap açmanız zorunlu değildir.',
-          'Sitemiz üzerinden doğrudan kredi kartı veya banka kartı numarası toplanmaz ya da saklanmaz; dijital sipariş tahsilatları PCI-DSS lisanslı Shopier ödeme altyapısı (sipariş referansına özel otomatik ilan) veya dış ödeme güvencesi sağlayan İtemsatış (itemsatis.com/p/saintstudio) üzerinden yürütülür.',
+          'Sitemiz üzerinden doğrudan kredi kartı veya banka kartı numarası toplanmaz ya da saklanmaz; tüm dijital sipariş tahsilatları yalnızca dış ödeme ve alıcı güvencesi sağlayan İtemsatış resmi mağazamız (itemsatis.com/p/saintstudio) üzerinden yürütülür.',
         ],
       },
       {
@@ -102,7 +102,7 @@ const TR_DOCS: Record<LegalDocSlug, LegalDocument> = {
       {
         heading: '3. Üçüncü Taraf Bağlantılar ve Dış Platformlar',
         paragraphs: [
-          'Shopier ödeme sayfaları, Google/Discord OAuth kimlik sağlayıcıları ve İtemsatış mağaza bağlantıları üzerinden yürütülen işlemlerde ilgili platformların kendi gizlilik ve güvenlik sözleşmeleri geçerlidir.',
+          'Google/Discord OAuth kimlik sağlayıcıları ve İtemsatış resmi mağaza bağlantıları üzerinden yürütülen işlemlerde ilgili platformların kendi gizlilik ve güvenlik sözleşmeleri geçerlidir.',
           'Performans izleme için kullanılan Vercel Analytics ve Vercel Speed Insights araçları bireysel kimlik profillemesi yapmadan teknik gecikme ve sayfa metriklerini ölçer.',
         ],
       },
@@ -211,28 +211,28 @@ const TR_DOCS: Record<LegalDocSlug, LegalDocument> = {
     eyebrow: 'SİPARİŞ AKIŞI, DİJİTAL TESLİMAT VE CAYMA İSTİSNALARI',
     title: 'Dijital Teslimat, İade ve Hizmet Koşulları',
     summary:
-      'Katalog paketleri, Shopier referanslı ödeme akışı, İtemsatış dijital lisansları ve özel web/bot geliştirme hizmetleri için teslimat süresini ve iade kurallarını açıklar.',
+      'Katalog paketleri, İtemsatış güvenceli ödeme akışı, GTA VI dijital kiralama ve özel web/bot geliştirme hizmetleri için teslimat süresini ve iade kurallarını açıklar.',
     updatedAt: LAST_UPDATED_LABEL.tr,
     sections: [
       {
         heading: '1. Ödeme ve Satın Alma Akışı',
         paragraphs: [
-          'restrictedstudio.shop sunucularında doğrudan kart bilgisi toplanmaz. Katalog ve Lisanslar sayfalarındaki Shopier ödeme seçeneğinde siparişinize özel benzersiz referans numarasıyla (RS-ORD-...) otomatik Shopier dijital ilanı açılır; dilerseniz İtemsatış resmi mağaza kanalından da işlem yapabilirsiniz.',
+          'restrictedstudio.shop sunucularında doğrudan kart bilgisi toplanmaz. Tüm katalog paketleri ve GTA VI kiralama işlemleri yalnızca resmi İtemsatış mağazamız (itemsatis.com/p/saintstudio) üzerinden güvenli alıcı korumasıyla gerçekleştirilir.',
           '/hizmetler/web-kurulum ve /hizmetler/discord-bot sayfaları bir ön teklif ve teknik talep formu niteliğindedir; ücret, süre ve kapsam yazılı mutabakat sağlanmadan işleme alınmaz.',
         ],
       },
       {
         heading: '2. Teslimat Süresi ve Yöntemi',
         paragraphs: [
-          'Ürünlerimiz ortalama 2 saat içerisinde, Hesabım (/hesabim) panelinizdeki kişiye özel 1-1 teslimat sohbet odası ve sabitlenen Teslimat Kasası (lisans anahtarı, kurulum paketi ve indirme bağlantısı) üzerinden teslim edilmektedir. Yoğunluk vb. durumlarda teslimat süresi 6 ila 24 saate uzayabilmektedir.',
+          'Ürünlerimiz ortalama 2 saat içerisinde, İtemsatış sipariş sohbeti veya Hesabım (/hesabim) panelinizdeki kişiye özel 1-1 teslimat sohbet odası ve sabitlenen Teslimat Kasası üzerinden teslim edilmektedir. Yoğunluk vb. durumlarda teslimat süresi 6 ila 24 saate uzayabilmektedir.',
           'Özel web sitesi kurulumu ve Discord bot geliştirme işlerinde teslim süresi proje kapsamına göre yazılı olarak kararlaştırılır (genellikle web projeleri 3–14 gün, Discord botları 2–7 gün).',
         ],
       },
       {
         heading: '3. İade ve Cayma Hakkı İstisnaları',
         paragraphs: [
-          '6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği Md. 15/1-(ğ) uyarınca elektronik ortamda anında ifa edilen gayri maddi mallar (dijital teknik inceleme scriptleri, indirilebilir arşiv paketleri, aktivasyon/lisans kodları) ile tüketicinin özel talepleri doğrultusunda hazırlanan özel yazılımlarda teslimat gerçekleştirildikten sonra cayma/iade hakkı uygulanmaz.',
-          'Bununla birlikte, teslim edilen dosya bozuksa, ilan açıklamasıyla uyuşmuyorsa veya aktivasyon kodu çalışmıyorsa 1-1 teslimat sohbetiniz üzerinden bildirdiğiniz anda ücretsiz telafi, değişim veya teknik düzeltme sağlanır; çözülemeyen teknik aksaklıklarda Shopier/İtemsatış iade prosedürü işletilir.',
+          '6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği Md. 15/1-(ğ) uyarınca elektronik ortamda anında ifa edilen gayri maddi mallar (dijital teknik inceleme scriptleri, indirilebilir arşiv paketleri, dijital erişim bilgileri) ile tüketicinin özel talepleri doğrultusunda hazırlanan özel yazılımlarda teslimat gerçekleştirildikten sonra cayma/iade hakkı uygulanmaz.',
+          'Bununla birlikte, teslim edilen dosya bozuksa veya ilan açıklamasıyla uyuşmuyorsa 1-1 teslimat sohbetiniz üzerinden bildirdiğiniz anda ücretsiz telafi, değişim veya teknik düzeltme sağlanır; çözülemeyen teknik aksaklıklarda İtemsatış iade prosedürü işletilir.',
         ],
       },
     ],
@@ -314,7 +314,7 @@ const EN_DOCS: Record<LegalDocSlug, LegalDocument> = {
         heading: '1. Privacy & Data Minimization Principle',
         paragraphs: [
           'Restricted Studio collects only data technically required for platform operation. Browsing public showcase pages and searching the catalog requires no user account.',
-          'We do not collect or store card or banking details directly on restrictedstudio.shop; digital checkouts execute via PCI-DSS licensed Shopier (auto-generated reference listing RS-ORD-...) or İtemsatış buyer escrow (itemsatis.com/p/saintstudio).',
+          'We do not collect or store card or banking details directly on restrictedstudio.shop; all digital checkouts execute exclusively via İtemsatış buyer escrow (itemsatis.com/p/saintstudio).',
         ],
       },
       {
@@ -332,7 +332,7 @@ const EN_DOCS: Record<LegalDocSlug, LegalDocument> = {
       {
         heading: '3. Third-Party Links & External Platforms',
         paragraphs: [
-          'Checkouts processed through Shopier or İtemsatış and identity logins via Google/Discord are governed by the respective provider’s privacy and security policies.',
+          'Checkouts processed through İtemsatış and identity logins via Google/Discord are governed by the respective provider’s privacy and security policies.',
           'Vercel Analytics and Vercel Speed Insights measure aggregate technical latency and web vitals without cross-site advertising cookies or individual identity profiling.',
         ],
       },
@@ -441,28 +441,28 @@ const EN_DOCS: Record<LegalDocSlug, LegalDocument> = {
     eyebrow: 'DIGITAL DELIVERY, ESCROW FLOW & REFUND RULES',
     title: 'Digital Delivery, Service & Refund Policy',
     summary:
-      'Explains Shopier reference-tracked checkout, İtemsatış escrow flow, 2-hour average digital delivery timelines, and statutory digital refund exceptions.',
+      'Explains İtemsatış escrow checkout flow, 2-hour average digital delivery timelines, and statutory digital refund exceptions.',
     updatedAt: LAST_UPDATED_LABEL.en,
     sections: [
       {
         heading: '1. Payment & Purchase Flow',
         paragraphs: [
-          'restrictedstudio.shop never stores raw payment cards. Selecting Shopier automatically generates a single-order tracked digital listing bound to a unique reference code (RS-ORD-...); customers may also pay via our official İtemsatış storefront.',
+          'restrictedstudio.shop never stores raw payment cards. All catalog packages and GTA VI access orders are processed exclusively via our official İtemsatış storefront (itemsatis.com/p/saintstudio) under buyer escrow protection.',
           'The /hizmetler/web-kurulum and /hizmetler/discord-bot pages act solely as technical scoping and quotation forms; no fee or project schedule takes effect without written confirmation.',
         ],
       },
       {
         heading: '2. Digital Delivery Terms & Turnaround SLA',
         paragraphs: [
-          'Our products are delivered within 2 hours on average via your private 1-on-1 delivery chat room and pinned Delivery Vault under My Account (/hesabim). Depending on order volume, delivery may extend to 6–24 hours.',
+          'Our products are delivered within 2 hours on average via İtemsatış order chat or your private 1-on-1 delivery chat room and pinned Delivery Vault under My Account (/hesabim). Depending on order volume, delivery may extend to 6–24 hours.',
           'Delivery timelines for custom web platforms (typically 3–14 days) and Discord bots (typically 2–7 days) are agreed in writing per project scope.',
         ],
       },
       {
         heading: '3. Digital Withdrawal Exceptions & Technical Remediation',
         paragraphs: [
-          'Pursuant to Turkish Consumer Protection Law No. 6502 and Distance Contracts Regulation Art. 15/1-(ğ), digital intangible goods delivered electronically with immediate performance (technical study scripts, downloadable archive bundles, activation/license keys) and bespoke software built to client specifications are non-refundable once delivered.',
-          'However, if any delivered archive is corrupted, fails to match its listing description, or an activation token does not function, free technical remediation, file replacement, or correction is provided promptly inside your 1-on-1 order chat—and where unresolvable, Shopier/İtemsatış refund procedures apply.',
+          'Pursuant to Turkish Consumer Protection Law No. 6502 and Distance Contracts Regulation Art. 15/1-(ğ), digital intangible goods delivered electronically with immediate performance (technical study scripts, downloadable archive bundles, digital access credentials) and bespoke software built to client specifications are non-refundable once delivered.',
+          'However, if any delivered archive is corrupted or fails to match its listing description, free technical remediation, file replacement, or correction is provided promptly inside your 1-on-1 chat—and where unresolvable, İtemsatış refund procedures apply.',
         ],
       },
     ],
@@ -544,7 +544,7 @@ const RU_DOCS: Record<LegalDocSlug, LegalDocument> = {
         heading: '1. Принцип конфиденциальности и минимизации',
         paragraphs: [
           'Платформа собирает только данные, технически необходимые для работы сервисов. Для просмотра витрины и каталога регистрация не требуется.',
-          'Банковские карты на restrictedstudio.shop не хранятся; оплата проходит через лицензированный шлюз Shopier (индивидуальный лот заказа RS-ORD-...) либо через площадку İtemsatış (itemsatis.com/p/saintstudio).',
+          'Банковские карты на restrictedstudio.shop не хранятся; все платежи проходят исключительно через площадку İtemsatış (itemsatis.com/p/saintstudio).',
         ],
       },
       {
@@ -562,7 +562,7 @@ const RU_DOCS: Record<LegalDocSlug, LegalDocument> = {
       {
         heading: '3. Сторонние ссылки и внешние сервисы',
         paragraphs: [
-          'При оплате через Shopier или İtemsatış и авторизации через Google/Discord обработка данных регулируется политиками конфиденциальности соответствующих провайдеров.',
+          'При оплате через İtemsatış и авторизации через Google/Discord обработка данных регулируется политиками конфиденциальности соответствующих провайдеров.',
           'Инструменты Vercel Analytics и Vercel Speed Insights фиксируют только агрегированные метрики производительности без рекламного профилирования личности.',
         ],
       },
@@ -671,28 +671,28 @@ const RU_DOCS: Record<LegalDocSlug, LegalDocument> = {
     eyebrow: 'ЦИФРОВАЯ ДОСТАВКА, СДЕЛКИ ЧЕРЕЗ İTEMSATIŞ И ВОЗВРАТ',
     title: 'Условия цифровой доставки, услуг и возврата',
     summary:
-      'Описывает оформление заказов через Shopier с уникальным номером и через İtemsatış, стандарты выдачи в течение 2 часов (6–24 ч при нагрузке) и правила возврата.',
+      'Описывает оформление заказов через İtemsatış, стандарты выдачи в течение 2 часов (6–24 ч при нагрузке) и правила возврата.',
     updatedAt: LAST_UPDATED_LABEL.ru,
     sections: [
       {
         heading: '1. Оплата и порядок оформления заказа',
         paragraphs: [
-          'Сайт restrictedstudio.shop не хранит реквизиты банковских карт. При оплате через Shopier автоматически создаётся индивидуальный цифровой лот с уникальным номером (RS-ORD-...); также доступен заказ через официальный магазин İtemsatış.',
+          'Сайт restrictedstudio.shop не хранит реквизиты банковских карт. Все заказы каталога и доступа GTA VI оформляются исключительно через официальный магазин İtemsatış (itemsatis.com/p/saintstudio).',
           'Формы на страницах /hizmetler/web-kurulum и /hizmetler/discord-bot предназначены для технического расчёта и согласования; стоимость и сроки фиксируются только после письменного подтверждения.',
         ],
       },
       {
         heading: '2. Сроки и способ цифровой передачи',
         paragraphs: [
-          'Наши продукты доставляются в среднем в течение 2 часов через персональный чат заказа 1-на-1 и закреплённое хранилище выдачи в разделе «Аккаунт» (/hesabim). При высокой нагрузке срок доставки может увеличиться до 6–24 часов.',
+          'Наши продукты доставляются в среднем в течение 2 часов через чат İtemsatış или персональный чат заказа 1-на-1 в разделе «Аккаунт» (/hesabim). При высокой нагрузке срок доставки может увеличиться до 6–24 часов.',
           'Сроки индивидуальной разработки веб-проектов (обычно 3–14 дней) и Discord-ботов (обычно 2–7 дней) согласовываются письменно согласно техническому заданию.',
         ],
       },
       {
         heading: '3. Исключения права на возврат и техническая замена',
         paragraphs: [
-          'В соответствии со ст. 15/1-(ğ) Положения о дистанционных договорах к Закону о защите прав потребителей № 6502 цифровые нематериальные продукты с мгновенной электронной поставкой (технические учебные скрипты, скачиваемые архивные пакеты, ключи активации), а также индивидуально разработанное ПО после передачи возврату не подлежат.',
-          'Однако при повреждении архива, несоответствии описанию или нерабочем ключе активации мы бесплатно исправляем ошибку или предоставляем замену прямо в вашем чате заказа; при невозможности решения применяется процедура возврата через Shopier или İtemsatış.',
+          'В соответствии со ст. 15/1-(ğ) Положения о дистанционных договорах к Закону о защите прав потребителей № 6502 цифровые нематериальные продукты с мгновенной электронной поставкой (технические учебные скрипты, скачиваемые архивные пакеты, цифровой доступ), а также индивидуально разработанное ПО после передачи возврату не подлежат.',
+          'Однако при повреждении архива или несоответствии описанию мы бесплатно исправляем ошибку или предоставляем замену в вашем чате заказа; при невозможности решения применяется процедура возврата через İtemsatış.',
         ],
       },
     ],
@@ -774,7 +774,7 @@ const FR_DOCS: Record<LegalDocSlug, LegalDocument> = {
         heading: '1. Confidentialité et minimisation des données',
         paragraphs: [
           'Notre plateforme collecte uniquement les données strictement nécessaires à son fonctionnement. Aucune inscription n’est requise pour consulter les pages publiques ou parcourir le catalogue.',
-          'Aucune donnée bancaire n’est stockée sur restrictedstudio.shop ; le règlement passe par Shopier (annonce dédiée liée à la référence RS-ORD-...) ou via İtemsatış (itemsatis.com/p/saintstudio).',
+          'Aucune donnée bancaire n’est stockée sur restrictedstudio.shop ; le règlement passe exclusivement via la boutique officielle İtemsatış (itemsatis.com/p/saintstudio).',
         ],
       },
       {
@@ -792,7 +792,7 @@ const FR_DOCS: Record<LegalDocSlug, LegalDocument> = {
       {
         heading: '3. Liens tiers et plateformes externes',
         paragraphs: [
-          'Les transactions sur Shopier ou İtemsatış ainsi que les connexions Google/Discord relèvent des politiques de confidentialité respectives de ces prestataires.',
+          'Les transactions sur İtemsatış ainsi que les connexions Google/Discord relèvent des politiques de confidentialité respectives de ces prestataires.',
           'Les mesures Vercel Analytics et Vercel Speed Insights évaluent la latence technique sans profilage publicitaire individuel.',
         ],
       },
@@ -901,28 +901,28 @@ const FR_DOCS: Record<LegalDocSlug, LegalDocument> = {
     eyebrow: 'LIVRAISON NUMÉRIQUE & CONDITIONS DE REMBOURSEMENT',
     title: 'Conditions de livraison numérique, services et remboursement',
     summary:
-      'Précise le paiement Shopier avec suivi de référence et le parcours İtemsatış, le délai moyen de livraison de 2 heures (6 à 24 h en forte affluence) et les règles de rétractation.',
+      'Précise le parcours de commande İtemsatış, le délai moyen de livraison de 2 heures (6 à 24 h en forte affluence) et les règles de rétractation.',
     updatedAt: LAST_UPDATED_LABEL.fr,
     sections: [
       {
         heading: '1. Paiement et parcours de commande',
         paragraphs: [
-          'Aucune coordonnée de carte bancaire n’est enregistrée sur restrictedstudio.shop. Le bouton Shopier génère automatiquement une annonce dédiée avec référence unique (RS-ORD-...) ; la boutique İtemsatış reste également disponible.',
+          'Aucune coordonnée de carte bancaire n’est enregistrée sur restrictedstudio.shop. Toutes les commandes catalogue et accès GTA VI sont traitées exclusivement sur notre boutique officielle İtemsatış (itemsatis.com/p/saintstudio).',
           'Les pages /hizmetler/web-kurulum et /hizmetler/discord-bot constituent des formulaires de demande de devis technique ; aucun engagement financier ni calendrier n’est validé sans accord écrit préalable.',
         ],
       },
       {
         heading: '2. Délais et modalités de livraison numérique',
         paragraphs: [
-          'Nos produits sont livrés sous 2 heures en moyenne dans votre salon de livraison privé 1-à-1 et coffre-fort dédié sous Mon compte (/hesabim). En période de forte affluence, la livraison peut s’étendre à 6 à 24 heures.',
+          'Nos produits sont livrés sous 2 heures en moyenne via la messagerie İtemsatış ou dans votre salon de livraison privé 1-à-1 sous Mon compte (/hesabim). En période de forte affluence, la livraison peut s’étendre à 6 à 24 heures.',
           'Les délais des développements sur mesure (généralement 3 à 14 jours pour le web, 2 à 7 jours pour les bots Discord) sont convenus par écrit selon le cahier des charges.',
         ],
       },
       {
         heading: '3. Exceptions au droit de rétractation et assistance technique',
         paragraphs: [
-          'Conformément à l’art. 15/1-(ğ) du règlement turc sur les contrats à distance (loi n° 6502), les contenus numériques immatériels exécutés immédiatement après livraison électronique (scripts d’étude technique, archives téléchargeables, clés d’activation) ainsi que les logiciels sur mesure ne sont pas remboursables après remise.',
-          'Toutefois, si un fichier livré est corrompu, non conforme à l’annonce ou qu’une clé ne s’active pas, un remplacement, correctif ou dépannage gratuit est assuré via votre salon de commande, ou la procédure de remboursement Shopier/İtemsatış s’applique.',
+          'Conformément à l’art. 15/1-(ğ) du règlement turc sur les contrats à distance (loi n° 6502), les contenus numériques immatériels exécutés immédiatement après livraison électronique (scripts d’étude technique, archives téléchargeables, accès numériques) ainsi que les logiciels sur mesure ne sont pas remboursables après remise.',
+          'Toutefois, si un fichier livré est corrompu ou non conforme à l’annonce, un remplacement, correctif ou dépannage gratuit est assuré via votre salon de commande, ou la procédure de remboursement İtemsatış s’applique.',
         ],
       },
     ],

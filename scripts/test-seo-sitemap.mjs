@@ -14,9 +14,11 @@ test('sitemap.ts and robots.ts define complete canonical routes and sitemap refe
   const sitemapSrc = fs.readFileSync(new URL('../app/sitemap.ts', import.meta.url), 'utf8');
   const robotsSrc = fs.readFileSync(new URL('../app/robots.ts', import.meta.url), 'utf8');
 
-  for (const route of ['/', '/katalog', '/lisanslar', '/GTAVI', '/hizmetler/web-kurulum', '/hizmetler/discord-bot', '/hakkimizda', '/status', '/iletisim']) {
+  for (const route of ['/', '/katalog', '/GTAVI', '/hizmetler/web-kurulum', '/hizmetler/discord-bot', '/hakkimizda', '/status', '/iletisim']) {
     assert.ok(sitemapSrc.includes(route), `sitemap.ts missing route: ${route}`);
   }
+  assert.equal(sitemapSrc.includes('/lisanslar'), false, 'sitemap.ts must not expose removed /lisanslar route');
+  assert.equal(robotsSrc.includes('/lisanslar'), false, 'robots.ts must not allow removed /lisanslar route');
   assert.ok(sitemapSrc.includes('/assets/gtavi-rockstar-banner.jpg'), 'sitemap.ts must include GTA VI product banner image');
   assert.ok(sitemapSrc.includes('/yasal/'), 'sitemap.ts must include legal routes');
   assert.ok(robotsSrc.includes('/GTAVI'), 'robots.ts must explicitly allow /GTAVI');

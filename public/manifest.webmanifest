@@ -1,7 +1,7 @@
 {
   "name": "Restricted Studio",
   "short_name": "Restricted",
-  "description": "FiveM & RedM Open-Source Software, Scripts, MLO & Digital Licensing Engineering",
+  "description": "FiveM & RedM Open-Source Software, Scripts, MLO & GTA VI Digital Engineering",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -18,16 +18,9 @@
       "icons": [{ "src": "/icon-192.png?v=20261126", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Dijital Lisanslar",
-      "short_name": "Lisanslar",
-      "description": "İtemsatış güvenceli dijital yazılım ve AI lisansları",
-      "url": "/lisanslar",
-      "icons": [{ "src": "/icon-192.png?v=20261126", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
       "name": "GTA VI Özel Seri",
       "short_name": "GTA VI",
-      "description": "Özel seri GTA 6 temalı FiveM içerikleri",
+      "description": "GTA VI Ultimate Edition PlayStation 48 Saat & özel seri",
       "url": "/GTAVI",
       "icons": [{ "src": "/icon-192.png?v=20261126", "sizes": "192x192", "type": "image/png" }]
     }

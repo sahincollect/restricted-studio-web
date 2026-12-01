@@ -116,7 +116,7 @@ export function isStatusSubdomainRequest(request: Request): boolean {
 /**
  * Prevents Open Redirect attacks on login/OAuth callback redirects.
  */
-export function safeRedirectPath(raw: string | null | undefined, fallback = '/dashboard'): string {
+export function safeRedirectPath(raw: string | null | undefined, fallback = '/hesabim'): string {
   if (!raw) return fallback;
   const trimmed = raw.trim();
   if (!trimmed.startsWith('/')) return fallback;
@@ -312,7 +312,6 @@ export type RateLimitTier =
   | 'auth_forgot'
   | 'auth_refresh'
   | 'redeem'
-  | 'shopier_checkout'
   | 'order_chat'
   | 'account_update'
   | 'service_request'
@@ -332,7 +331,6 @@ const TIER_LIMITS: Record<RateLimitTier, { windowMs: number; max: number }> = {
   auth_forgot: { windowMs: 15 * 60 * 1000, max: 5 },
   auth_refresh: { windowMs: 5 * 60 * 1000, max: 30 },
   redeem: { windowMs: 10 * 60 * 1000, max: 10 },
-  shopier_checkout: { windowMs: 10 * 60 * 1000, max: 10 },
   order_chat: { windowMs: 5 * 60 * 1000, max: 45 },
   account_update: { windowMs: 5 * 60 * 1000, max: 20 },
   service_request: { windowMs: 10 * 60 * 1000, max: 6 },

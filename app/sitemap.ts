@@ -21,12 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/lisanslar`,
-      lastModified,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
       url: `${SITE_URL}/hizmetler/web-kurulum`,
       lastModified,
       changeFrequency: 'weekly',

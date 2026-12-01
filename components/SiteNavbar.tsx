@@ -16,7 +16,7 @@ interface CatalogChoice {
   badge: string;
   title: string;
   desc: string;
-  icon: 'code' | 'key' | 'web' | 'bot';
+  icon: 'code' | 'web' | 'bot';
 }
 
 function renderChoiceIcon(icon: CatalogChoice['icon']) {
@@ -26,14 +26,6 @@ function renderChoiceIcon(icon: CatalogChoice['icon']) {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <polyline points="16 18 22 12 16 6" />
           <polyline points="8 6 2 12 8 18" />
-        </svg>
-      );
-    case 'key':
-      return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <circle cx="7.5" cy="15.5" r="4.5" />
-          <path d="M21 2l-9.6 9.6" />
-          <path d="M15.5 7.5l3 3L22 7l-3-3" />
         </svg>
       );
     case 'web':
@@ -73,7 +65,6 @@ interface CatalogCategoryShortcut {
 interface NavLabels {
   home: string;
   catalog: string;
-  licenses: string;
   about: string;
   status: string;
   contact: string;
@@ -95,7 +86,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
   tr: {
     home: 'Ana Sayfa',
     catalog: 'Katalog',
-    licenses: 'Lisanslar',
     about: 'GTA VI',
     status: 'Durum',
     contact: 'İletişim',
@@ -116,13 +106,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
         title: 'FiveM & RedM Katalog Arşivi',
         desc: 'Script, MLO, Araç Paketleri, Kıyafet & Mod arşivi',
         icon: 'code',
-      },
-      {
-        href: '/lisanslar',
-        badge: '19 İlan',
-        title: 'Dijital Lisanslar',
-        desc: 'Yapay zeka, tasarım & medya dijital abonelikleri',
-        icon: 'key',
       },
       {
         href: '/hizmetler/web-kurulum',
@@ -151,7 +134,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
   en: {
     home: 'Home',
     catalog: 'Catalog',
-    licenses: 'Licenses',
     about: 'GTA VI',
     status: 'Status',
     contact: 'Contact',
@@ -172,13 +154,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
         title: 'FiveM & RedM Archive',
         desc: 'Scripts, MLO interiors, vehicles & EUP packages',
         icon: 'code',
-      },
-      {
-        href: '/lisanslar',
-        badge: '19 Packs',
-        title: 'Digital Licenses',
-        desc: 'Verified AI, design & media digital subscriptions',
-        icon: 'key',
       },
       {
         href: '/hizmetler/web-kurulum',
@@ -207,7 +182,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
   ru: {
     home: 'Главная',
     catalog: 'Каталог',
-    licenses: 'Лицензии',
     about: 'GTA VI',
     status: 'Статус',
     contact: 'Контакты',
@@ -228,13 +202,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
         title: 'FiveM / RedM Архив',
         desc: 'Скрипты, интерьеры MLO, авто и одежда EUP',
         icon: 'code',
-      },
-      {
-        href: '/lisanslar',
-        badge: '19',
-        title: 'Лицензии',
-        desc: 'AI-подписки, софт и дизайн-инструменты İtemsatış',
-        icon: 'key',
       },
       {
         href: '/hizmetler/web-kurulum',
@@ -263,7 +230,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
   fr: {
     home: 'Accueil',
     catalog: 'Catalogue',
-    licenses: 'Licences',
     about: 'GTA VI',
     status: 'Statut',
     contact: 'Contact',
@@ -284,13 +250,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
         title: 'Archives FiveM / RedM',
         desc: 'Scripts, intérieurs MLO, véhicules & tenues EUP',
         icon: 'code',
-      },
-      {
-        href: '/lisanslar',
-        badge: '19',
-        title: 'Licences',
-        desc: 'Abonnements IA, design & médias vérifiés',
-        icon: 'key',
       },
       {
         href: '/hizmetler/web-kurulum',
@@ -399,7 +358,6 @@ export interface SiteNavbarProps {
   activePath?:
     | '/'
     | '/katalog'
-    | '/lisanslar'
     | '/GTAVI'
     | '/gtavi'
     | '/hakkimizda'
@@ -594,7 +552,7 @@ function SiteNavbar({
     setAccountMenuOpen(false);
     setNotifMenuOpen(false);
     setMobileAccountOpen(false);
-    if (current.startsWith('/katalog') || current.startsWith('/lisanslar') || current.startsWith('/hizmetler')) {
+    if (current.startsWith('/katalog') || current.startsWith('/hizmetler')) {
       setMobileCatalogOpen(true);
     }
   }, [pathname, current]);
@@ -750,7 +708,6 @@ function SiteNavbar({
       return (
         current === '/katalog' ||
         current.startsWith('/katalog/') ||
-        current === '/lisanslar' ||
         current.startsWith('/hizmetler/')
       );
     }
@@ -829,33 +786,56 @@ function SiteNavbar({
       <header className="st-navbar-wrap" id="navbar">
         <div className="st-navbar">
           <div className="st-nav-left">
-            {mainOrigin ? (
-              <a href={siteLink('/')} className="st-brand-link" aria-label={`Restricted Studio ${labels.home}`}>
+            <div className="st-brand-collab">
+              {mainOrigin ? (
+                <a href={siteLink('/')} className="st-brand-link" aria-label={`Restricted Studio ${labels.home}`}>
+                  <Image
+                    src="/assets/newstlogo.jpg"
+                    alt="Restricted Studio"
+                    width={34}
+                    height={34}
+                    sizes="34px"
+                    priority
+                    className="st-brand-mark"
+                  />
+                  <span className="st-brand-name">RESTRICTED STUDIO</span>
+                </a>
+              ) : (
+                <Link href="/" className="st-brand-link" aria-label={`Restricted Studio ${labels.home}`}>
+                  <Image
+                    src="/assets/newstlogo.jpg"
+                    alt="Restricted Studio"
+                    width={34}
+                    height={34}
+                    sizes="34px"
+                    priority
+                    className="st-brand-mark"
+                  />
+                  <span className="st-brand-name">RESTRICTED STUDIO</span>
+                </Link>
+              )}
+              <span className="st-brand-collab-x" aria-hidden="true">
+                ×
+              </span>
+              <a
+                href={ITEMSATIS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="st-brand-partner"
+                title={labels.itemsatis}
+                aria-label={labels.itemsatis}
+              >
                 <Image
-                  src="/assets/newstlogo.jpg"
-                  alt="Restricted Studio"
-                  width={34}
-                  height={34}
-                  sizes="34px"
-                  priority
-                  className="st-brand-mark"
+                  src="/assets/itemsatis-icon.png"
+                  alt=""
+                  width={17}
+                  height={17}
+                  sizes="17px"
+                  className="st-brand-partner-icon"
                 />
-                <span className="st-brand-name">RESTRICTED STUDIO</span>
+                <span className="st-brand-partner-name">İTEMSATIŞ</span>
               </a>
-            ) : (
-              <Link href="/" className="st-brand-link" aria-label={`Restricted Studio ${labels.home}`}>
-                <Image
-                  src="/assets/newstlogo.jpg"
-                  alt="Restricted Studio"
-                  width={34}
-                  height={34}
-                  sizes="34px"
-                  priority
-                  className="st-brand-mark"
-                />
-                <span className="st-brand-name">RESTRICTED STUDIO</span>
-              </Link>
-            )}
+            </div>
           </div>
 
           <nav className="st-nav-center" aria-label={labels.home}>

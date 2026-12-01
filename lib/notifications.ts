@@ -299,11 +299,10 @@ async function sendCustomerEmailNotification(params: {
 
 export type OrderNotificationEvent =
   | { type: 'order_created'; order: OrderRecord }
-  | { type: 'order_paid'; order: OrderRecord; shopierOrderId?: string | null }
+  | { type: 'order_paid'; order: OrderRecord }
   | { type: 'customer_message'; order: OrderRecord; senderName: string; messageBody: string }
   | { type: 'admin_message'; order: OrderRecord; messageBody: string }
-  | { type: 'order_delivered'; order: OrderRecord; instructions: string; hasCode?: boolean; hasUrl?: boolean }
-  | { type: 'order_expired'; order: OrderRecord };
+  | { type: 'order_delivered'; order: OrderRecord; instructions: string; hasCode?: boolean; hasUrl?: boolean };
 
 /**
  * Central order notification dispatcher:
@@ -319,12 +318,11 @@ export async function dispatchOrderNotification(event: OrderNotificationEvent): 
   try {
     if (event.type === 'order_created') {
       const msg = [
-        `🛒 <b>Yeni Shopier Referans İlanı</b>`,
+        `🛒 <b>Yeni Sipariş Kaydı (İtemsatış)</b>`,
         `<b>Ref:</b> <code>${escapeTelegramHtml(ref)}</code>`,
         `<b>Ürün:</b> ${escapeTelegramHtml(order.title)}`,
         `<b>Tutar:</b> ${escapeTelegramHtml(order.totalAmount)} TL`,
         `<b>Alıcı:</b> ${escapeTelegramHtml(order.buyerName || order.buyerEmail || order.userId.slice(0, 8))}`,
-        `<i>Ödeme penceresi: 15 dakika</i>`,
       ].join('\n');
       await notifyAdminTelegram(msg, { text: 'Admin Siparişlerini Aç', path: '/admin' });
       return;
@@ -354,7 +352,6 @@ export async function dispatchOrderNotification(event: OrderNotificationEvent): 
         `<b>Ref:</b> <code>${escapeTelegramHtml(ref)}</code>`,
         `<b>Ürün:</b> ${escapeTelegramHtml(order.title)}`,
         `<b>Tutar:</b> ${escapeTelegramHtml(order.totalAmount)} TL`,
-        event.shopierOrderId ? `<b>Shopier Sipariş:</b> #${escapeTelegramHtml(event.shopierOrderId)}` : null,
         `<b>Alıcı:</b> ${escapeTelegramHtml(order.buyerName || order.buyerEmail || 'Üye')}`,
       ]
         .filter(Boolean)
@@ -453,7 +450,7 @@ export async function dispatchOrderNotification(event: OrderNotificationEvent): 
           [
             `🎉 <b>${escapeTelegramHtml(custTitle)}</b>`,
             `<b>Ürün:</b> ${escapeTelegramHtml(order.title)}`,
-            event.hasCode ? `🔑 <b>Aktivasyon / Lisans Kodu</b> kasanıza eklendi.` : null,
+            event.hasCode ? `🔑 <b>Erişim / Teslimat Kodu</b> kasanıza eklendi.` : null,
             event.hasUrl ? `📦 <b>İndirme Bağlantısı</b> kasanıza eklendi.` : null,
             ``,
             escapeTelegramHtml(snippet),
@@ -468,43 +465,11 @@ export async function dispatchOrderNotification(event: OrderNotificationEvent): 
         toEmail: order.buyerEmail || contact.email,
         subject: `[Restricted Studio] ${custTitle}`,
         headline: custTitle,
-        bodyText: `"${order.title}" siparişiniz teslim edildi.\n\nNot: ${snippet}\n\nLisans kodunuz ve teslimat detayları Hesabım -> Teslimat Kasası bölümünde sabitlendi.`,
+        bodyText: `"${order.title}" siparişiniz teslim edildi.\n\nNot: ${snippet}\n\nTeslimat detayları Hesabım -> Teslimat Kasası bölümünde sabitlendi.`,
         ctaUrl: orderFullUrl,
         ctaLabel: 'Teslimat Kasasına Git',
       });
       return;
-    }
-
-    if (event.type === 'order_expired') {
-      await notifyAdminTelegram(
-        [
-          `⏰ <b>15 Dk Ödeme Süresi Doldu</b>`,
-          `<b>Ref:</b> <code>${escapeTelegramHtml(ref)}</code>`,
-          `<b>Ürün:</b> ${escapeTelegramHtml(order.title)} (${escapeTelegramHtml(order.totalAmount)} TL)`,
-          `Referanslı Shopier ilanı otomatik olarak kaldırıldı.`,
-        ].join('\n'),
-        { text: 'Admin Paneli', path: '/admin' }
-      );
-
-      const custTitle = `Ödeme Süresi Doldu · ${ref}`;
-      const custBody = `15 dakika içinde ödeme tamamlanmadığı için "${order.title}" Shopier ilanı otomatik olarak kaldırıldı.`;
-
-      await createUserNotification({
-        userId: order.userId,
-        referenceCode: ref,
-        kind: 'order_expired',
-        title: custTitle,
-        body: custBody,
-        href: orderHref,
-      });
-
-      if (tgEnabled && contact.telegramChatId) {
-        await sendTelegramMessage(
-          contact.telegramChatId,
-          `⏰ <b>${escapeTelegramHtml(custTitle)}</b>\n${escapeTelegramHtml(custBody)}`,
-          { text: 'Siparişi İncele', url: orderFullUrl }
-        );
-      }
     }
   } catch (err) {
     console.error('dispatchOrderNotification error:', err instanceof Error ? err.message : 'unknown');

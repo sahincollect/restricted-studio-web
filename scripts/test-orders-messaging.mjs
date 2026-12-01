@@ -1,8 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import crypto from 'node:crypto';
 import {
-  ShopierCheckoutSchema,
   SupportThreadMessageSchema,
   validateAvatarInput,
 } from '../lib/validation.ts';
@@ -11,17 +9,7 @@ import {
   generateOrderReferenceCode,
   generateSupportReferenceCode,
   isSupportThread,
-  matchShopierOrderToInternal,
-  verifyShopierWebhookSignature,
 } from '../lib/orders-pure.ts';
-import {
-  SHOPIER_LISTING_TTL_MINUTES,
-  SHOPIER_LISTING_TTL_MS,
-  computeOrderExpiresAtIso,
-  formatCountdownMmSs,
-  getOrderRemainingSeconds,
-  isPendingShopierOrderExpired,
-} from '../lib/order-timer.ts';
 import {
   createTelegramAdminBindUrl,
   createTelegramCustomerBindUrl,
@@ -65,34 +53,6 @@ test('validateAvatarInput enforces presets, HTTPS URLs, magic bytes, and size li
   assert.equal(validateAvatarInput(`data:image/png;base64,${bigBuf.toString('base64')}`).ok, false);
 });
 
-test('ShopierCheckoutSchema validates catalog & store checkout payloads strictly', () => {
-  assert.equal(
-    ShopierCheckoutSchema.safeParse({
-      source: 'catalog',
-      itemIds: ['RS-CAT-0001', 'RS-CAT-0012'],
-      note: 'Sunucu: Restricted RP',
-    }).success,
-    true
-  );
-
-  assert.equal(
-    ShopierCheckoutSchema.safeParse({
-      source: 'catalog',
-      itemIds: ['../bad-id'],
-    }).success,
-    false
-  );
-
-  assert.equal(
-    ShopierCheckoutSchema.safeParse({
-      source: 'store',
-      productId: '4125874',
-      quantity: 2,
-    }).success,
-    true
-  );
-});
-
 test('generateOrderReferenceCode emits valid unique references and SLA notice includes 2h / 6-24h', () => {
   const a = generateOrderReferenceCode();
   const b = generateOrderReferenceCode();
@@ -101,105 +61,6 @@ test('generateOrderReferenceCode emits valid unique references and SLA notice in
   assert.notEqual(a, b);
   assert.ok(DELIVERY_SLA_NOTICE_TR.includes('2 saat'));
   assert.ok(DELIVERY_SLA_NOTICE_TR.includes('6 ila 24 saat'));
-});
-
-test('matchShopierOrderToInternal matches only paid orders by productId, title, or note', () => {
-  const internal = {
-    id: '1',
-    referenceCode: 'RS-ORD-261119-AB12CD',
-    userId: 'u1',
-    buyerEmail: 'a@b.c',
-    buyerName: 'User',
-    source: 'catalog',
-    paymentProvider: 'shopier',
-    title: 'Test Bundle',
-    items: [],
-    currency: 'TRY',
-    totalAmount: 100,
-    status: 'pending_payment',
-    shopierProductId: '53113085',
-    shopierCheckoutUrl: 'https://www.shopier.com/53113085',
-    shopierOrderId: null,
-    deliverySlaNote: DELIVERY_SLA_NOTICE_TR,
-    deliveryPayload: null,
-    paidAt: null,
-    deliveredAt: null,
-    createdAt: '',
-    updatedAt: '',
-  };
-
-  assert.equal(
-    matchShopierOrderToInternal(internal, [
-      { id: '9001', paymentStatus: 'unpaid', note: 'RS-ORD-261119-AB12CD' },
-    ]),
-    null
-  );
-
-  const matched = matchShopierOrderToInternal(internal, [
-    { id: '9002', paymentStatus: 'paid', lineItems: [{ productId: '53113085', title: 'Pack' }] },
-  ]);
-  assert.equal(matched?.id, '9002');
-});
-
-test('verifyShopierWebhookSignature fails closed without secret and validates HMAC-SHA256', () => {
-  const prev = process.env.SHOPIER_WEBHOOK_TOKEN;
-  delete process.env.SHOPIER_WEBHOOK_TOKEN;
-  const payload = JSON.stringify({ id: '9002', paymentStatus: 'paid' });
-  assert.equal(verifyShopierWebhookSignature(payload, 'deadbeef'), false);
-
-  process.env.SHOPIER_WEBHOOK_TOKEN = 'test_webhook_secret_123456';
-  const hexSig = crypto
-    .createHmac('sha256', process.env.SHOPIER_WEBHOOK_TOKEN)
-    .update(payload, 'utf8')
-    .digest('hex');
-  assert.equal(verifyShopierWebhookSignature(payload, hexSig), true);
-  assert.equal(verifyShopierWebhookSignature(payload, 'tampered_sig'), false);
-
-  if (prev === undefined) {
-    delete process.env.SHOPIER_WEBHOOK_TOKEN;
-  } else {
-    process.env.SHOPIER_WEBHOOK_TOKEN = prev;
-  }
-});
-
-test('15-minute Shopier listing expiry helpers detect unpaid timeouts accurately', () => {
-  assert.equal(SHOPIER_LISTING_TTL_MINUTES, 15);
-  assert.equal(SHOPIER_LISTING_TTL_MS, 15 * 60 * 1000);
-
-  const createdIso = '2026-11-19T01:00:00.000Z';
-  const expectedExpIso = '2026-11-19T01:15:00.000Z';
-  assert.equal(computeOrderExpiresAtIso(createdIso), expectedExpIso);
-
-  const pendingOrder = {
-    status: 'pending_payment',
-    paymentProvider: 'shopier',
-    createdAt: createdIso,
-    expiresAt: expectedExpIso,
-  };
-
-  const before14m59s = Date.parse(createdIso) + 14 * 60 * 1000 + 59 * 1000;
-  const exact15m00s = Date.parse(createdIso) + 15 * 60 * 1000;
-
-  assert.equal(isPendingShopierOrderExpired(pendingOrder, before14m59s), false);
-  assert.equal(getOrderRemainingSeconds(pendingOrder, before14m59s), 1);
-  assert.equal(formatCountdownMmSs(899), '14:59');
-
-  assert.equal(isPendingShopierOrderExpired(pendingOrder, exact15m00s), true);
-  assert.equal(getOrderRemainingSeconds(pendingOrder, exact15m00s), 0);
-  assert.equal(formatCountdownMmSs(0), '00:00');
-
-  assert.equal(
-    isPendingShopierOrderExpired({ ...pendingOrder, status: 'preparing' }, exact15m00s),
-    false
-  );
-  assert.equal(
-    isPendingShopierOrderExpired({ ...pendingOrder, status: 'cancelled' }, exact15m00s),
-    false
-  );
-  assert.equal(
-    isPendingShopierOrderExpired({ ...pendingOrder, paymentProvider: 'itemsatis' }, exact15m00s),
-    false
-  );
 });
 
 test('Telegram start token links stay within 64 chars, verify HMAC, and reject tampering/expiry', () => {
@@ -299,7 +160,7 @@ test('resolveCustomerDisplayName recovers real customer identity over polluted R
   );
 });
 
-test('direct support messaging reference codes, schema validation, and non-expiring status work cleanly', () => {
+test('direct support messaging reference codes and schema validation work cleanly', () => {
   const refA = generateSupportReferenceCode();
   const refB = generateSupportReferenceCode();
   assert.match(refA, /^RS-MSG-\d{6}-[A-F0-9]{6}$/);
@@ -317,22 +178,8 @@ test('direct support messaging reference codes, schema validation, and non-expir
     isSupportThread({
       referenceCode: 'RS-ORD-261119-ABCDEF',
       source: 'catalog',
-      paymentProvider: 'shopier',
+      paymentProvider: 'itemsatis',
     }),
-    false
-  );
-
-  // Direct support threads never expire via Shopier 15-min timer
-  assert.equal(
-    isPendingShopierOrderExpired(
-      {
-        status: 'preparing',
-        paymentProvider: 'direct',
-        createdAt: '2026-11-19T00:00:00.000Z',
-        expiresAt: null,
-      },
-      Date.parse('2026-11-20T00:00:00.000Z')
-    ),
     false
   );
 

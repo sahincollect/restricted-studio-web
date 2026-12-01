@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import TurnstileWidget from '@/components/TurnstileWidget';
-import AdminStoreManager from '@/components/AdminStoreManager';
 import AdminOrdersManager from '@/components/AdminOrdersManager';
 import { HeroPrismBackdrop } from '@/components/StudioReveal';
 
@@ -41,7 +40,7 @@ interface AuditLogItem {
   created_at: string;
 }
 
-type AdminSection = 'overview' | 'orders' | 'store' | 'licenses' | 'audit';
+type AdminSection = 'overview' | 'orders' | 'licenses' | 'audit';
 
 export default function AdminPage() {
   const [username, setUsername] = useState('');
@@ -371,8 +370,7 @@ export default function AdminPage() {
   const menuItems: Array<{ id: AdminSection; label: string; count?: number | null }> = [
     { id: 'overview', label: 'Genel Bakış', count: null },
     { id: 'orders', label: 'Sipariş & Teslimat', count: null },
-    { id: 'store', label: 'Mağaza Vitrin', count: null },
-    { id: 'licenses', label: 'Lisans & Stok', count: unusedCodes.length },
+    { id: 'licenses', label: 'Stok & Kodlar', count: unusedCodes.length },
     { id: 'audit', label: 'Güvenlik & Loglar', count: auditLogs.length },
   ];
 
@@ -402,8 +400,8 @@ export default function AdminPage() {
                 <span>{activeOperator}</span>
               </span>
             )}
-            <Link href="/lisanslar" className="rs-admin-btn">
-              Vitrin ↗
+            <Link href="/katalog" className="rs-admin-btn">
+              Katalog ↗
             </Link>
             <Link href="/hesabim" className="rs-admin-btn">
               Hesabım
@@ -816,10 +814,10 @@ export default function AdminPage() {
                           </div>
                           <div>
                             <h2 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 4px', color: '#ffffff' }}>
-                              Mağaza &amp; Teslimat Hızlı Geçiş
+                              İtemsatış &amp; Canlı Destek Hızlı Geçiş
                             </h2>
                             <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', margin: 0 }}>
-                              Shopier teslimat sohbetlerini yanıtlayın veya İtemsatış vitrin fiyatlarını güncelleyin.
+                              Müşteri teslimat sohbetlerini yanıtlayın veya İtemsatış resmi mağaza profilini açın.
                             </p>
                           </div>
                         </div>
@@ -833,13 +831,14 @@ export default function AdminPage() {
                         >
                           Sipariş &amp; Teslimat Aç
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setActiveSection('store')}
+                        <a
+                          href="https://www.itemsatis.com/p/saintstudio"
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="rs-admin-btn"
                         >
-                          Mağaza Vitrin &amp; Fiyatlar →
-                        </button>
+                          İtemsatış Mağazası ↗
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -905,8 +904,6 @@ export default function AdminPage() {
               )}
 
               {activeSection === 'orders' && <AdminOrdersManager />}
-
-              {activeSection === 'store' && <AdminStoreManager />}
 
               {activeSection === 'licenses' && (
                 <>
@@ -1248,15 +1245,6 @@ function AdminMenuIcon({ section }: { section: AdminSection }) {
     return (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-      </svg>
-    );
-  }
-  if (section === 'store') {
-    return (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-        <line x1="3" y1="6" x2="21" y2="6" />
-        <path d="M16 10a4 4 0 0 1-8 0" />
       </svg>
     );
   }

@@ -72,7 +72,7 @@ const MSG_I18N: Record<Locale, MessagingCopy> = {
     topics: [
       'Kurulum & Teknik Destek',
       'Paket & Script Danışmanlığı',
-      'Ödeme / Shopier Yardımı',
+      'Ödeme / İtemsatış Yardımı',
       'Özel Proje & Bot Talebi',
     ],
     otherTopic: 'Diğer',
@@ -126,7 +126,7 @@ const MSG_I18N: Record<Locale, MessagingCopy> = {
     topics: [
       'Setup & Technical Support',
       'Package & Script Consultation',
-      'Payment / Shopier Help',
+      'Payment / İtemsatış Help',
       'Custom Bot & Web Inquiry',
     ],
     otherTopic: 'Other',
@@ -180,7 +180,7 @@ const MSG_I18N: Record<Locale, MessagingCopy> = {
     topics: [
       'Установка и техподдержка',
       'Подбор пакетов и скриптов',
-      'Оплата / Shopier',
+      'Оплата / İtemsatış',
       'Индивидуальный проект и боты',
     ],
     otherTopic: 'Другое',
@@ -234,7 +234,7 @@ const MSG_I18N: Record<Locale, MessagingCopy> = {
     topics: [
       'Installation & Support Technique',
       'Conseil Packs & Scripts',
-      'Paiement / Shopier',
+      'Paiement / İtemsatış',
       'Projet sur mesure & Bot Discord',
     ],
     otherTopic: 'Autre',

@@ -42,7 +42,7 @@ interface HomeLocaleCopy {
     count: string;
     desc: string;
     href: string;
-    icon: 'code' | 'building' | 'car' | 'sparkles' | 'shirt' | 'key';
+    icon: 'code' | 'building' | 'car' | 'sparkles' | 'shirt' | 'gamepad';
   }[];
   stackEyebrow: string;
   stackTitle: string;
@@ -70,7 +70,7 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     heroSubtitle:
       '6.446+ açık kaynak Script, MLO ve Araç Paketi; sıfır şifreleme politikası, sabit 100₺ fiyat ve 15+ alımda yarı fiyat avantajıyla.',
     heroCta: 'Kataloğu Keşfet',
-    heroSecondaryCta: 'Dijital Lisans Vitrinini Gör →',
+    heroSecondaryCta: 'İtemsatış Resmi Mağaza',
     scrollPill: 'Çalışma alanlarımız',
     whyTitle: 'Neden Restricted Studio',
     whyBody:
@@ -83,7 +83,7 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     areasHeading: 'Restricted Studio ana',
     areasHeadingAccent: 'çalışma alanları',
     areasSub:
-      'Altyapı scriptlerinden özel MLO haritalara, optimize araç paketlerinden İtemsatış güvenceli dijital lisanslara kadar uçtan uca çözüm sunuyoruz.',
+      'Altyapı scriptlerinden özel MLO haritalara, optimize araç paketlerinden İtemsatış güvenceli GTA VI özel erişimine kadar uçtan uca çözüm sunuyoruz.',
     inspectCta: 'Kategoriye Git',
     areas: [
       {
@@ -127,12 +127,12 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         icon: 'shirt',
       },
       {
-        key: 'licenses',
-        title: 'Dijital Lisanslar',
-        count: '17+ İlan',
-        desc: 'İtemsatış resmi mağazamız üzerinden ChatGPT, Gemini, Canva ve yazılım lisanslarında anında teslimat.',
-        href: '/lisanslar',
-        icon: 'key',
+        key: 'gtavi',
+        title: 'GTA VI · PlayStation 48 Saat',
+        count: '499₺',
+        desc: 'Ultimate Edition PlayStation 48 saatlik dijital erişim ve GTA VI özel FiveM serisi — İtemsatış #6103139.',
+        href: '/GTAVI',
+        icon: 'gamepad',
       },
     ],
     stackEyebrow: 'SIFIR ESCROW POLİTİKASI',
@@ -150,10 +150,10 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     ],
     offerCta: 'Sepetini Oluştur',
     faqTitle: 'Sıkça Sorulan Sorular',
-    faqSub: 'Teslimat, lisanslama, açık kaynak politikası ve toplu indirimler hakkında merak edilenler.',
+    faqSub: 'Teslimat, İtemsatış süreci, açık kaynak politikası ve toplu indirimler hakkında merak edilenler.',
     bannerTitle: 'Sunucunuzun altyapısını bugünden yükseltin',
     bannerDesc:
-      'İster tekil script ihtiyacınız için kataloğu filtreleyin, ister İtemsatış mağazamızdan lisanslı dijital ürünleri anında edinin.',
+      '6.446+ açık kaynak FiveM & RedM paketini katalogdan seçin, tüm siparişlerinizi İtemsatış güvencesiyle güvenle tamamlayın.',
     bannerPrimary: 'Kataloğu Aç',
     bannerSecondary: 'İletişime Geç',
   },
@@ -165,7 +165,7 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     heroSubtitle:
       '6,446+ open-source Scripts, MLOs & Vehicle packs built with zero encryption, flat 100 TL pricing, and 50% off for 15+ items.',
     heroCta: 'Explore Catalog',
-    heroSecondaryCta: 'Browse Digital Licenses →',
+    heroSecondaryCta: 'İtemsatış Official Store',
     scrollPill: 'Main areas of work',
     whyTitle: 'Why Teams Choose Us',
     whyBody:
@@ -178,7 +178,7 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     areasHeading: 'Restricted Studio main',
     areasHeadingAccent: 'areas of work',
     areasSub:
-      'From core server frameworks and custom MLO interiors to optimized vehicle fleets and verified digital licenses.',
+      'From core server frameworks and custom MLO interiors to optimized vehicle fleets and İtemsatış-verified GTA VI access.',
     inspectCta: 'Open Category',
     areas: [
       {
@@ -222,12 +222,12 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         icon: 'shirt',
       },
       {
-        key: 'licenses',
-        title: 'Digital Licenses',
-        count: '17+ Listings',
-        desc: 'Official İtemsatış storefront featuring AI subscriptions, design tools, and software keys.',
-        href: '/lisanslar',
-        icon: 'key',
+        key: 'gtavi',
+        title: 'GTA VI · PlayStation 48h',
+        count: '499₺',
+        desc: 'Ultimate Edition PlayStation 48-hour digital access and GTA VI special FiveM series via İtemsatış #6103139.',
+        href: '/GTAVI',
+        icon: 'gamepad',
       },
     ],
     stackEyebrow: 'ZERO ESCROW POLICY',
@@ -245,10 +245,10 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     ],
     offerCta: 'Build Your Cart',
     faqTitle: 'Frequently Asked Questions',
-    faqSub: 'Key answers about open-source delivery, licensing, compatibility, and volume pricing.',
+    faqSub: 'Key answers about open-source delivery, İtemsatış checkout, compatibility, and volume pricing.',
     bannerTitle: 'Upgrade your FiveM stack today',
     bannerDesc:
-      'Filter 6,446+ modules across categories or explore our verified digital license catalog on İtemsatış.',
+      'Filter 6,446+ modules across categories and complete every order safely through our official İtemsatış storefront.',
     bannerPrimary: 'Open Catalog',
     bannerSecondary: 'Contact Us',
   },
@@ -260,7 +260,7 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     heroSubtitle:
       'Более 6 446 модулей с открытым кодом без шифрования: 100₺ за скрипт и 50₺ при заказе от 15 позиций.',
     heroCta: 'Открыть каталог',
-    heroSecondaryCta: 'Цифровые лицензии →',
+    heroSecondaryCta: 'Магазин İtemsatış',
     scrollPill: 'Направления работы',
     whyTitle: 'Почему выбирают нас',
     whyBody:
@@ -273,7 +273,7 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     areasHeading: 'Ключевые направления',
     areasHeadingAccent: 'Restricted Studio',
     areasSub:
-      'От базовых систем сервера и оптимизированных MLO до автопарков и официальных цифровых лицензий.',
+      'От базовых систем сервера и оптимизированных MLO до автопарков и доступа GTA VI через İtemsatış.',
     inspectCta: 'Перейти в раздел',
     areas: [
       {
@@ -317,12 +317,12 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         icon: 'shirt',
       },
       {
-        key: 'licenses',
-        title: 'Цифровые лицензии',
-        count: '17+ товара',
-        desc: 'AI-подписки, софт и ключи через официальную витрину İtemsatış.',
-        href: '/lisanslar',
-        icon: 'key',
+        key: 'gtavi',
+        title: 'GTA VI · PlayStation 48 ч',
+        count: '499₺',
+        desc: 'Цифровой доступ GTA VI Ultimate Edition на 48 часов и спецсерия FiveM на İtemsatış #6103139.',
+        href: '/GTAVI',
+        icon: 'gamepad',
       },
     ],
     stackEyebrow: 'БЕЗ ESCROW И ШИФРОВАНИЯ',
@@ -340,10 +340,10 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     ],
     offerCta: 'Собрать корзину',
     faqTitle: 'Частые вопросы',
-    faqSub: 'Ответы по доставке, совместимости, лицензиям и оптовым скидкам.',
+    faqSub: 'Ответы по доставке, оплате через İtemsatış, совместимости и оптовым скидкам.',
     bannerTitle: 'Обновите инфраструктуру сервера уже сегодня',
     bannerDesc:
-      'Выберите нужные скрипты в каталоге или закажите цифровые лицензии на İtemsatış.',
+      'Выберите нужные скрипты в каталоге и безопасно оформите заказ через наш официальный магазин İtemsatış.',
     bannerPrimary: 'В каталог',
     bannerSecondary: 'Связаться',
   },
@@ -355,7 +355,7 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     heroSubtitle:
       'Plus de 6 446 scripts, MLO et véhicules open-source sans chiffrement, au tarif fixe de 100₺ et -50% dès 15 articles.',
     heroCta: 'Explorer le catalogue',
-    heroSecondaryCta: 'Voir les licences →',
+    heroSecondaryCta: 'Boutique İtemsatış',
     scrollPill: 'Domaines clés',
     whyTitle: 'Pourquoi Restricted Studio',
     whyBody:
@@ -368,7 +368,7 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     areasHeading: 'Principaux domaines',
     areasHeadingAccent: 'Restricted Studio',
     areasSub:
-      'Des systèmes de base aux intérieurs MLO optimisés jusqu’aux licences numériques officielles.',
+      'Des systèmes de base aux intérieurs MLO optimisés jusqu’à la série GTA VI vérifiée via İtemsatış.',
     inspectCta: 'Voir la catégorie',
     areas: [
       {
@@ -412,12 +412,12 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         icon: 'shirt',
       },
       {
-        key: 'licenses',
-        title: 'Licences Numériques',
-        count: '17+ Offres',
-        desc: 'Boutique officielle İtemsatış pour outils IA, design et logiciels.',
-        href: '/lisanslar',
-        icon: 'key',
+        key: 'gtavi',
+        title: 'GTA VI · PlayStation 48h',
+        count: '499₺',
+        desc: 'Accès numérique 48 h GTA VI Ultimate Edition et série spéciale FiveM sur İtemsatış #6103139.',
+        href: '/GTAVI',
+        icon: 'gamepad',
       },
     ],
     stackEyebrow: 'POLITIQUE ZÉRO ESCROW',
@@ -435,10 +435,10 @@ const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     ],
     offerCta: 'Composer mon panier',
     faqTitle: 'Questions Fréquentes',
-    faqSub: 'Tout savoir sur la livraison, les licences et les remises sur volume.',
+    faqSub: 'Tout savoir sur la livraison, les commandes İtemsatış et les remises sur volume.',
     bannerTitle: 'Faites évoluer votre infrastructure dès aujourd’hui',
     bannerDesc:
-      'Parcourez plus de 6 446 ressources ou explorez nos licences numériques vérifiées.',
+      'Parcourez plus de 6 446 ressources et commandez en toute sécurité sur notre boutique officielle İtemsatış.',
     bannerPrimary: 'Ouvrir le catalogue',
     bannerSecondary: 'Nous contacter',
   },
@@ -481,12 +481,14 @@ function renderAreaIcon(kind: HomeLocaleCopy['areas'][number]['icon']) {
           <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
         </svg>
       );
-    case 'key':
+    case 'gamepad':
       return (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <circle cx="7.5" cy="15.5" r="4.5" />
-          <path d="M21 2l-9.6 9.6" />
-          <path d="M15.5 7.5l3 3L22 7l-3-3" />
+          <rect x="2" y="6" width="20" height="12" rx="4" />
+          <line x1="6" y1="12" x2="10" y2="12" />
+          <line x1="8" y1="10" x2="8" y2="14" />
+          <circle cx="15.5" cy="11" r="1" fill="currentColor" />
+          <circle cx="18" cy="13" r="1" fill="currentColor" />
         </svg>
       );
   }
@@ -585,10 +587,22 @@ CREATE TABLE IF NOT EXISTS \`restricted_records\` (
             <p className="st-hero-subtitle">{copy.heroSubtitle}</p>
 
             <div className="st-hero-actions is-row">
-              <Link href="/lisanslar" className="st-pill-btn is-outline st-hero-cta-secondary">
-                <span className="st-play-dot" aria-hidden="true">▶</span>
-                <span>{copy.heroSecondaryCta.replace(/\s*→$/, '')}</span>
-              </Link>
+              <a
+                href={ITEMSATIS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="st-pill-btn is-outline st-hero-cta-secondary"
+              >
+                <Image
+                  src="/assets/itemsatis-icon.png"
+                  alt="İtemsatış"
+                  width={16}
+                  height={16}
+                  sizes="16px"
+                  style={{ borderRadius: '4px', objectFit: 'contain' }}
+                />
+                <span>{copy.heroSecondaryCta} ↗</span>
+              </a>
               <Link href="/katalog" className="st-pill-btn is-ember st-hero-cta">
                 {copy.heroCta}
               </Link>

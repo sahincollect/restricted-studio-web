@@ -4,19 +4,18 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link';
 import SiteNavbar from '@/components/SiteNavbar';
 import SiteFooter from '@/components/SiteFooter';
-import ShopierLogo from '@/components/ShopierLogo';
 import { HeroPrismBackdrop } from '@/components/StudioReveal';
 import { useI18n } from '@/components/I18nProvider';
 import type { DashboardSessionMeta } from '@/lib/customer-session';
 import type { UserProfileRecord } from '@/lib/account-store';
 import type { OrderMessageRecord, OrderRecord, OrderStatus } from '@/lib/orders-store';
-import { formatCountdownMmSs, getOrderRemainingSeconds } from '@/lib/order-timer';
 import type { Locale } from '@/lib/i18n';
+
+const ITEMSATIS_URL = 'https://www.itemsatis.com/p/saintstudio';
 
 interface AccountPortalClientProps {
   initialProfile: UserProfileRecord;
   initialOrders: OrderRecord[];
-  initialLicenseCount: number;
   initialSessionMeta: DashboardSessionMeta;
   initialTab?: 'orders' | 'profile' | 'security';
   initialOrderRef?: string;
@@ -81,11 +80,7 @@ const ACCT_UI: Record<
     noOrdersTitle: string;
     noOrdersDesc: string;
     goCatalog: string;
-    goLicenses: string;
-    payShopierBtn: string;
-    paymentWindowLbl: string;
-    verifyPayBtn: string;
-    verifyingPayBtn: string;
+    goItemsatis: string;
     vaultTitle: string;
     vaultCode: string;
     vaultLink: string;
@@ -110,7 +105,6 @@ const ACCT_UI: Record<
     newPassLbl: string;
     updatePassBtn: string;
     logoutAllBtn: string;
-    licensesShortcut: string;
     copyText: string;
     copiedText: string;
     steps: [string, string, string, string];
@@ -119,22 +113,18 @@ const ACCT_UI: Record<
   tr: {
     eyebrow: 'HESABIM & TESLİMAT MERKEZİ',
     title: 'Profil Ayarları ve Kişiye Özel Teslimat',
-    subtitle: 'Shopier siparişlerinizi takip edin, size özel teslimat sohbetinden yetkililerle görüşün ve hesap ayarlarınızı yönetin.',
-    tabOrders: 'Siparişler & Teslimat Sohbeti',
+    subtitle: 'İtemsatış siparişlerinizi ve canlı destek görüşmelerinizi takip edin, yetkililerle birebir yazışın ve hesap ayarlarınızı yönetin.',
+    tabOrders: 'Siparişler & Destek Sohbeti',
     tabProfile: 'Profil & Fotoğraf',
     tabSecurity: 'Güvenlik & Bağlantılar',
     slaTitle: 'KURUMSAL TESLİMAT STANDARTI',
     slaText: 'Ürünlerimiz ortalama 2 saat içerisinde teslim edilmektedir. Yoğunluk vb. durumlarda teslimat süresi 6 ila 24 saate uzayabilmektedir.',
-    noOrdersTitle: 'Henüz Shopier siparişiniz bulunmuyor',
-    noOrdersDesc: 'Katalogdan veya dijital lisans vitrininden seçtiğiniz ürünler için Shopier ödeme linki ve kişiye özel teslimat odası otomatik olarak açılır.',
+    noOrdersTitle: 'Henüz aktif sipariş veya destek kaydınız yok',
+    noOrdersDesc: 'Katalogdan seçtiğiniz paketleri İtemsatış resmi mağazamız üzerinden güvenle edinebilir veya canlı mesajlaşma merkezinden ekibimizle doğrudan yazışabilirsiniz.',
     goCatalog: 'Kataloğu İncele',
-    goLicenses: 'Lisans Vitrini',
-    payShopierBtn: "Shopier'de Öde ↗",
-    paymentWindowLbl: 'Kalan Süre',
-    verifyPayBtn: 'Ödemeyi Kontrol Et',
-    verifyingPayBtn: 'Kontrol Ediliyor...',
+    goItemsatis: 'İtemsatış Mağazası ↗',
     vaultTitle: 'TESLİMAT KASASI (KURUMSAL TESLİM)',
-    vaultCode: 'Aktivasyon / Lisans Kodu',
+    vaultCode: 'Erişim / Teslimat Kodu',
     vaultLink: 'Teslimat Dosyası / Bağlantısı',
     vaultNote: 'Kurulum & Teslimat Notu',
     chatTitle: 'Kişiye Özel Teslimat Sohbeti',
@@ -157,30 +147,25 @@ const ACCT_UI: Record<
     newPassLbl: 'YENİ ŞİFRE',
     updatePassBtn: 'Şifreyi Güncelle',
     logoutAllBtn: 'Tüm Cihazlardan Çıkış Yap',
-    licensesShortcut: 'Lisans Portalı',
     copyText: 'Kopyala',
     copiedText: 'Kopyalandı',
-    steps: ['Referans Oluşturuldu', 'Shopier Ödeme', 'Hazırlanıyor (2s–24s)', 'Teslim Edildi'],
+    steps: ['Kayıt Oluşturuldu', 'İtemsatış Onayı', 'Hazırlanıyor (2s–24s)', 'Teslim Edildi'],
   },
   en: {
     eyebrow: 'MY ACCOUNT & DELIVERY WORKSPACE',
     title: 'Profile Settings & Private Delivery Chat',
-    subtitle: 'Track Shopier orders, chat directly with fulfillment engineers in your private order room, and manage profile settings.',
-    tabOrders: 'Orders & Delivery Chat',
+    subtitle: 'Track İtemsatış orders and live support conversations, chat directly with fulfillment engineers, and manage your profile.',
+    tabOrders: 'Orders & Support Chat',
     tabProfile: 'Profile & Avatar',
     tabSecurity: 'Security & Logins',
     slaTitle: 'FULFILLMENT SLA POLICY',
     slaText: 'Digital products are delivered within 2 hours on average. During high volume or verification queues, delivery may extend to 6–24 hours.',
-    noOrdersTitle: 'No Shopier orders yet',
-    noOrdersDesc: 'Checking out from the Catalog or Store creates a custom Shopier payment link and opens a private 1-on-1 delivery room here.',
+    noOrdersTitle: 'No active orders or support threads yet',
+    noOrdersDesc: 'Order packages via our official İtemsatış storefront or open the Live Messaging Center to chat directly with our team.',
     goCatalog: 'Browse Catalog',
-    goLicenses: 'License Store',
-    payShopierBtn: 'Pay on Shopier ↗',
-    paymentWindowLbl: 'Expires in',
-    verifyPayBtn: 'Verify Payment',
-    verifyingPayBtn: 'Checking...',
+    goItemsatis: 'İtemsatış Store ↗',
     vaultTitle: 'DIGITAL DELIVERY VAULT',
-    vaultCode: 'Activation / License Code',
+    vaultCode: 'Access / Delivery Code',
     vaultLink: 'Download / Delivery URL',
     vaultNote: 'Delivery & Setup Notes',
     chatTitle: 'Private Order Delivery Chat',
@@ -203,30 +188,25 @@ const ACCT_UI: Record<
     newPassLbl: 'NEW PASSWORD',
     updatePassBtn: 'Update Password',
     logoutAllBtn: 'Sign Out All Devices',
-    licensesShortcut: 'License Portal',
     copyText: 'Copy',
     copiedText: 'Copied',
-    steps: ['Reference Created', 'Shopier Payment', 'Preparing (2h–24h)', 'Delivered'],
+    steps: ['Reference Created', 'İtemsatış Confirmed', 'Preparing (2h–24h)', 'Delivered'],
   },
   ru: {
     eyebrow: 'МОЙ АККАУНТ И ДОСТАВКА',
     title: 'Профиль и персональный чат выдачи',
-    subtitle: 'Отслеживайте заказы Shopier, общайтесь с инженерами выдачи в личной комнате заказа и настраивайте профиль.',
-    tabOrders: 'Заказы и чат доставки',
+    subtitle: 'Отслеживайте заказы İtemsatış и диалоги поддержки, общайтесь с инженерами и управляйте профилем.',
+    tabOrders: 'Заказы и чат поддержки',
     tabProfile: 'Профиль и фото',
     tabSecurity: 'Безопасность',
     slaTitle: 'СРОКИ ВЫДАЧИ ЗАКАЗОВ',
     slaText: 'В среднем заказы выдаются в течение 2 часов. При высокой нагрузке срок выдачи может составлять от 6 до 24 часов.',
-    noOrdersTitle: 'У вас пока нет заказов Shopier',
-    noOrdersDesc: 'При оформлении в каталоге или магазине автоматически создаётся ссылка Shopier и персональный чат доставки.',
+    noOrdersTitle: 'У вас пока нет активных заказов или диалогов',
+    noOrdersDesc: 'Оформляйте заказы через официальный магазин İtemsatış или начните чат с нашей командой в центре сообщений.',
     goCatalog: 'В каталог',
-    goLicenses: 'Магазин лицензий',
-    payShopierBtn: 'Оплатить в Shopier ↗',
-    paymentWindowLbl: 'Осталось',
-    verifyPayBtn: 'Проверить оплату',
-    verifyingPayBtn: 'Проверка...',
+    goItemsatis: 'Магазин İtemsatış ↗',
     vaultTitle: 'ХРАНИЛИЩЕ ВЫДАЧИ',
-    vaultCode: 'Ключ активации',
+    vaultCode: 'Код доступа / доставки',
     vaultLink: 'Ссылка на скачивание',
     vaultNote: 'Инструкция по установке',
     chatTitle: 'Персональный чат доставки',
@@ -249,30 +229,25 @@ const ACCT_UI: Record<
     newPassLbl: 'НОВЫЙ ПАРОЛЬ',
     updatePassBtn: 'Обновить пароль',
     logoutAllBtn: 'Выйти со всех устройств',
-    licensesShortcut: 'Портал лицензий',
     copyText: 'Копировать',
     copiedText: 'Скопировано',
-    steps: ['Заказ создан', 'Оплата Shopier', 'Подготовка (2ч–24ч)', 'Выдано'],
+    steps: ['Заказ создан', 'Подтверждение İtemsatış', 'Подготовка (2ч–24ч)', 'Выдано'],
   },
   fr: {
     eyebrow: 'MON COMPTE & LIVRAISON',
     title: 'Paramètres du profil et salon de livraison privé',
-    subtitle: 'Suivez vos commandes Shopier, échangez dans votre espace de livraison personnel et configurez votre profil.',
-    tabOrders: 'Commandes & Chat privé',
+    subtitle: 'Suivez vos commandes İtemsatış et discussions de support, échangez en direct et configurez votre profil.',
+    tabOrders: 'Commandes & Support',
     tabProfile: 'Profil & Photo',
     tabSecurity: 'Sécurité & Connexions',
     slaTitle: 'DÉLAI DE LIVRAISON',
     slaText: 'Nos produits numériques sont livrés en moyenne sous 2 heures. En cas de forte affluence, le délai peut aller de 6 à 24 heures.',
-    noOrdersTitle: 'Aucune commande Shopier pour le moment',
-    noOrdersDesc: 'Le passage par Shopier dans le catalogue ou la boutique génère un lien de paiement et un salon de livraison dédié.',
+    noOrdersTitle: 'Aucune commande ou discussion active',
+    noOrdersDesc: 'Commandez vos packs sur notre boutique officielle İtemsatış ou démarrez une discussion dans la messagerie en direct.',
     goCatalog: 'Voir le catalogue',
-    goLicenses: 'Boutique Licences',
-    payShopierBtn: 'Payer sur Shopier ↗',
-    paymentWindowLbl: 'Expire dans',
-    verifyPayBtn: 'Vérifier le paiement',
-    verifyingPayBtn: 'Vérification...',
+    goItemsatis: 'Boutique İtemsatış ↗',
     vaultTitle: 'COFFRE DE LIVRAISON',
-    vaultCode: 'Code / Licence',
+    vaultCode: 'Code d’accès / livraison',
     vaultLink: 'Lien de téléchargement',
     vaultNote: 'Notes d’installation',
     chatTitle: 'Salon de livraison privé',
@@ -295,10 +270,9 @@ const ACCT_UI: Record<
     newPassLbl: 'NOUVEAU MOT DE PASSE',
     updatePassBtn: 'Mettre à jour',
     logoutAllBtn: 'Déconnecter tous les appareils',
-    licensesShortcut: 'Portail Licences',
     copyText: 'Copier',
     copiedText: 'Copié',
-    steps: ['Référence créée', 'Paiement Shopier', 'Préparation (2h–24h)', 'Livré'],
+    steps: ['Référence créée', 'Validation İtemsatış', 'Préparation (2h–24h)', 'Livré'],
   },
 };
 
@@ -338,7 +312,6 @@ export function renderAvatarVisual(avatarUrl: string | null | undefined, display
 export default function AccountPortalClient({
   initialProfile,
   initialOrders,
-  initialLicenseCount,
   initialSessionMeta,
   initialTab = 'orders',
   initialOrderRef,
@@ -364,9 +337,6 @@ export default function AccountPortalClient({
   const [chatLoading, setChatLoading] = useState(false);
   const [chatText, setChatText] = useState('');
   const [chatSending, setChatSending] = useState(false);
-  const [verifyingPay, setVerifyingPay] = useState(false);
-  const [pendingRemainingSecs, setPendingRemainingSecs] = useState<number>(900);
-  const autoExpiredVerifyRef = useRef<string | null>(null);
   const [tgState, setTgState] = useState<{
     configured: boolean;
     linked: boolean;
@@ -510,49 +480,6 @@ export default function AccountPortalClient({
     }
   };
 
-  const handleVerifyPayment = useCallback(async () => {
-    if (!selectedRef || verifyingPay) return;
-    setVerifyingPay(true);
-    setNotice(null);
-    try {
-      const res = await fetch(`/api/orders/${encodeURIComponent(selectedRef)}/verify`, {
-        method: 'POST',
-        credentials: 'same-origin',
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Kontrol başarısız.');
-      if (data.order) {
-        setActiveOrder(data.order);
-        setOrders((prev) => prev.map((o) => (o.referenceCode === selectedRef ? data.order : o)));
-      }
-      if (Array.isArray(data.messages)) {
-        setMessages(data.messages);
-      }
-      setNotice({ type: data.matched ? 'ok' : 'err', text: data.message });
-    } catch (err: unknown) {
-      setNotice({ type: 'err', text: err instanceof Error ? err.message : 'Kontrol hatası.' });
-    } finally {
-      setVerifyingPay(false);
-    }
-  }, [selectedRef, verifyingPay]);
-
-  useEffect(() => {
-    if (!activeOrder || activeOrder.status !== 'pending_payment' || activeOrder.paymentProvider !== 'shopier') {
-      return;
-    }
-    const tick = () => {
-      const secs = getOrderRemainingSeconds(activeOrder);
-      setPendingRemainingSecs(secs);
-      if (secs === 0 && autoExpiredVerifyRef.current !== activeOrder.referenceCode) {
-        autoExpiredVerifyRef.current = activeOrder.referenceCode;
-        void handleVerifyPayment();
-      }
-    };
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, [activeOrder, handleVerifyPayment]);
-
   const handleAvatarFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -677,15 +604,19 @@ export default function AccountPortalClient({
                 <div className="rs-acct-meta-row">
                   <span>{profile.email || `@${profile.username}`}</span>
                   {profile.discordHandle && <span>· Discord: {profile.discordHandle}</span>}
-                  <span>· Lisanslar: {initialLicenseCount}</span>
                 </div>
               </div>
             </div>
 
             <div className="rs-acct-actions">
-              <Link href="/dashboard" className="st-pill-btn is-outline is-sm">
-                {ui.licensesShortcut}
-              </Link>
+              <a
+                href={ITEMSATIS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="st-pill-btn is-itemsatis is-sm"
+              >
+                {ui.goItemsatis}
+              </a>
             </div>
           </section>
 
@@ -705,11 +636,16 @@ export default function AccountPortalClient({
               <span className="rs-acct-ov-meta">2s – 24s SLA · 1-1</span>
             </button>
 
-            <Link href="/dashboard" className="rs-acct-overview-card">
-              <span className="rs-acct-ov-kicker">{ui.licensesShortcut}</span>
-              <strong className="rs-acct-ov-val">{initialLicenseCount}</strong>
-              <span className="rs-acct-ov-meta">R-AI &amp; HWID →</span>
-            </Link>
+            <a
+              href={ITEMSATIS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rs-acct-overview-card"
+            >
+              <span className="rs-acct-ov-kicker">İTEMSATIŞ</span>
+              <strong className="rs-acct-ov-val">Resmi Mağaza</strong>
+              <span className="rs-acct-ov-meta">itemsatis.com/p/saintstudio ↗</span>
+            </a>
 
             <button
               type="button"
@@ -848,9 +784,14 @@ export default function AccountPortalClient({
                       <Link href="/katalog" className="st-pill-btn is-ember is-sm">
                         {ui.goCatalog}
                       </Link>
-                      <Link href="/lisanslar" className="st-pill-btn is-outline is-sm">
-                        {ui.goLicenses}
-                      </Link>
+                      <a
+                        href={ITEMSATIS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="st-pill-btn is-itemsatis is-sm"
+                      >
+                        {ui.goItemsatis}
+                      </a>
                     </div>
                   </div>
                 ) : (
@@ -906,33 +847,15 @@ export default function AccountPortalClient({
                       </div>
 
                       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
-                        {activeOrder.status === 'pending_payment' && activeOrder.shopierCheckoutUrl && (
-                          <>
-                            {activeOrder.paymentProvider === 'shopier' && (
-                              <span className="rs-status-badge is-warn">
-                                {ui.paymentWindowLbl}: {formatCountdownMmSs(pendingRemainingSecs)}
-                              </span>
-                            )}
-                            {pendingRemainingSecs > 0 && (
-                              <a
-                                href={activeOrder.shopierCheckoutUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="st-pill-btn is-shopier is-sm"
-                              >
-                                <ShopierLogo width={15} height={15} />
-                                <span>{ui.payShopierBtn}</span>
-                              </a>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => void handleVerifyPayment()}
-                              disabled={verifyingPay}
-                              className="st-pill-btn is-light is-sm"
-                            >
-                              {verifyingPay ? ui.verifyingPayBtn : ui.verifyPayBtn}
-                            </button>
-                          </>
+                        {activeOrder.status === 'pending_payment' && (
+                          <a
+                            href={ITEMSATIS_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="st-pill-btn is-itemsatis is-sm"
+                          >
+                            {ui.goItemsatis}
+                          </a>
                         )}
                       </div>
                     </div>

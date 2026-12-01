@@ -313,27 +313,6 @@ export function validateAvatarInput(
   }
 }
 
-export const ShopierCheckoutSchema = z.discriminatedUnion('source', [
-  z
-    .object({
-      source: z.literal('catalog'),
-      itemIds: z
-        .array(z.string().trim().regex(/^RS-CAT-\d{4,6}$/, 'Geçersiz katalog öğe kodu.'))
-        .min(1, 'Sepetinizde en az 1 ürün bulunmalıdır.')
-        .max(200, 'Tek siparişte en fazla 200 modül seçebilirsiniz.'),
-      note: z.string().trim().max(400).optional().default(''),
-    })
-    .strict(),
-  z
-    .object({
-      source: z.literal('store'),
-      productId: z.string().trim().regex(STORE_PRODUCT_ID_RE, 'Geçersiz mağaza ürün kimliği.'),
-      quantity: z.number().int().min(1).max(10).optional().default(1),
-      note: z.string().trim().max(400).optional().default(''),
-    })
-    .strict(),
-]);
-
 export const OrderMessageSchema = z
   .object({
     body: z

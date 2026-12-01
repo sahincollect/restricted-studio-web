@@ -58,7 +58,7 @@ function RegisterFormContent() {
         throw new Error(data.message || t.auth.anonStartError);
       }
 
-      window.location.assign('/dashboard');
+      window.location.assign('/hesabim');
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : t.auth.anonGenericError;
       setError(msg);
@@ -127,7 +127,7 @@ function RegisterFormContent() {
       }
 
       if (apiData.authenticated) {
-        window.location.assign('/dashboard');
+        window.location.assign('/hesabim');
       } else {
         setInfoMessage(apiData.message);
         setPassword('');

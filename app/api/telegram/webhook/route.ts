@@ -130,7 +130,7 @@ export async function POST(request: Request) {
         chatId,
         [
           `✅ <b>Admin Telegram Bildirimleri Etkinleştirildi!</b>`,
-          `Yeni siparişler, Shopier ödeme onayları, müşteri mesajları ve 15 dk zaman aşımı uyarıları artık bu sohbete düşecektir.`,
+          `Yeni siparişler, ödeme onayları ve müşteri mesajları artık bu sohbete düşecektir.`,
           ``,
           `Kalıcı env için Chat ID'niz: <code>${escapeTelegramHtml(chatId)}</code>`,
         ].join('\n'),

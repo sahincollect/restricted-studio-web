@@ -5,7 +5,6 @@ import { guardApiRequest, parseJsonBodySafe } from '@/lib/security-server';
 import { AdminOrderActionSchema, isSafeHttpsUrl, sanitizePlainText } from '@/lib/validation';
 import {
   appendOrderMessage,
-  fulfillDeliveredOrderOnShopier,
   getOrderWithMessages,
   updateOrderStatusAndDelivery,
   type DeliveryPayload,
@@ -178,8 +177,6 @@ export async function POST(
     deliveryPayload,
   });
 
-  const shopierFulfilled = await fulfillDeliveredOrderOnShopier(deliveredOrder);
-
   await appendOrderMessage({
     order: deliveredOrder,
     senderUserId: null,
@@ -198,7 +195,7 @@ export async function POST(
     action: 'ADMIN_ORDER_DELIVERED',
     resourceType: 'order',
     resourceId: deliveredOrder.referenceCode,
-    afterState: { status: 'delivered', hasCode: Boolean(cleanCode), hasUrl: Boolean(cleanUrl), shopierFulfilled },
+    afterState: { status: 'delivered', hasCode: Boolean(cleanCode), hasUrl: Boolean(cleanUrl) },
   });
 
   await dispatchOrderNotification({
@@ -214,7 +211,6 @@ export async function POST(
     success: true,
     order: fresh.order,
     messages: fresh.messages,
-    shopierFulfilled,
     message: `Sipariş (${deliveredOrder.referenceCode}) teslim edildi olarak işaretlendi.`,
   });
 }

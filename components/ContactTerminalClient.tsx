@@ -50,7 +50,7 @@ const CONTACT_I18N: Record<Locale, ContactCopy> = {
   tr: {
     eyebrow: 'KURUMSAL İLETİŞİM',
     heading: 'Bizimle İletişime Geçin',
-    lead: 'Paket lisansları, 15+ toplu alım süreçleri ve kurumsal teknik destek talepleriniz için resmi iletişim kanallarımız üzerinden ekibimize ulaşabilirsiniz.',
+    lead: 'Katalog paketleri, 15+ toplu alım süreçleri ve kurumsal teknik destek talepleriniz için resmi iletişim kanallarımız üzerinden ekibimize ulaşabilirsiniz.',
     emailLabel: 'RESMİ E-POSTA',
     copyBtn: 'Kopyala',
     copiedBtn: 'Kopyalandı ✓',
@@ -88,7 +88,7 @@ const CONTACT_I18N: Record<Locale, ContactCopy> = {
   en: {
     eyebrow: 'CORPORATE CONTACT',
     heading: 'Contact Our Team',
-    lead: 'Reach our team through our official channels for package licensing, 15+ bulk purchasing inquiries, and technical support.',
+    lead: 'Reach our team through our official channels for catalog packages, 15+ bulk purchasing inquiries, and technical support.',
     emailLabel: 'OFFICIAL EMAIL',
     copyBtn: 'Copy',
     copiedBtn: 'Copied ✓',
@@ -109,7 +109,7 @@ const CONTACT_I18N: Record<Locale, ContactCopy> = {
     otherOption: 'Other',
     topics: [
       'Catalog & Package Consultation',
-      'Bulk Licensing (15+ Packs · 50% Off)',
+      'Bulk Orders (15+ Packs · 50% Off)',
       'Technical Support & Setup',
       'Enterprise Partnership & Custom Work',
     ],

@@ -19,7 +19,6 @@ interface FooterCopy {
   nav: {
     home: string;
     catalog: string;
-    licenses: string;
     about: string;
     status: string;
     contact: string;
@@ -31,17 +30,16 @@ interface FooterCopy {
 const FOOTER_COPY: Record<Locale, FooterCopy> = {
   tr: {
     tagline:
-      'Açık kaynak FiveM altyapıları, 6.446+ doğrulanmış modüler paket ve İtemsatış güvenceli dijital lisans platformu.',
+      'Açık kaynak FiveM altyapıları, 6.446+ doğrulanmış modüler paket ve İtemsatış güvenceli dijital teslimat platformu.',
     explore: 'SAYFALAR',
     channels: 'RESMİ KANALLAR',
     legalCol: 'YASAL & POLİTİKALAR',
     legal: '© 2026 Restricted Studio. Tüm hakları saklıdır.',
     disclaimer:
-      'FiveM® ve Rockstar Games® ile resmi bir bağlantısı yoktur; tüm yazılım paketleri ve lisanslar bağımsız geliştirici stüdyosu tarafından sunulmaktadır.',
+      'FiveM® ve Rockstar Games® ile resmi bir bağlantısı yoktur; tüm yazılım paketleri bağımsız geliştirici stüdyosu tarafından sunulmaktadır.',
     nav: {
       home: 'Ana Sayfa',
       catalog: 'Katalog Arşivi',
-      licenses: 'Dijital Lisanslar',
       about: 'GTA VI Özel Seri',
       status: 'Sistem Durumu',
       contact: 'İletişim',
@@ -51,17 +49,16 @@ const FOOTER_COPY: Record<Locale, FooterCopy> = {
   },
   en: {
     tagline:
-      'Open-source FiveM architectures, 6,446+ verified modules, and digital software licensing backed by İtemsatış escrow.',
+      'Open-source FiveM architectures, 6,446+ verified modules, and digital delivery backed exclusively by İtemsatış escrow.',
     explore: 'PAGES',
     channels: 'OFFICIAL CHANNELS',
     legalCol: 'LEGAL & POLICIES',
     legal: '© 2026 Restricted Studio. All rights reserved.',
     disclaimer:
-      'Not affiliated with FiveM® or Rockstar Games®; all software packages and licenses are independently distributed.',
+      'Not affiliated with FiveM® or Rockstar Games®; all software packages are independently distributed.',
     nav: {
       home: 'Home',
       catalog: 'Catalog Archive',
-      licenses: 'Digital Licenses',
       about: 'GTA VI Special Series',
       status: 'System Status',
       contact: 'Contact',
@@ -71,17 +68,16 @@ const FOOTER_COPY: Record<Locale, FooterCopy> = {
   },
   ru: {
     tagline:
-      'Инфраструктуры FiveM с открытым исходным кодом, более 6 446 модулей и цифровые лицензии через İtemsatış.',
+      'Инфраструктуры FiveM с открытым исходным кодом, более 6 446 модулей и безопасные заказы через İtemsatış.',
     explore: 'РАЗДЕЛЫ',
     channels: 'КАНАЛЫ СВЯЗИ',
     legalCol: 'ПРАВОВЫЕ ДОКУМЕНТЫ',
     legal: '© 2026 Restricted Studio. Все права защищены.',
     disclaimer:
-      'Не связано с FiveM® или Rockstar Games®; все модули и лицензии распространяются независимо.',
+      'Не связано с FiveM® или Rockstar Games®; все модули распространяются независимо.',
     nav: {
       home: 'Главная',
       catalog: 'Каталог',
-      licenses: 'Лицензии',
       about: 'GTA VI Серия',
       status: 'Статус систем',
       contact: 'Контакты',
@@ -91,17 +87,16 @@ const FOOTER_COPY: Record<Locale, FooterCopy> = {
   },
   fr: {
     tagline:
-      'Architectures FiveM open-source, plus de 6 446 modules vérifiés et licences numériques sécurisées via İtemsatış.',
+      'Architectures FiveM open-source, plus de 6 446 modules vérifiés et livraison sécurisée exclusivement via İtemsatış.',
     explore: 'PAGES',
     channels: 'CANAUX OFFICIELS',
     legalCol: 'MENTIONS & POLITIQUES',
     legal: '© 2026 Restricted Studio. Tous droits réservés.',
     disclaimer:
-      'Sans affiliation officielle avec FiveM® ou Rockstar Games®; tous les scripts et licences sont distribués de manière indépendante.',
+      'Sans affiliation officielle avec FiveM® ou Rockstar Games®; tous les scripts sont distribués de manière indépendante.',
     nav: {
       home: 'Accueil',
       catalog: 'Catalogue',
-      licenses: 'Licences numériques',
       about: 'Série GTA VI',
       status: 'Statut système',
       contact: 'Contact',
@@ -126,7 +121,7 @@ export default function SiteFooter({ mainOrigin = '' }: { mainOrigin?: string })
       <Link
         key={href}
         href={href}
-        prefetch={href === '/dashboard' || href === '/hesabim' ? false : undefined}
+        prefetch={href === '/hesabim' ? false : undefined}
         className="st-footer-link"
       >
         {label}
@@ -147,6 +142,27 @@ export default function SiteFooter({ mainOrigin = '' }: { mainOrigin?: string })
               className="st-brand-mark"
             />
             <span className="st-footer-brand-title">RESTRICTED STUDIO</span>
+            <span className="st-brand-collab-x" aria-hidden="true">
+              ×
+            </span>
+            <a
+              href={ITEMSATIS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="st-brand-partner"
+              title={copy.itemsatis}
+              aria-label={copy.itemsatis}
+            >
+              <Image
+                src="/assets/itemsatis-icon.png"
+                alt=""
+                width={16}
+                height={16}
+                sizes="16px"
+                className="st-brand-partner-icon"
+              />
+              <span className="st-brand-partner-name">İTEMSATIŞ</span>
+            </a>
           </div>
           <p className="st-footer-tagline">{copy.tagline}</p>
           <a href="mailto:info@restrictedstudio.shop" className="st-footer-mail">
@@ -159,7 +175,6 @@ export default function SiteFooter({ mainOrigin = '' }: { mainOrigin?: string })
           <div className="st-footer-links">
             {linkOrA('/', copy.nav.home)}
             {linkOrA('/katalog', copy.nav.catalog)}
-            {linkOrA('/lisanslar', copy.nav.licenses)}
             {linkOrA('/GTAVI', copy.nav.about)}
             {linkOrA('/status', copy.nav.status, true)}
             {linkOrA('/iletisim', copy.nav.contact)}

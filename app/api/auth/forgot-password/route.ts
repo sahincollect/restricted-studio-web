@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     const supabase = createClientSupabase();
     const origin = new URL(request.url).origin;
     await supabase.auth.resetPasswordForEmail(email.toLowerCase(), {
-      redirectTo: `${origin}/auth/callback?next=/dashboard`,
+      redirectTo: `${origin}/auth/callback?next=/hesabim`,
     });
   } catch {
     // Intentionally suppressed to prevent user enumeration

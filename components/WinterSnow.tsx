@@ -28,7 +28,6 @@ export default function WinterSnow() {
   const isSnowDisabled =
     pathname === '/' ||
     pathname?.startsWith('/katalog') ||
-    pathname?.startsWith('/lisanslar') ||
     pathname?.startsWith('/iletisim');
 
   useEffect(() => {

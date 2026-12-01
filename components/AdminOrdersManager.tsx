@@ -5,10 +5,8 @@ import type { OrderMessageRecord, OrderRecord } from '@/lib/orders-store';
 
 export default function AdminOrdersManager() {
   const [orders, setOrders] = useState<OrderRecord[]>([]);
-  const [shopierConfigured, setShopierConfigured] = useState<boolean>(false);
   const [tableReady, setTableReady] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(true);
-  const [syncing, setSyncing] = useState<boolean>(false);
   const [selectedRef, setSelectedRef] = useState<string | null>(null);
   const [threadFilter, setThreadFilter] = useState<'all' | 'orders' | 'support'>('all');
   const [selectedOrder, setSelectedOrder] = useState<OrderRecord | null>(null);
@@ -19,7 +17,7 @@ export default function AdminOrdersManager() {
   const [licenseCode, setLicenseCode] = useState('');
   const [downloadUrl, setDownloadUrl] = useState('');
   const [instructions, setInstructions] = useState(
-    'Kurulum dosyası / lisans aktivasyon adımları hazır. Sorunuz olursa bu oda üzerinden yanıt verebilirsiniz.'
+    'Kurulum dosyası / teslimat adımları hazır. Sorunuz olursa bu oda üzerinden yanıt verebilirsiniz.'
   );
   const [busy, setBusy] = useState(false);
   const [tgInfo, setTgInfo] = useState<{
@@ -42,7 +40,6 @@ export default function AdminOrdersManager() {
       const data = await res.json();
       if (res.ok && data.success) {
         setOrders(data.orders || []);
-        setShopierConfigured(Boolean(data.shopierConfigured));
         setTableReady(Boolean(data.tableReady));
         if (!selectedRef && Array.isArray(data.orders) && data.orders.length > 0) {
           setSelectedRef(data.orders[0].referenceCode);
@@ -123,29 +120,6 @@ export default function AdminOrdersManager() {
     if (selectedRef) void loadOrderThread(selectedRef);
   }, [selectedRef, loadOrderThread]);
 
-  const handleSyncShopier = async () => {
-    setSyncing(true);
-    setStatusMsg(null);
-    try {
-      const res = await fetch('/api/admin/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify({ action: 'sync_shopier' }),
-      });
-      const data = await res.json();
-      setStatusMsg(data.message || 'Shopier senkronizasyonu tamamlandı.');
-      if (res.ok && Array.isArray(data.orders)) {
-        setOrders(data.orders);
-        if (selectedRef) await loadOrderThread(selectedRef);
-      }
-    } catch {
-      setStatusMsg('Shopier senkronizasyonu sırasında hata oluştu.');
-    } finally {
-      setSyncing(false);
-    }
-  };
-
   const handleReply = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedRef || !replyText.trim() || busy) return;
@@ -206,34 +180,31 @@ export default function AdminOrdersManager() {
     <section className="rs-admin-store-card" aria-labelledby="admin-orders-heading">
       <div className="rs-admin-store-head">
         <div>
-          <div className="rs-admin-store-kicker">SHOPİER ÖDEME &amp; KİŞİYE ÖZEL TESLİMAT</div>
+          <div className="rs-admin-store-kicker">İTEMSATIŞ &amp; CANLI DESTEK TESLİMATI</div>
           <h2 id="admin-orders-heading" className="rs-admin-store-title">
             Siparişler ve Müşteri Teslimat Sohbeti ({orders.length})
           </h2>
           <p className="rs-admin-store-sub">
-            Shopier ödemelerini doğrulayın, müşteri teslimat odasından mesajlaşın ve lisans/dosya paketi teslim edin.
+            Müşteri teslimat odasından mesajlaşın ve kurulum / dosya paketlerini doğrudan teslim edin.
           </p>
         </div>
 
         <div className="rs-admin-store-head-actions">
-          <span
-            style={{
-              fontSize: '11.5px',
-              padding: '6px 12px',
-              borderRadius: '999px',
-              border: '1px solid rgba(255,255,255,0.16)',
-              color: shopierConfigured ? '#4ade80' : '#fca5a5',
-            }}
+          <a
+            href="https://www.itemsatis.com/p/saintstudio"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rs-admin-store-btn-ghost"
           >
-            Shopier API: {shopierConfigured ? 'Etkin' : 'SHOPIER_API_TOKEN Eksik'}
-          </span>
+            İtemsatış Mağazası ↗
+          </a>
           <button
             type="button"
-            onClick={() => void handleSyncShopier()}
-            disabled={syncing}
+            onClick={() => void loadOrders()}
+            disabled={loading}
             className="rs-admin-store-btn-primary"
           >
-            {syncing ? 'Kontrol Ediliyor...' : 'Shopier Siparişlerini Senkronize Et'}
+            {loading ? 'Yenileniyor...' : 'Listeyi Yenile'}
           </button>
         </div>
       </div>
@@ -294,7 +265,7 @@ export default function AdminOrdersManager() {
             color: '#f3f2f2',
           }}
         >
-          Kalıcı Shopier siparişleri için Supabase Dashboard’da <code>supabase/schema.sql</code> içindeki{' '}
+          Kalıcı sipariş ve destek sohbetleri için Supabase Dashboard’da <code>supabase/schema.sql</code> içindeki{' '}
           <code>orders</code>, <code>order_messages</code> ve <code>user_profiles</code> tablolarını çalıştırın.
         </div>
       )}
@@ -320,7 +291,7 @@ export default function AdminOrdersManager() {
         </div>
       ) : orders.length === 0 ? (
         <div style={{ padding: '24px', color: 'rgba(255,255,255,0.6)', fontSize: '13px' }}>
-          Henüz oluşturulmuş Shopier siparişi yok.
+          Henüz oluşturulmuş sipariş veya destek kaydı yok.
         </div>
       ) : (
         <>
@@ -451,7 +422,7 @@ export default function AdminOrdersManager() {
                       type="text"
                       value={licenseCode}
                       onChange={(e) => setLicenseCode(e.target.value)}
-                      placeholder="Aktivasyon / Lisans Kodu (opsiyonel)"
+                      placeholder="Erişim / Teslimat Kodu (opsiyonel)"
                       className="st-input"
                     />
                     <input
