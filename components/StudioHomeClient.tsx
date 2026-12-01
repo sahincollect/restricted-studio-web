@@ -9,7 +9,7 @@ import SiteNavbar from '@/components/SiteNavbar';
 import SiteFooter from '@/components/SiteFooter';
 import PlatformLogosBar from '@/components/PlatformLogosBar';
 import HeroCampaignSlider from '@/components/HeroCampaignSlider';
-import { HeroPrismBackdrop, StudioReveal } from '@/components/StudioReveal';
+import { HeroPrismBackdrop, StudioReveal, VetraHorizonArc } from '@/components/StudioReveal';
 import type { Locale } from '@/lib/i18n';
 
 const ITEMSATIS_URL = 'https://www.itemsatis.com/p/saintstudio';
@@ -552,7 +552,7 @@ CREATE TABLE IF NOT EXISTS \`restricted_records\` (
       <main className="st-main">
         {/* 1. Hero Campaign Slider + Vetra Horizon Hero + Split Card */}
         <section className="st-hero-section has-campaign-slider">
-          <HeroPrismBackdrop showArc />
+          <HeroPrismBackdrop />
 
           <div className="st-container st-hero-slider-wrap">
             <HeroCampaignSlider />
@@ -607,12 +607,17 @@ CREATE TABLE IF NOT EXISTS \`restricted_records\` (
                 {copy.heroCta}
               </Link>
             </div>
+          </div>
 
-            <div className="st-vetra-trust-caption">
-              6.446+ AÇIK KAYNAK PAKET · DESTEKLENEN PLATFORMLAR
+          <div className="st-hero-trust-band">
+            <VetraHorizonArc className="is-anchored" />
+            <div className="st-container st-hero-trust-inner">
+              <div className="st-vetra-trust-caption">
+                6.446+ AÇIK KAYNAK PAKET · DESTEKLENEN PLATFORMLAR
+              </div>
+
+              <PlatformLogosBar variant="hero" />
             </div>
-
-            <PlatformLogosBar variant="hero" />
           </div>
 
           <div className="st-container st-split-card-wrap">

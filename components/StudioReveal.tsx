@@ -8,6 +8,66 @@ import React, { useEffect, useRef } from 'react';
  * so Chrome, Safari, Edge, and Firefox composite at locked 60-120fps.
  * Only renders the horizon arc when `showArc` is true (homepage hero).
  */
+export function VetraHorizonArc({ className = '' }: { className?: string }) {
+  return (
+    <div className={`st-vetra-planet-stage ${className}`.trim()} aria-hidden="true">
+      <svg
+        className="st-vetra-arc-svg"
+        viewBox="0 0 1600 380"
+        preserveAspectRatio="none"
+        focusable="false"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="vetraHorizonAura" cx="50%" cy="62%" r="54%" fx="50%" fy="58%">
+            <stop offset="0%" stopColor="#F97316" stopOpacity="0.48" />
+            <stop offset="30%" stopColor="#EA580C" stopOpacity="0.24" />
+            <stop offset="62%" stopColor="#9A3412" stopOpacity="0.09" />
+            <stop offset="100%" stopColor="#060608" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="vetraRimCorona" cx="50%" cy="60%" r="42%" fx="50%" fy="58%">
+            <stop offset="0%" stopColor="#FDBA74" stopOpacity="0.42" />
+            <stop offset="32%" stopColor="#F97316" stopOpacity="0.22" />
+            <stop offset="68%" stopColor="#EA580C" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#060608" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="vetraArcRim" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#EA580C" stopOpacity="0.14" />
+            <stop offset="20%" stopColor="#F97316" stopOpacity="0.76" />
+            <stop offset="50%" stopColor="#FED7AA" stopOpacity="0.96" />
+            <stop offset="80%" stopColor="#F97316" stopOpacity="0.76" />
+            <stop offset="100%" stopColor="#EA580C" stopOpacity="0.14" />
+          </linearGradient>
+          <linearGradient id="vetraArcGlowBand" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#F97316" stopOpacity="0.26" />
+            <stop offset="18%" stopColor="#C2410C" stopOpacity="0.12" />
+            <stop offset="48%" stopColor="#080708" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#060608" stopOpacity="1" />
+          </linearGradient>
+        </defs>
+
+        {/* Smooth atmospheric orange corona naturally eclipsed by the curved horizon body */}
+        <ellipse cx="800" cy="220" rx="790" ry="188" fill="url(#vetraHorizonAura)" />
+        <ellipse cx="800" cy="210" rx="540" ry="96" fill="url(#vetraRimCorona)" />
+
+        {/* Dark planet silhouette with warm inner rim */}
+        <path
+          d="M -120 340 Q 800 50 1720 340 L 1720 385 L -120 385 Z"
+          fill="url(#vetraArcGlowBand)"
+        />
+
+        {/* Single crisp luminous horizon rim line */}
+        <path
+          d="M -120 340 Q 800 50 1720 340"
+          fill="none"
+          stroke="url(#vetraArcRim)"
+          strokeWidth="2.2"
+        />
+      </svg>
+    </div>
+  );
+}
+
 export function HeroPrismBackdrop({
   interactive = true,
   showArc = false,
@@ -25,63 +85,7 @@ export function HeroPrismBackdrop({
       aria-hidden="true"
     >
       <div className="st-hero-top-glow" />
-      {interactive && showArc && variant === 'vetra' && (
-        <div className="st-vetra-planet-stage">
-          <svg
-            className="st-vetra-arc-svg"
-            viewBox="0 0 1600 380"
-            preserveAspectRatio="none"
-            focusable="false"
-            aria-hidden="true"
-          >
-            <defs>
-              <radialGradient id="vetraHorizonAura" cx="50%" cy="62%" r="54%" fx="50%" fy="58%">
-                <stop offset="0%" stopColor="#F97316" stopOpacity="0.48" />
-                <stop offset="30%" stopColor="#EA580C" stopOpacity="0.24" />
-                <stop offset="62%" stopColor="#9A3412" stopOpacity="0.09" />
-                <stop offset="100%" stopColor="#060608" stopOpacity="0" />
-              </radialGradient>
-              <radialGradient id="vetraRimCorona" cx="50%" cy="60%" r="42%" fx="50%" fy="58%">
-                <stop offset="0%" stopColor="#FDBA74" stopOpacity="0.42" />
-                <stop offset="32%" stopColor="#F97316" stopOpacity="0.22" />
-                <stop offset="68%" stopColor="#EA580C" stopOpacity="0.06" />
-                <stop offset="100%" stopColor="#060608" stopOpacity="0" />
-              </radialGradient>
-              <linearGradient id="vetraArcRim" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#EA580C" stopOpacity="0.14" />
-                <stop offset="20%" stopColor="#F97316" stopOpacity="0.76" />
-                <stop offset="50%" stopColor="#FED7AA" stopOpacity="0.96" />
-                <stop offset="80%" stopColor="#F97316" stopOpacity="0.76" />
-                <stop offset="100%" stopColor="#EA580C" stopOpacity="0.14" />
-              </linearGradient>
-              <linearGradient id="vetraArcGlowBand" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#F97316" stopOpacity="0.26" />
-                <stop offset="18%" stopColor="#C2410C" stopOpacity="0.12" />
-                <stop offset="48%" stopColor="#080708" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#060608" stopOpacity="1" />
-              </linearGradient>
-            </defs>
-
-            {/* Smooth atmospheric orange corona naturally eclipsed by the curved horizon body */}
-            <ellipse cx="800" cy="220" rx="790" ry="188" fill="url(#vetraHorizonAura)" />
-            <ellipse cx="800" cy="210" rx="540" ry="96" fill="url(#vetraRimCorona)" />
-
-            {/* Dark planet silhouette with warm inner rim */}
-            <path
-              d="M -120 340 Q 800 50 1720 340 L 1720 385 L -120 385 Z"
-              fill="url(#vetraArcGlowBand)"
-            />
-
-            {/* Single crisp luminous horizon rim line */}
-            <path
-              d="M -120 340 Q 800 50 1720 340"
-              fill="none"
-              stroke="url(#vetraArcRim)"
-              strokeWidth="2.2"
-            />
-          </svg>
-        </div>
-      )}
+      {interactive && showArc && variant === 'vetra' && <VetraHorizonArc />}
     </div>
   );
 }
