@@ -12,21 +12,20 @@ const GTAVI_RENTAL_URL =
 
 const AUTO_ADVANCE_MS = 6500;
 
-interface WelcomeStageCopy {
-  kicker: string;
+interface WelcomeMinimalCopy {
+  eyebrow: string;
   h1Primary: string;
   h1Muted: string;
   lead: string;
   primaryCta: string;
   secondaryCta: string;
-  metrics: { value: string; label: string; accent?: boolean }[];
+  facts: string[];
   ariaLabel: string;
   prevAria: string;
   nextAria: string;
   slide1: {
     tabLabel: string;
-    badgePrimary: string;
-    badgeSecondary: string;
+    eyebrow: string;
     title: string;
     subtitle: string;
     priceValue: string;
@@ -37,8 +36,7 @@ interface WelcomeStageCopy {
   };
   slide2: {
     tabLabel: string;
-    badgePrimary: string;
-    badgeSecondary: string;
+    eyebrow: string;
     title: string;
     subtitle: string;
     unitLabel: string;
@@ -51,117 +49,100 @@ interface WelcomeStageCopy {
   };
 }
 
-const TOTAL_FORMATTED_TR = `${catalogStats.total.toLocaleString('tr-TR')}+`;
-const TOTAL_FORMATTED_EN = `${catalogStats.total.toLocaleString('en-US')}+`;
-const TOTAL_FORMATTED_RU = `${catalogStats.total.toLocaleString('ru-RU')}+`;
-const TOTAL_FORMATTED_FR = `${catalogStats.total.toLocaleString('fr-FR')}+`;
+const TOTAL_TR = `${catalogStats.total.toLocaleString('tr-TR')}+`;
+const TOTAL_EN = `${catalogStats.total.toLocaleString('en-US')}+`;
+const TOTAL_RU = `${catalogStats.total.toLocaleString('ru-RU')}+`;
+const TOTAL_FR = `${catalogStats.total.toLocaleString('fr-FR')}+`;
 
-const WELCOME_COPY: Record<Locale, WelcomeStageCopy> = {
+const WELCOME_COPY: Record<Locale, WelcomeMinimalCopy> = {
   tr: {
-    kicker: 'RESTRICTED STUDIO // KURUMSAL FİVEM & GTA VI ALTYAPISI',
-    h1Primary: 'Kurumsal FiveM Altyapısı',
-    h1Muted: 've Açık Kaynak Ekosistemi',
-    lead: '6.446+ doğrulanmış açık kaynak Script, MLO ve Araç Paketi; sıfır şifreleme politikası, sabit fiyatlandırma ve İtemsatış 3D güvencesiyle.',
-    primaryCta: 'Kataloğu İncele',
+    eyebrow: 'Restricted Studio · FiveM & GTA VI',
+    h1Primary: 'FiveM Altyapısında',
+    h1Muted: 'Sade, Açık Kaynak Standart',
+    lead: '6.446+ açık kaynak Script, MLO ve Araç Paketi. Sıfır şifreleme, şeffaf sabit fiyat ve İtemsatış 3D güvencesi.',
+    primaryCta: 'Kataloğu Keşfet',
     secondaryCta: 'İtemsatış Mağazası',
-    metrics: [
-      { value: TOTAL_FORMATTED_TR, label: 'Açık Kaynak Paket' },
-      { value: '%0', label: 'Escrow Kilidi', accent: true },
-      { value: '100₺ / 50₺', label: 'Tekil / 15+ Toplu' },
-    ],
+    facts: [`${TOTAL_TR} Açık Kaynak Paket`, '%0 Escrow', '100₺ Sabit · 15+ Alımda 50₺'],
     ariaLabel: 'Öne çıkan kampanyalar',
     prevAria: 'Önceki slayt',
     nextAria: 'Sonraki slayt',
     slide1: {
       tabLabel: 'GTA VI · 499 TL',
-      badgePrimary: 'GTA VI · PLAYSTATION 5',
-      badgeSecondary: '48 SAAT KİRALAMA',
+      eyebrow: 'GTA VI · PlayStation 5 · 48 Saat',
       title: 'GTA VI Ultimate Edition',
-      subtitle: 'PlayStation 48 Saat Dijital Erişim · Orijinal Lisanslı Hesap',
+      subtitle: 'Orijinal lisanslı hesapla 48 saat kesintisiz çevrimdışı konsol erişimi.',
       priceValue: '499 TL',
       priceNoteTop: '48 Saat Teknik Erişim Garantisi',
-      priceNoteBottom: 'İtemsatış #6103139 · Çevrimdışı Kullanım',
+      priceNoteBottom: 'İtemsatış #6103139 · Anında Teslimat',
       primaryCta: 'Detayları İncele',
       secondaryCta: 'Satın Al',
     },
     slide2: {
       tabLabel: 'FiveM 6.400+ · 100₺ / 50₺',
-      badgePrimary: 'FİVEM 6.400+ KAMPANYA',
-      badgeSecondary: '%0 ESCROW · AÇIK KAYNAK',
-      title: 'FiveM 6.400+ Kampanya!',
-      subtitle: 'Script, MLO, Araç Paketleri ve EUP arşivinde şeffaf sabit fiyat',
-      unitLabel: 'ADET FİYATI',
+      eyebrow: 'FiveM 6.400+ Kampanya · %0 Escrow',
+      title: 'FiveM 6.400+ Kampanya',
+      subtitle: 'Script, MLO, Araç Paketleri ve EUP arşivinde şeffaf tek fiyat politikası.',
+      unitLabel: 'Adet Fiyatı',
       unitPrice: '100 TL',
-      bulkLabel: 'TOPLU ALIMDA (15+)',
+      bulkLabel: '15+ Toplu Alım',
       bulkPrice: '50 TL',
-      bulkBadge: '%50 İNDİRİM',
-      primaryCta: 'Kataloğu Keşfet',
+      bulkBadge: '%50',
+      primaryCta: 'Kataloğu Aç',
       secondaryCta: 'Öne Çıkanlar',
     },
   },
   en: {
-    kicker: 'RESTRICTED STUDIO // ENTERPRISE FIVEM & GTA VI STACK',
-    h1Primary: 'Enterprise FiveM Architecture',
-    h1Muted: '& Open-Source Ecosystem',
-    lead: '6,446+ verified open-source Scripts, MLO interiors, and Vehicle fleets backed by zero escrow locks, flat pricing, and İtemsatış 3D Secure.',
+    eyebrow: 'Restricted Studio · FiveM & GTA VI',
+    h1Primary: 'Open-Source FiveM',
+    h1Muted: 'Engineered for Clarity',
+    lead: '6,446+ verified open-source Scripts, MLO interiors, and Vehicle fleets. Zero escrow locks, flat pricing, and İtemsatış 3D Secure.',
     primaryCta: 'Explore Catalog',
     secondaryCta: 'İtemsatış Store',
-    metrics: [
-      { value: TOTAL_FORMATTED_EN, label: 'Open-Source Assets' },
-      { value: '0%', label: 'Escrow Locks', accent: true },
-      { value: '100₺ / 50₺', label: 'Single / 15+ Bulk' },
-    ],
+    facts: [`${TOTAL_EN} Open-Source Assets`, '0% Escrow', '100₺ Flat · 50₺ at 15+'],
     ariaLabel: 'Featured campaigns',
     prevAria: 'Previous slide',
     nextAria: 'Next slide',
     slide1: {
       tabLabel: 'GTA VI · 499 TL',
-      badgePrimary: 'GTA VI · PLAYSTATION 5',
-      badgeSecondary: '48-HOUR RENTAL',
+      eyebrow: 'GTA VI · PlayStation 5 · 48 Hours',
       title: 'GTA VI Ultimate Edition',
-      subtitle: 'PlayStation 48-Hour Digital Access · Official Licensed Account',
+      subtitle: '48-hour licensed PlayStation offline console access via İtemsatış.',
       priceValue: '499 TL',
       priceNoteTop: '48-Hour Technical Access Guarantee',
-      priceNoteBottom: 'İtemsatış #6103139 · Offline Play',
+      priceNoteBottom: 'İtemsatış #6103139 · Instant Delivery',
       primaryCta: 'View Details',
       secondaryCta: 'Buy Now',
     },
     slide2: {
       tabLabel: 'FiveM 6,400+ · 100₺ / 50₺',
-      badgePrimary: 'FIVEM 6,400+ CAMPAIGN',
-      badgeSecondary: '0% ESCROW · OPEN SOURCE',
-      title: 'FiveM 6,400+ Campaign!',
-      subtitle: 'Flat pricing across Scripts, MLOs, Vehicle Fleets & EUP packs',
-      unitLabel: 'SINGLE ITEM',
+      eyebrow: 'FiveM 6,400+ Campaign · 0% Escrow',
+      title: 'FiveM 6,400+ Campaign',
+      subtitle: 'Transparent flat pricing across Scripts, MLOs, Vehicle Packs & EUP.',
+      unitLabel: 'Single Item',
       unitPrice: '100 TL',
-      bulkLabel: 'BULK ORDER (15+)',
+      bulkLabel: '15+ Bulk Order',
       bulkPrice: '50 TL',
-      bulkBadge: '50% OFF',
-      primaryCta: 'Explore Catalog',
+      bulkBadge: '-50%',
+      primaryCta: 'Open Catalog',
       secondaryCta: 'Featured Picks',
     },
   },
   ru: {
-    kicker: 'RESTRICTED STUDIO // КОРПОРАТИВНАЯ ИНФРАСТРУКТУРА FIVEM',
+    eyebrow: 'Restricted Studio · FiveM & GTA VI',
     h1Primary: 'Инфраструктура FiveM',
-    h1Muted: 'и открытая экосистема',
-    lead: 'Более 6 446 проверенных модулей с открытым исходным кодом без escrow-блокировок, с единой ценой и защитой сделки через İtemsatış.',
+    h1Muted: 'Открытый стандарт',
+    lead: 'Более 6 446 модулей с открытым исходным кодом. Без escrow-блокировок, с единой ценой и защитой сделки İtemsatış.',
     primaryCta: 'Открыть каталог',
     secondaryCta: 'Магазин İtemsatış',
-    metrics: [
-      { value: TOTAL_FORMATTED_RU, label: 'Открытых пакетов' },
-      { value: '0%', label: 'Escrow-защит', accent: true },
-      { value: '100₺ / 50₺', label: 'Штучно / от 15' },
-    ],
+    facts: [`${TOTAL_RU} Открытых пакетов`, '0% Escrow', '100₺ · 50₺ от 15 шт.'],
     ariaLabel: 'Избранные акции',
     prevAria: 'Предыдущий слайд',
     nextAria: 'Следующий слайд',
     slide1: {
       tabLabel: 'GTA VI · 499 TL',
-      badgePrimary: 'GTA VI · PLAYSTATION 5',
-      badgeSecondary: 'АРЕНДА 48 ЧАСОВ',
+      eyebrow: 'GTA VI · PlayStation 5 · 48 часов',
       title: 'GTA VI Ultimate Edition',
-      subtitle: 'Цифровой доступ PlayStation на 48 часов · Лицензионный аккаунт',
+      subtitle: 'Лицензионный офлайн-доступ PlayStation на 48 часов через İtemsatış.',
       priceValue: '499 TL',
       priceNoteTop: 'Гарантия доступа 48 часов',
       priceNoteBottom: 'İtemsatış #6103139 · Офлайн режим',
@@ -170,13 +151,12 @@ const WELCOME_COPY: Record<Locale, WelcomeStageCopy> = {
     },
     slide2: {
       tabLabel: 'FiveM 6 400+ · 100₺ / 50₺',
-      badgePrimary: 'АКЦИЯ FIVEM 6 400+',
-      badgeSecondary: 'БЕЗ ESCROW · OPEN SOURCE',
-      title: 'FiveM 6 400+ Акция!',
-      subtitle: 'Скрипты, MLO, автопарки и EUP по единой фиксированной цене',
-      unitLabel: 'ЗА ШТУКУ',
+      eyebrow: 'Акция FiveM 6 400+ · 0% Escrow',
+      title: 'FiveM 6 400+ Акция',
+      subtitle: 'Скрипты, MLO, автопарки и EUP по единой фиксированной цене.',
+      unitLabel: 'За штуку',
       unitPrice: '100 TL',
-      bulkLabel: 'ОПТОМ (ОТ 15 ШТ.)',
+      bulkLabel: 'Оптом (15+)',
       bulkPrice: '50 TL',
       bulkBadge: '-50%',
       primaryCta: 'Открыть каталог',
@@ -184,44 +164,38 @@ const WELCOME_COPY: Record<Locale, WelcomeStageCopy> = {
     },
   },
   fr: {
-    kicker: 'RESTRICTED STUDIO // INFRASTRUCTURE FIVEM & GTA VI',
+    eyebrow: 'Restricted Studio · FiveM & GTA VI',
     h1Primary: 'Infrastructure FiveM',
-    h1Muted: '& Écosystème Open-Source',
-    lead: 'Plus de 6 446 scripts, MLO et véhicules open-source vérifiés sans verrou escrow, à tarif fixe et sous garantie İtemsatış.',
+    h1Muted: 'Standard Open-Source',
+    lead: 'Plus de 6 446 scripts, MLO et véhicules open-source vérifiés. Zéro verrou escrow, tarif fixe et garantie İtemsatış.',
     primaryCta: 'Explorer le catalogue',
     secondaryCta: 'Boutique İtemsatış',
-    metrics: [
-      { value: TOTAL_FORMATTED_FR, label: 'Ressources Open' },
-      { value: '0%', label: 'Verrou Escrow', accent: true },
-      { value: '100₺ / 50₺', label: 'Unité / Lot 15+' },
-    ],
+    facts: [`${TOTAL_FR} Ressources Open`, '0% Escrow', '100₺ · 50₺ dès 15'],
     ariaLabel: 'Campagnes mises en avant',
     prevAria: 'Diapositive précédente',
     nextAria: 'Diapositive suivante',
     slide1: {
       tabLabel: 'GTA VI · 499 TL',
-      badgePrimary: 'GTA VI · PLAYSTATION 5',
-      badgeSecondary: 'LOCATION 48H',
+      eyebrow: 'GTA VI · PlayStation 5 · 48h',
       title: 'GTA VI Ultimate Edition',
-      subtitle: 'Accès numérique PlayStation 48h · Compte officiel sous licence',
+      subtitle: 'Accès console hors-ligne PlayStation 48h sur compte officiel sous licence.',
       priceValue: '499 TL',
       priceNoteTop: 'Garantie d’accès technique 48h',
-      priceNoteBottom: 'İtemsatış #6103139 · Mode hors-ligne',
+      priceNoteBottom: 'İtemsatış #6103139 · Livraison rapide',
       primaryCta: 'Voir les détails',
       secondaryCta: 'Acheter',
     },
     slide2: {
       tabLabel: 'FiveM 6 400+ · 100₺ / 50₺',
-      badgePrimary: 'CAMPAGNE FIVEM 6 400+',
-      badgeSecondary: '0% ESCROW · OPEN SOURCE',
-      title: 'FiveM 6 400+ Campagne !',
-      subtitle: 'Tarif fixe transparent sur les Scripts, MLO, Véhicules et EUP',
-      unitLabel: 'À L’UNITÉ',
+      eyebrow: 'Campagne FiveM 6 400+ · 0% Escrow',
+      title: 'Campagne FiveM 6 400+',
+      subtitle: 'Tarif fixe transparent sur les Scripts, MLO, Véhicules et EUP.',
+      unitLabel: 'À l’unité',
       unitPrice: '100 TL',
-      bulkLabel: 'EN LOT (15+)',
+      bulkLabel: 'En lot (15+)',
       bulkPrice: '50 TL',
       bulkBadge: '-50%',
-      primaryCta: 'Explorer le catalogue',
+      primaryCta: 'Ouvrir le catalogue',
       secondaryCta: 'En vedette',
     },
   },
@@ -295,53 +269,49 @@ export default function HeroCampaignSlider() {
 
   return (
     <div className="rs-welcome">
-      {/* Corporate Editorial Masthead */}
-      <div className="rs-welcome-head">
-        <div className="rs-welcome-copy">
-          <div className="rs-welcome-kicker">
-            <span className="rs-welcome-pip" aria-hidden="true" />
-            <span>{copy.kicker}</span>
-          </div>
-
-          <h1 className="rs-welcome-h1">
-            <span>{copy.h1Primary}</span>
-            <span className="rs-welcome-h1-muted">{copy.h1Muted}</span>
-          </h1>
-
-          <p className="rs-welcome-lead">{copy.lead}</p>
+      {/* Centered Minimalist Editorial Hero */}
+      <div className="rs-welcome-hero">
+        <div className="rs-welcome-eyebrow">
+          <span className="rs-welcome-dot" aria-hidden="true" />
+          <span>{copy.eyebrow}</span>
         </div>
 
-        <div className="rs-welcome-side">
-          <div className="rs-welcome-actions">
-            <Link href="/katalog" className="st-pill-btn is-light is-sm">
-              <span>{copy.primaryCta}</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-            <a
-              href={ITEMSATIS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="st-pill-btn is-outline is-sm"
-            >
-              <span>{copy.secondaryCta}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+        <h1 className="rs-welcome-h1">
+          <span>{copy.h1Primary}</span>
+          <span className="rs-welcome-h1-muted">{copy.h1Muted}</span>
+        </h1>
 
-          <div className="rs-welcome-metrics">
-            {copy.metrics.map((metric) => (
-              <div key={metric.label} className="rs-welcome-metric">
-                <strong className={metric.accent ? 'is-accent' : ''}>{metric.value}</strong>
-                <span>{metric.label}</span>
-              </div>
-            ))}
-          </div>
+        <p className="rs-welcome-lead">{copy.lead}</p>
+
+        <div className="rs-welcome-actions">
+          <Link href="/katalog" className="rs-btn-pill is-white">
+            <span>{copy.primaryCta}</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+          <a
+            href={ITEMSATIS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rs-btn-pill is-ghost"
+          >
+            <span>{copy.secondaryCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div className="rs-welcome-facts" aria-label={copy.eyebrow}>
+          {copy.facts.map((fact, idx) => (
+            <React.Fragment key={fact}>
+              {idx > 0 && <span className="rs-welcome-fact-sep" aria-hidden="true">·</span>}
+              <span>{fact}</span>
+            </React.Fragment>
+          ))}
         </div>
       </div>
 
-      {/* Architectural Framed Widescreen Showcase Carousel */}
+      {/* Seamless Soft-Rounded Cinematic Showcase */}
       <div
-        className={`rs-stage ${activeIndex === 0 ? 'is-vice' : 'is-crimson'}`}
+        className="rs-showcase-wrap"
         role="region"
         aria-roledescription="carousel"
         aria-label={copy.ariaLabel}
@@ -351,62 +321,8 @@ export default function HeroCampaignSlider() {
         onBlurCapture={() => setPaused(false)}
         onKeyDown={handleKeyDown}
       >
-        {/* Integrated Top Control Rail */}
-        <div className="rs-stage-bar">
-          <div className="rs-stage-tabs" role="tablist" aria-label={copy.ariaLabel}>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeIndex === 0}
-              onClick={() => goTo(0)}
-              className={`rs-stage-tab is-vice ${activeIndex === 0 ? 'is-active' : ''}`}
-            >
-              <span className="rs-stage-tab-num">01</span>
-              <span className="rs-stage-tab-label">{copy.slide1.tabLabel}</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeIndex === 1}
-              onClick={() => goTo(1)}
-              className={`rs-stage-tab is-crimson ${activeIndex === 1 ? 'is-active' : ''}`}
-            >
-              <span className="rs-stage-tab-num">02</span>
-              <span className="rs-stage-tab-label">{copy.slide2.tabLabel}</span>
-            </button>
-          </div>
-
-          <div className="rs-stage-controls">
-            <span className="rs-stage-counter" aria-live="polite">
-              {String(activeIndex + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')}
-            </span>
-            <button
-              type="button"
-              onClick={goPrev}
-              className="rs-stage-nav-btn"
-              aria-label={copy.prevAria}
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              className="rs-stage-nav-btn"
-              aria-label={copy.nextAria}
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        {/* Slides Viewport */}
         <div
-          className="rs-stage-viewport"
+          className={`rs-stage ${activeIndex === 0 ? 'is-vice' : 'is-crimson'}`}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -414,7 +330,7 @@ export default function HeroCampaignSlider() {
             className="rs-stage-track"
             style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
           >
-            {/* SLIDE 1: GTA VI — 499 TL (Vice City Palette + Official Rockstar Artwork) */}
+            {/* SLIDE 1: GTA VI — 499 TL (Vice City Editorial Palette + Official Artwork) */}
             <article className="rs-stage-slide is-gtavi" aria-hidden={activeIndex !== 0}>
               <div className="rs-stage-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -426,24 +342,17 @@ export default function HeroCampaignSlider() {
                   decoding="async"
                 />
                 <div className="rs-stage-scrim is-vice-scrim" aria-hidden="true" />
-                <span className="rs-stage-stamp is-vice-stamp" aria-hidden="true">
-                  VI
-                </span>
               </div>
 
               <div className="rs-stage-content">
-                <div className="rs-stage-tags">
-                  <span className="rs-stage-tag is-vice">{copy.slide1.badgePrimary}</span>
-                  <span className="rs-stage-tag is-vice-muted">{copy.slide1.badgeSecondary}</span>
-                </div>
-
+                <span className="rs-stage-eyebrow is-vice">{copy.slide1.eyebrow}</span>
                 <h2 className="rs-stage-title is-vice-title">{copy.slide1.title}</h2>
                 <p className="rs-stage-sub">{copy.slide1.subtitle}</p>
 
-                <div className="rs-stage-ledger is-vice-ledger">
+                <div className="rs-stage-price-row">
                   <strong className="rs-stage-price-vice">{copy.slide1.priceValue}</strong>
-                  <span className="rs-stage-ledger-sep" aria-hidden="true" />
-                  <div className="rs-stage-ledger-meta">
+                  <span className="rs-stage-price-sep is-vice" aria-hidden="true" />
+                  <div className="rs-stage-price-note">
                     <strong>{copy.slide1.priceNoteTop}</strong>
                     <span>{copy.slide1.priceNoteBottom}</span>
                   </div>
@@ -453,7 +362,7 @@ export default function HeroCampaignSlider() {
                   <Link
                     href="/GTAVI"
                     tabIndex={activeIndex === 0 ? 0 : -1}
-                    className="rs-stage-cta is-vice-primary"
+                    className="rs-btn-pill is-vice"
                   >
                     <span>{copy.slide1.primaryCta}</span>
                     <span aria-hidden="true">→</span>
@@ -463,7 +372,7 @@ export default function HeroCampaignSlider() {
                     target="_blank"
                     rel="noopener noreferrer"
                     tabIndex={activeIndex === 0 ? 0 : -1}
-                    className="rs-stage-cta is-vice-outline"
+                    className="rs-btn-pill is-vice-ghost"
                   >
                     <span>{copy.slide1.secondaryCta}</span>
                     <span aria-hidden="true">↗</span>
@@ -472,7 +381,7 @@ export default function HeroCampaignSlider() {
               </div>
             </article>
 
-            {/* SLIDE 2: FiveM 6.400+ Kampanya (Obsidian & Restricted Red Corporate Palette) */}
+            {/* SLIDE 2: FiveM 6.400+ Kampanya — 100 TL / 50 TL (Obsidian & Restricted Red) */}
             <article className="rs-stage-slide is-fivem" aria-hidden={activeIndex !== 1}>
               <div className="rs-stage-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -484,32 +393,27 @@ export default function HeroCampaignSlider() {
                   decoding="async"
                 />
                 <div className="rs-stage-scrim is-crimson-scrim" aria-hidden="true" />
-                <span className="rs-stage-stamp is-crimson-stamp" aria-hidden="true">
-                  6.400+
-                </span>
               </div>
 
               <div className="rs-stage-content">
-                <div className="rs-stage-tags">
-                  <span className="rs-stage-tag is-crimson">{copy.slide2.badgePrimary}</span>
-                  <span className="rs-stage-tag is-neutral">{copy.slide2.badgeSecondary}</span>
-                </div>
-
+                <span className="rs-stage-eyebrow is-crimson">{copy.slide2.eyebrow}</span>
                 <h2 className="rs-stage-title">{copy.slide2.title}</h2>
                 <p className="rs-stage-sub">{copy.slide2.subtitle}</p>
 
-                <div className="rs-stage-dual-ledger">
+                <div className="rs-stage-price-row is-dual">
                   <div className="rs-stage-tier">
                     <span className="rs-stage-tier-lbl">{copy.slide2.unitLabel}</span>
                     <strong className="rs-stage-tier-val">{copy.slide2.unitPrice}</strong>
                   </div>
 
-                  <div className="rs-stage-tier is-highlight">
-                    <div className="rs-stage-tier-head">
-                      <span className="rs-stage-tier-lbl">{copy.slide2.bulkLabel}</span>
-                      <span className="rs-stage-tier-off">{copy.slide2.bulkBadge}</span>
-                    </div>
-                    <strong className="rs-stage-tier-val">{copy.slide2.bulkPrice}</strong>
+                  <span className="rs-stage-price-sep" aria-hidden="true" />
+
+                  <div className="rs-stage-tier">
+                    <span className="rs-stage-tier-lbl">
+                      {copy.slide2.bulkLabel}
+                      <em className="rs-stage-tier-off">{copy.slide2.bulkBadge}</em>
+                    </span>
+                    <strong className="rs-stage-tier-val is-accent">{copy.slide2.bulkPrice}</strong>
                   </div>
                 </div>
 
@@ -517,7 +421,7 @@ export default function HeroCampaignSlider() {
                   <Link
                     href="/katalog"
                     tabIndex={activeIndex === 1 ? 0 : -1}
-                    className="st-pill-btn is-light is-sm"
+                    className="rs-btn-pill is-white"
                   >
                     <span>{copy.slide2.primaryCta}</span>
                     <span aria-hidden="true">→</span>
@@ -525,7 +429,7 @@ export default function HeroCampaignSlider() {
                   <Link
                     href="/katalog?view=featured"
                     tabIndex={activeIndex === 1 ? 0 : -1}
-                    className="st-pill-btn is-outline is-sm"
+                    className="rs-btn-pill is-ghost"
                   >
                     <span>{copy.slide2.secondaryCta}</span>
                   </Link>
@@ -535,12 +439,52 @@ export default function HeroCampaignSlider() {
           </div>
         </div>
 
-        {/* Bottom Progress Rail */}
-        <div className="rs-stage-progress" aria-hidden="true">
-          <span
-            className={`rs-stage-progress-fill ${activeIndex === 0 ? 'is-vice' : 'is-crimson'}`}
-            style={{ transform: `scaleX(${(activeIndex + 1) / slideCount})` }}
-          />
+        {/* Minimalist Floating Bottom Switcher */}
+        <div className="rs-stage-dock">
+          <button
+            type="button"
+            onClick={goPrev}
+            className="rs-stage-circle-btn"
+            aria-label={copy.prevAria}
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <div className="rs-stage-pill-tabs" role="tablist" aria-label={copy.ariaLabel}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeIndex === 0}
+              onClick={() => goTo(0)}
+              className={`rs-stage-pill-tab is-vice ${activeIndex === 0 ? 'is-active' : ''}`}
+            >
+              <span className="rs-stage-pill-dot" aria-hidden="true" />
+              <span>{copy.slide1.tabLabel}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeIndex === 1}
+              onClick={() => goTo(1)}
+              className={`rs-stage-pill-tab is-crimson ${activeIndex === 1 ? 'is-active' : ''}`}
+            >
+              <span className="rs-stage-pill-dot" aria-hidden="true" />
+              <span>{copy.slide2.tabLabel}</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={goNext}
+            className="rs-stage-circle-btn"
+            aria-label={copy.nextAria}
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>

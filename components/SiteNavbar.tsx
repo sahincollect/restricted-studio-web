@@ -37,8 +37,8 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Sepet',
     openMenu: 'Menüyü aç',
     closeMenu: 'Menüyü kapat',
-    navHeading: 'NAVİGASYON',
-    installAppBtn: 'Uygulamayı İndir (Ana Ekrana Ekle)',
+    navHeading: 'Menü',
+    installAppBtn: 'Uygulamayı Ana Ekrana Ekle',
     installAppHintIos: 'iOS Safari: Paylaş butonuna basıp "Ana Ekrana Ekle" seçeneğini seçin.',
   },
   en: {
@@ -51,8 +51,8 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Cart',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    navHeading: 'NAVIGATION',
-    installAppBtn: 'Install App (Add to Home Screen)',
+    navHeading: 'Menu',
+    installAppBtn: 'Add App to Home Screen',
     installAppHintIos: 'iOS Safari: Tap Share and select "Add to Home Screen".',
   },
   ru: {
@@ -65,8 +65,8 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Корзина',
     openMenu: 'Открыть меню',
     closeMenu: 'Закрыть меню',
-    navHeading: 'НАВИГАЦИЯ',
-    installAppBtn: 'Установить приложение',
+    navHeading: 'Меню',
+    installAppBtn: 'Добавить на главный экран',
     installAppHintIos: 'iOS Safari: Нажмите «Поделиться» и выберите «На экран Домой».',
   },
   fr: {
@@ -79,8 +79,8 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Panier',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
-    navHeading: 'NAVIGATION',
-    installAppBtn: 'Installer l’application',
+    navHeading: 'Menu',
+    installAppBtn: 'Ajouter à l’écran d’accueil',
     installAppHintIos: 'iOS Safari : Appuyez sur Partager puis « Sur l’écran d’accueil ».',
   },
 };
@@ -516,7 +516,7 @@ function SiteNavbar({
     <>
       <header className="rs-header" id="navbar">
         <div className="rs-header-inner">
-          {/* Left Zone: Brand + Official Partner Lockup */}
+          {/* Left: Clean Co-Brand Identity */}
           <div className="rs-hdr-left">
             <div className="rs-hdr-brand-group">
               {mainOrigin ? (
@@ -576,7 +576,7 @@ function SiteNavbar({
             </div>
           </div>
 
-          {/* Center Zone: Framed Monochrome Navigation Dock */}
+          {/* Center: Minimalist Floating Pill Navigation */}
           <nav className="rs-hdr-dock" aria-label={labels.home}>
             {navItems.map((item) => {
               const active = isActive(item.href);
@@ -584,8 +584,8 @@ function SiteNavbar({
                 item.href,
                 `rs-hdr-link ${active ? 'is-active' : ''}`,
                 <>
+                  {active && <span className="rs-hdr-active-dot" aria-hidden="true" />}
                   <span>{item.label}</span>
-                  {active && <span className="rs-hdr-active-bar" aria-hidden="true" />}
                 </>,
                 undefined,
                 item.isStatusRoute
@@ -593,7 +593,7 @@ function SiteNavbar({
             })}
           </nav>
 
-          {/* Right Zone: Restrained Utility Controls + Single High-Contrast CTA */}
+          {/* Right: Quiet Borderless Controls + Single Soft Pill CTA */}
           <div className="rs-hdr-right">
             {onCartOpen && (
               <button
@@ -608,7 +608,7 @@ function SiteNavbar({
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.9"
                   aria-hidden="true"
                 >
                   <circle cx="9" cy="21" r="1" />
@@ -620,7 +620,7 @@ function SiteNavbar({
               </button>
             )}
 
-            {/* Compact Desktop Language Dropdown */}
+            {/* Minimalist Borderless Language Popover */}
             <div className="rs-hdr-popover-wrap rs-hdr-lang-wrap" ref={langDropRef}>
               <button
                 type="button"
@@ -635,19 +635,6 @@ function SiteNavbar({
                 aria-haspopup="menu"
                 title={t.common.langLabel}
               >
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="9.5" />
-                  <path d="M2.5 12h19" />
-                  <path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19" />
-                </svg>
                 <span>{LOCALE_LABELS[locale].code}</span>
                 <svg
                   width="10"
@@ -655,7 +642,7 @@ function SiteNavbar({
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2.4"
+                  strokeWidth="2.3"
                   className={`rs-hdr-chev ${langMenuOpen ? 'is-open' : ''}`}
                   aria-hidden="true"
                 >
@@ -689,9 +676,7 @@ function SiteNavbar({
               )}
             </div>
 
-            <span className="rs-hdr-divider" aria-hidden="true" />
-
-            {/* Desktop Utility Icons + Auth CTA */}
+            {/* Quiet Icon Controls + Primary Auth Pill */}
             <div className="rs-hdr-utility-cluster">
               {mainOrigin ? (
                 <a
@@ -706,7 +691,7 @@ function SiteNavbar({
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.9"
+                    strokeWidth="1.8"
                     aria-hidden="true"
                   >
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
@@ -726,7 +711,7 @@ function SiteNavbar({
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.9"
+                    strokeWidth="1.8"
                     aria-hidden="true"
                   >
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
@@ -744,18 +729,6 @@ function SiteNavbar({
                   title={accountCopy.account}
                   aria-label={accountCopy.account}
                 >
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M20 21a8 8 0 0 0-16 0" />
-                  </svg>
                   <span>{accountCopy.account}</span>
                 </a>
               ) : accountSummary?.authenticated ? (
@@ -780,7 +753,7 @@ function SiteNavbar({
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        strokeWidth="1.9"
+                        strokeWidth="1.8"
                         aria-hidden="true"
                       >
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -881,7 +854,7 @@ function SiteNavbar({
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        strokeWidth="2.4"
+                        strokeWidth="2.3"
                         className={`rs-hdr-chev ${accountMenuOpen ? 'is-open' : ''}`}
                         aria-hidden="true"
                       >
@@ -933,24 +906,12 @@ function SiteNavbar({
                   title={accountCopy.loginBtn}
                   aria-label={accountCopy.loginBtn}
                 >
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M20 21a8 8 0 0 0-16 0" />
-                  </svg>
                   <span>{accountCopy.loginShort}</span>
                 </Link>
               )}
             </div>
 
-            {/* Mobile & Tablet Drawer Toggle */}
+            {/* Minimalist Mobile & Tablet Toggle */}
             <button
               type="button"
               className={`rs-hdr-menu-toggle ${drawerOpen ? 'is-open' : ''}`}
@@ -965,7 +926,7 @@ function SiteNavbar({
         </div>
       </header>
 
-      {/* Architectural Mobile & Tablet Drawer */}
+      {/* Minimalist Slide-Down Sheet */}
       {drawerOpen && (
         <>
           <div
@@ -985,15 +946,14 @@ function SiteNavbar({
             </div>
 
             <nav className="rs-drawer-links" aria-label={labels.home}>
-              {navItems.map((item, idx) => {
+              {navItems.map((item) => {
                 const active = isActive(item.href);
-                const indexLabel = String(idx + 1).padStart(2, '0');
                 return renderLink(
                   item.href,
                   `rs-drawer-link ${active ? 'is-active' : ''}`,
                   <>
                     <span className="rs-drawer-link-left">
-                      <span className="rs-drawer-index">{indexLabel}</span>
+                      <span className="rs-drawer-dot" aria-hidden="true" />
                       <span>{item.label}</span>
                     </span>
                     <span className="rs-drawer-arrow" aria-hidden="true">
@@ -1011,7 +971,7 @@ function SiteNavbar({
                 {mainOrigin ? (
                   <a
                     href={siteLink('/?chat=open')}
-                    className="st-pill-btn is-outline is-full is-sm"
+                    className="rs-drawer-btn is-ghost"
                     onClick={() => setDrawerOpen(false)}
                   >
                     <span>{accountCopy.messagesBtn}</span>
@@ -1019,7 +979,7 @@ function SiteNavbar({
                 ) : (
                   <button
                     type="button"
-                    className="st-pill-btn is-outline is-full is-sm"
+                    className="rs-drawer-btn is-ghost"
                     onClick={() => openMessagingCenter(null)}
                   >
                     <span>
@@ -1032,15 +992,15 @@ function SiteNavbar({
                 {mainOrigin ? (
                   <a
                     href={siteLink('/hesabim')}
-                    className="st-pill-btn is-light is-full is-sm"
+                    className="rs-drawer-btn is-primary"
                     onClick={() => setDrawerOpen(false)}
                   >
-                    <span>{accountCopy.account} →</span>
+                    <span>{accountCopy.account}</span>
                   </a>
                 ) : accountSummary?.authenticated ? (
                   <button
                     type="button"
-                    className="st-pill-btn is-light is-full is-sm"
+                    className="rs-drawer-btn is-primary"
                     onClick={() => setMobileAccountOpen((p) => !p)}
                     aria-expanded={mobileAccountOpen}
                   >
@@ -1050,16 +1010,15 @@ function SiteNavbar({
                         ? ` (${accountSummary.pendingOrdersCount})`
                         : ''}
                     </span>
-                    <span aria-hidden="true">{mobileAccountOpen ? '−' : '▾'}</span>
                   </button>
                 ) : (
                   <Link
                     href="/login"
                     prefetch={false}
-                    className="st-pill-btn is-light is-full is-sm"
+                    className="rs-drawer-btn is-primary"
                     onClick={() => setDrawerOpen(false)}
                   >
-                    <span>{accountCopy.loginShort} →</span>
+                    <span>{accountCopy.loginShort}</span>
                   </Link>
                 )}
               </div>
@@ -1106,7 +1065,7 @@ function SiteNavbar({
               {onCartOpen && (
                 <button
                   type="button"
-                  className="st-pill-btn is-ember is-full is-sm"
+                  className="rs-drawer-btn is-crimson"
                   onClick={() => {
                     setDrawerOpen(false);
                     onCartOpen();
