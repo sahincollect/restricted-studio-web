@@ -11,20 +11,6 @@ import type { Locale } from '@/lib/i18n';
 
 const ITEMSATIS_URL = 'https://www.itemsatis.com/p/saintstudio';
 
-interface CatalogChoice {
-  href: string;
-  badge: string;
-  title: string;
-  desc: string;
-  icon: 'code' | 'web' | 'bot';
-}
-
-interface CatalogCategoryShortcut {
-  href: string;
-  label: string;
-  count: string;
-}
-
 interface NavLabels {
   home: string;
   catalog: string;
@@ -36,13 +22,8 @@ interface NavLabels {
   cart: string;
   openMenu: string;
   closeMenu: string;
-  catalogChoicesTitle: string;
-  catalogCategoriesTitle: string;
-  catalogOpenAllCta: string;
   installAppBtn: string;
   installAppHintIos: string;
-  catalogChoices: CatalogChoice[];
-  catalogCategories: CatalogCategoryShortcut[];
 }
 
 const NAV_COPY: Record<Locale, NavLabels> = {
@@ -57,42 +38,8 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Sepet',
     openMenu: 'Menüyü aç',
     closeMenu: 'Menüyü kapat',
-    catalogChoicesTitle: 'HİZMETLER',
-    catalogCategoriesTitle: 'KATALOG',
-    catalogOpenAllCta: 'Tüm Katalog Arşivi',
     installAppBtn: '📲 Uygulamayı İndir (Ana Ekrana Ekle)',
     installAppHintIos: 'iOS Safari: Paylaş butonuna basıp "Ana Ekrana Ekle" seçeneğini seçin.',
-    catalogChoices: [
-      {
-        href: '/katalog',
-        badge: '6.446+',
-        title: 'FiveM & RedM Katalog Arşivi',
-        desc: 'Script, MLO, Araç Paketleri, Kıyafet & Mod arşivi',
-        icon: 'code',
-      },
-      {
-        href: '/hizmetler/web-kurulum',
-        badge: 'HİZMET',
-        title: 'Web Sitesi Kurulum Hizmeti',
-        desc: 'Markaya veya sunucuya özel Next.js site başvurusu',
-        icon: 'web',
-      },
-      {
-        href: '/hizmetler/discord-bot',
-        badge: 'HİZMET',
-        title: 'Discord Bot Hizmetleri',
-        desc: 'SQL/txAdmin bağlantılı ve özel otomasyon botları',
-        icon: 'bot',
-      },
-    ],
-    catalogCategories: [
-      { href: '/katalog?category=Script%20%26%20Sistemler', label: 'Script & Sistemler', count: '3.561' },
-      { href: '/katalog?category=MLO%20%26%20Mekanlar', label: 'MLO & Mekanlar', count: '1.298' },
-      { href: '/katalog?category=Ara%C3%A7%20Paketleri', label: 'Araç Paketleri', count: '1.152' },
-      { href: '/katalog?category=Modlar%20%26%20Eklentiler', label: 'Modlar & Eklentiler', count: '230' },
-      { href: '/katalog?category=K%C4%B1yafet%20%26%20EUP', label: 'Kıyafet & EUP', count: '192' },
-      { href: '/katalog?view=featured', label: 'Öne Çıkanlar', count: '16' },
-    ],
   },
   en: {
     home: 'Home',
@@ -105,42 +52,8 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Cart',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    catalogChoicesTitle: 'SERVICES',
-    catalogCategoriesTitle: 'CATALOG',
-    catalogOpenAllCta: 'Full Catalog Archive',
     installAppBtn: '📲 Install App (Add to Home Screen)',
     installAppHintIos: 'iOS Safari: Tap Share and select "Add to Home Screen".',
-    catalogChoices: [
-      {
-        href: '/katalog',
-        badge: '6,446+',
-        title: 'FiveM & RedM Archive',
-        desc: 'Scripts, MLO interiors, vehicles & EUP packages',
-        icon: 'code',
-      },
-      {
-        href: '/hizmetler/web-kurulum',
-        badge: 'SERVICE',
-        title: 'Website Setup Service',
-        desc: 'Custom Next.js storefront or community portal brief',
-        icon: 'web',
-      },
-      {
-        href: '/hizmetler/discord-bot',
-        badge: 'SERVICE',
-        title: 'Discord Bot Services',
-        desc: 'Whitelist, ticket & SQL-linked Discord automation',
-        icon: 'bot',
-      },
-    ],
-    catalogCategories: [
-      { href: '/katalog?category=Script%20%26%20Sistemler', label: 'Scripts & Systems', count: '3,561' },
-      { href: '/katalog?category=MLO%20%26%20Mekanlar', label: 'MLO & Interiors', count: '1,298' },
-      { href: '/katalog?category=Ara%C3%A7%20Paketleri', label: 'Vehicle Packs', count: '1,152' },
-      { href: '/katalog?category=Modlar%20%26%20Eklentiler', label: 'Mods & Add-ons', count: '230' },
-      { href: '/katalog?category=K%C4%B1yafet%20%26%20EUP', label: 'Clothing & EUP', count: '192' },
-      { href: '/katalog?view=featured', label: 'Featured Picks', count: '16' },
-    ],
   },
   ru: {
     home: 'Главная',
@@ -153,42 +66,8 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Корзина',
     openMenu: 'Открыть меню',
     closeMenu: 'Закрыть меню',
-    catalogChoicesTitle: 'УСЛУГИ',
-    catalogCategoriesTitle: 'КАТАЛОГ',
-    catalogOpenAllCta: 'Весь архив каталога',
     installAppBtn: '📲 Установить приложение',
     installAppHintIos: 'iOS Safari: Нажмите «Поделиться» и выберите «На экран Домой».',
-    catalogChoices: [
-      {
-        href: '/katalog',
-        badge: '6 446+',
-        title: 'FiveM / RedM Архив',
-        desc: 'Скрипты, интерьеры MLO, авто и одежда EUP',
-        icon: 'code',
-      },
-      {
-        href: '/hizmetler/web-kurulum',
-        badge: 'УСЛУГА',
-        title: 'Создание веб-сайта',
-        desc: 'Заявка на разработку сайта или портала под ключ',
-        icon: 'web',
-      },
-      {
-        href: '/hizmetler/discord-bot',
-        badge: 'УСЛУГА',
-        title: 'Услуги Discord-ботов',
-        desc: 'Кастомные боты и интеграция с FiveM/RedM',
-        icon: 'bot',
-      },
-    ],
-    catalogCategories: [
-      { href: '/katalog?category=Script%20%26%20Sistemler', label: 'Скрипты и системы', count: '3 561' },
-      { href: '/katalog?category=MLO%20%26%20Mekanlar', label: 'MLO и локации', count: '1 298' },
-      { href: '/katalog?category=Ara%C3%A7%20Paketleri', label: 'Автопаки', count: '1 152' },
-      { href: '/katalog?category=Modlar%20%26%20Eklentiler', label: 'Моды и аддоны', count: '230' },
-      { href: '/katalog?category=K%C4%B1yafet%20%26%20EUP', label: 'Одежда и EUP', count: '192' },
-      { href: '/katalog?view=featured', label: 'Избранное', count: '16' },
-    ],
   },
   fr: {
     home: 'Accueil',
@@ -201,42 +80,8 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Panier',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
-    catalogChoicesTitle: 'SERVICES',
-    catalogCategoriesTitle: 'CATALOGUE',
-    catalogOpenAllCta: 'Archives complètes',
     installAppBtn: '📲 Installer l’application',
     installAppHintIos: 'iOS Safari : Appuyez sur Partager puis « Sur l’écran d’accueil ».',
-    catalogChoices: [
-      {
-        href: '/katalog',
-        badge: '6 446+',
-        title: 'Archives FiveM / RedM',
-        desc: 'Scripts, intérieurs MLO, véhicules & tenues EUP',
-        icon: 'code',
-      },
-      {
-        href: '/hizmetler/web-kurulum',
-        badge: 'SERVICE',
-        title: 'Création de Site Web',
-        desc: 'Demande de site Next.js sur mesure ou vitrine',
-        icon: 'web',
-      },
-      {
-        href: '/hizmetler/discord-bot',
-        badge: 'SERVICE',
-        title: 'Services Bot Discord',
-        desc: 'Bots personnalisés et passerelle FiveM/RedM',
-        icon: 'bot',
-      },
-    ],
-    catalogCategories: [
-      { href: '/katalog?category=Script%20%26%20Sistemler', label: 'Scripts & Systèmes', count: '3 561' },
-      { href: '/katalog?category=MLO%20%26%20Mekanlar', label: 'MLO & Intérieurs', count: '1 298' },
-      { href: '/katalog?category=Ara%C3%A7%20Paketleri', label: 'Packs Véhicules', count: '1 152' },
-      { href: '/katalog?category=Modlar%20%26%20Eklentiler', label: 'Mods & Addons', count: '230' },
-      { href: '/katalog?category=K%C4%B1yafet%20%26%20EUP', label: 'Vêtements & EUP', count: '192' },
-      { href: '/katalog?view=featured', label: 'En vedette', count: '16' },
-    ],
   },
 };
 
@@ -368,8 +213,6 @@ function SiteNavbar({
   const labels = NAV_COPY[locale] || NAV_COPY.tr;
   const accountCopy = ACCOUNT_NAV_COPY[locale] || ACCOUNT_NAV_COPY.tr;
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [catalogMenuOpen, setCatalogMenuOpen] = useState(false);
-  const [mobileCatalogOpen, setMobileCatalogOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [notifMenuOpen, setNotifMenuOpen] = useState(false);
   const [msgModalOpen, setMsgModalOpen] = useState(false);
@@ -379,12 +222,9 @@ function SiteNavbar({
   const [mobileAccountOpen, setMobileAccountOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [accountSummary, setAccountSummary] = useState<AccountNavSummary | null>(null);
-  const catalogHoverTimer = useRef<number | null>(null);
-  const catalogPinnedRef = useRef(false);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null);
   const [isStandalonePwa, setIsStandalonePwa] = useState(false);
   const [iosInstallHintOpen, setIosInstallHintOpen] = useState(false);
-  const catalogDropRef = useRef<HTMLDivElement | null>(null);
   const accountDropRef = useRef<HTMLDivElement | null>(null);
   const notifDropRef = useRef<HTMLDivElement | null>(null);
 
@@ -402,51 +242,8 @@ function SiteNavbar({
     window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt);
     return () => {
       window.removeEventListener('beforeinstallprompt', onBeforeInstallPrompt);
-      if (catalogHoverTimer.current) window.clearTimeout(catalogHoverTimer.current);
     };
   }, []);
-
-  const closeCatalogMenu = () => {
-    if (catalogHoverTimer.current) window.clearTimeout(catalogHoverTimer.current);
-    catalogPinnedRef.current = false;
-    setCatalogMenuOpen(false);
-  };
-
-  const handleCatalogHoverOpen = () => {
-    if (typeof window === 'undefined' || !window.matchMedia('(hover: hover)').matches) return;
-    if (catalogHoverTimer.current) window.clearTimeout(catalogHoverTimer.current);
-    if (catalogMenuOpen) return;
-    catalogHoverTimer.current = window.setTimeout(() => {
-      setCatalogMenuOpen(true);
-    }, 65);
-  };
-
-  const handleCatalogHoverClose = () => {
-    if (typeof window === 'undefined' || !window.matchMedia('(hover: hover)').matches) return;
-    if (catalogHoverTimer.current) window.clearTimeout(catalogHoverTimer.current);
-    if (catalogPinnedRef.current) return;
-    catalogHoverTimer.current = window.setTimeout(() => {
-      if (!catalogPinnedRef.current) {
-        setCatalogMenuOpen(false);
-      }
-    }, 170);
-  };
-
-  const handleCatalogTriggerClick = () => {
-    if (catalogHoverTimer.current) window.clearTimeout(catalogHoverTimer.current);
-    if (!catalogMenuOpen) {
-      catalogPinnedRef.current = true;
-      setCatalogMenuOpen(true);
-      return;
-    }
-    if (!catalogPinnedRef.current) {
-      // Hover already opened the dropdown; clicking pins it open instead of slamming it shut
-      catalogPinnedRef.current = true;
-      return;
-    }
-    catalogPinnedRef.current = false;
-    setCatalogMenuOpen(false);
-  };
 
   const handleInstallAppClick = async () => {
     if (deferredInstallPrompt) {
@@ -466,7 +263,6 @@ function SiteNavbar({
   const unreadMsgCount = notifications.filter((n) => !n.readAt && n.kind === 'admin_message').length;
 
   const openMessagingCenter = (refCode: string | null = null) => {
-    setCatalogMenuOpen(false);
     setAccountMenuOpen(false);
     setNotifMenuOpen(false);
     setDrawerOpen(false);
@@ -488,31 +284,20 @@ function SiteNavbar({
 
   useEffect(() => {
     setDrawerOpen(false);
-    catalogPinnedRef.current = false;
-    setCatalogMenuOpen(false);
     setAccountMenuOpen(false);
     setNotifMenuOpen(false);
     setMobileAccountOpen(false);
-    if (current.startsWith('/katalog') || current.startsWith('/hizmetler')) {
-      setMobileCatalogOpen(true);
-    }
   }, [pathname, current]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setDrawerOpen(false);
-        catalogPinnedRef.current = false;
-        setCatalogMenuOpen(false);
         setAccountMenuOpen(false);
         setNotifMenuOpen(false);
       }
     };
     const onOutsideClick = (e: MouseEvent) => {
-      if (catalogDropRef.current && !catalogDropRef.current.contains(e.target as Node)) {
-        catalogPinnedRef.current = false;
-        setCatalogMenuOpen(false);
-      }
       if (accountDropRef.current && !accountDropRef.current.contains(e.target as Node)) {
         setAccountMenuOpen(false);
       }
@@ -646,11 +431,7 @@ function SiteNavbar({
       return current.toLowerCase() === '/gtavi' || current.toLowerCase().startsWith('/gtavi/');
     }
     if (href === '/katalog') {
-      return (
-        current === '/katalog' ||
-        current.startsWith('/katalog/') ||
-        current.startsWith('/hizmetler/')
-      );
+      return current === '/katalog' || current.startsWith('/katalog/');
     }
     return current === href || current.startsWith(`${href}/`);
   };
@@ -683,9 +464,9 @@ function SiteNavbar({
     );
   };
 
-  const serviceItems = labels.catalogChoices.filter((c) => c.href !== '/katalog');
-
-  const plainNavItems: { href: string; label: string; isStatusRoute?: boolean; isGtaVi?: boolean }[] = [
+  const navItems: { href: string; label: string; isStatusRoute?: boolean; isGtaVi?: boolean }[] = [
+    { href: '/', label: labels.home },
+    { href: '/katalog', label: labels.catalog },
     { href: '/GTAVI', label: labels.about, isGtaVi: true },
     { href: '/status', label: labels.status, isStatusRoute: true },
     { href: '/iletisim', label: labels.contact },
@@ -749,105 +530,7 @@ function SiteNavbar({
           </div>
 
           <nav className="st-nav-center" aria-label={labels.home}>
-            {renderLink(
-              '/',
-              `st-nav-link ${isActive('/') ? 'is-active' : ''}`,
-              <>
-                <span>{labels.home}</span>
-                {isActive('/') && <span className="st-nav-dot" aria-hidden="true" />}
-              </>
-            )}
-
-            <div
-              className="st-nav-dropdown-wrap"
-              ref={catalogDropRef}
-              onMouseEnter={handleCatalogHoverOpen}
-              onMouseLeave={handleCatalogHoverClose}
-            >
-              <button
-                type="button"
-                className={`st-nav-link st-nav-dropdown-trigger ${
-                  isActive('/katalog') || catalogMenuOpen ? 'is-active' : ''
-                }`}
-                onClick={handleCatalogTriggerClick}
-                aria-expanded={catalogMenuOpen}
-                aria-haspopup="menu"
-              >
-                <span>{labels.catalog}</span>
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  className={`st-nav-caret ${catalogMenuOpen ? 'is-open' : ''}`}
-                  aria-hidden="true"
-                >
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-                {isActive('/katalog') && <span className="st-nav-dot" aria-hidden="true" />}
-              </button>
-
-              {catalogMenuOpen && (
-                <div className="st-catalog-dropdown is-minimal" role="menu" aria-label={labels.catalog}>
-                  <div className="st-cat-min-section">
-                    <div className="st-cat-min-heading">{labels.catalogCategoriesTitle}</div>
-                    <div className="st-cat-min-list">
-                      {renderLink(
-                        '/katalog',
-                        `st-cat-min-item is-primary ${current === '/katalog' ? 'is-current' : ''}`,
-                        <>
-                          <span className="st-cat-min-label">{labels.catalogOpenAllCta}</span>
-                          <span className="st-cat-min-meta">6.446+</span>
-                        </>,
-                        closeCatalogMenu,
-                        false,
-                        true
-                      )}
-                      {labels.catalogCategories.map((cat) =>
-                        renderLink(
-                          cat.href,
-                          'st-cat-min-item',
-                          <>
-                            <span className="st-cat-min-label">{cat.label}</span>
-                            <span className="st-cat-min-meta">{cat.count}</span>
-                          </>,
-                          closeCatalogMenu,
-                          false,
-                          true
-                        )
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="st-cat-min-divider" role="separator" />
-
-                  <div className="st-cat-min-section">
-                    <div className="st-cat-min-heading">{labels.catalogChoicesTitle}</div>
-                    <div className="st-cat-min-list">
-                      {serviceItems.map((svc) =>
-                        renderLink(
-                          svc.href,
-                          `st-cat-min-item ${current === svc.href ? 'is-current' : ''}`,
-                          <>
-                            <span className="st-cat-min-label">{svc.title}</span>
-                            <span className="st-cat-min-arrow" aria-hidden="true">
-                              →
-                            </span>
-                          </>,
-                          closeCatalogMenu,
-                          false,
-                          true
-                        )
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {plainNavItems.map((item) => {
+            {navItems.map((item) => {
               const active = isActive(item.href);
               return renderLink(
                 item.href,
@@ -1215,74 +898,7 @@ function SiteNavbar({
           </div>
 
           <div className="st-mobile-drawer-links">
-            {renderLink(
-              '/',
-              `st-mobile-link ${isActive('/') ? 'is-active' : ''}`,
-              <>
-                <span>{labels.home}</span>
-                <span aria-hidden="true">→</span>
-              </>,
-              () => setDrawerOpen(false)
-            )}
-
-            <div className="st-mobile-cat-group">
-              <button
-                type="button"
-                className={`st-mobile-link st-mobile-cat-toggle ${isActive('/katalog') ? 'is-active' : ''}`}
-                onClick={() => setMobileCatalogOpen((p) => !p)}
-                aria-expanded={mobileCatalogOpen}
-              >
-                <span>{labels.catalog}</span>
-                <span aria-hidden="true">{mobileCatalogOpen ? '−' : '+'}</span>
-              </button>
-
-              {mobileCatalogOpen && (
-                <div className="st-mobile-cat-minimal">
-                  {renderLink(
-                    '/katalog',
-                    `st-mobile-min-item is-primary ${current === '/katalog' ? 'is-current' : ''}`,
-                    <>
-                      <span>{labels.catalogOpenAllCta}</span>
-                      <span className="st-cat-min-meta">6.446+</span>
-                    </>,
-                    () => setDrawerOpen(false),
-                    false,
-                    true
-                  )}
-                  {labels.catalogCategories.map((cat) =>
-                    renderLink(
-                      cat.href,
-                      'st-mobile-min-item',
-                      <>
-                        <span>{cat.label}</span>
-                        <span className="st-cat-min-meta">{cat.count}</span>
-                      </>,
-                      () => setDrawerOpen(false),
-                      false,
-                      true
-                    )
-                  )}
-                  <div className="st-cat-min-divider" role="separator" />
-                  {serviceItems.map((svc) =>
-                    renderLink(
-                      svc.href,
-                      `st-mobile-min-item ${current === svc.href ? 'is-current' : ''}`,
-                      <>
-                        <span>{svc.title}</span>
-                        <span className="st-cat-min-arrow" aria-hidden="true">
-                          →
-                        </span>
-                      </>,
-                      () => setDrawerOpen(false),
-                      false,
-                      true
-                    )
-                  )}
-                </div>
-              )}
-            </div>
-
-            {plainNavItems.map((item) => {
+            {navItems.map((item) => {
               const active = isActive(item.href);
               return renderLink(
                 item.href,
