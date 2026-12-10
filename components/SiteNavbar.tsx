@@ -348,10 +348,10 @@ const ACCOUNT_NAV_COPY: Record<
 };
 
 const NAV_AVATAR_PRESETS: Record<string, string> = {
-  'preset:ember': 'linear-gradient(135deg,#FDBA74,#F97316,#EA580C)',
-  'preset:crimson': 'linear-gradient(135deg,#F97316,#C2410C,#431407)',
-  'preset:obsidian': 'linear-gradient(135deg,#27272a,#09090b)',
-  'preset:minimal': 'linear-gradient(135deg,#1f2937,#0f172a)',
+  'preset:ember': 'linear-gradient(135deg,#FF5252,#FF0000,#B91C1C)',
+  'preset:crimson': 'linear-gradient(135deg,#FF0000,#990000,#1F0507)',
+  'preset:obsidian': 'linear-gradient(135deg,#27272a,#060608)',
+  'preset:minimal': 'linear-gradient(135deg,#1f2937,#0e0e11)',
 };
 
 export interface SiteNavbarProps {
@@ -790,7 +790,7 @@ function SiteNavbar({
               {mainOrigin ? (
                 <a href={siteLink('/')} className="st-brand-link" aria-label={`Restricted Studio ${labels.home}`}>
                   <Image
-                    src="/assets/newstlogo.jpg"
+                    src="/assets/restricted-mark.png"
                     alt="Restricted Studio"
                     width={34}
                     height={34}
@@ -803,7 +803,7 @@ function SiteNavbar({
               ) : (
                 <Link href="/" className="st-brand-link" aria-label={`Restricted Studio ${labels.home}`}>
                   <Image
-                    src="/assets/newstlogo.jpg"
+                    src="/assets/restricted-mark.png"
                     alt="Restricted Studio"
                     width={34}
                     height={34}

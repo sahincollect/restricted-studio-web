@@ -3,7 +3,8 @@ import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from 'next/font/google';
 import { cookies, headers } from 'next/headers';
 import './globals.css';
 import CursorSpotlight from '@/components/CursorSpotlight';
-import BearClawIntro from '@/components/BearClawIntro';
+import RestrictedIntro from '@/components/RestrictedIntro';
+import ConsoleBranding from '@/components/ConsoleBranding';
 import ViceBackdrop from '@/components/ViceBackdrop';
 import CookieNoticeBanner from '@/components/CookieNoticeBanner';
 import { I18nProvider } from '@/components/I18nProvider';
@@ -39,7 +40,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const ICON_VERSION = '20261126';
+const ICON_VERSION = '20261210';
 
 const OG_LOCALE_MAP = {
   tr: 'tr_TR',
@@ -194,7 +195,8 @@ export default async function RootLayout({
         />
       </head>
       <body className="studio-root-body">
-        <BearClawIntro />
+        <ConsoleBranding />
+        <RestrictedIntro />
         <CursorSpotlight />
         <ViceBackdrop />
         <I18nProvider

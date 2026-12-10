@@ -108,7 +108,7 @@ export async function POST(
       senderUserId: null,
       senderRole: 'admin',
       senderName: 'Restricted Studio Yetkilisi',
-      senderAvatar: '/assets/newstlogo.jpg',
+      senderAvatar: '/assets/restricted-mark.png',
       messageType: 'text',
       body: cleanBody,
     });
@@ -182,7 +182,7 @@ export async function POST(
     senderUserId: null,
     senderRole: 'admin',
     senderName: 'Restricted Studio Teslimat Yetkilisi',
-    senderAvatar: '/assets/newstlogo.jpg',
+    senderAvatar: '/assets/restricted-mark.png',
     messageType: 'delivery_bundle',
     body: cleanInstructions,
     attachmentMeta: deliveryPayload,

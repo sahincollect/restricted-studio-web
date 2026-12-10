@@ -22,8 +22,8 @@ interface AccountPortalClientProps {
 }
 
 const PRESET_AVATARS: Array<{ id: string; label: string; bg: string; border: string }> = [
-  { id: 'preset:ember', label: 'Vetra Orange', bg: 'linear-gradient(135deg,#FDBA74,#F97316,#EA580C)', border: '#F97316' },
-  { id: 'preset:crimson', label: 'Deep Copper', bg: 'linear-gradient(135deg,#F97316,#C2410C,#431407)', border: '#EA580C' },
+  { id: 'preset:ember', label: 'Restricted Red', bg: 'linear-gradient(135deg,#FF5252,#FF0000,#B91C1C)', border: '#FF0000' },
+  { id: 'preset:crimson', label: 'Deep Crimson', bg: 'linear-gradient(135deg,#FF0000,#990000,#1F0507)', border: '#CC0000' },
   { id: 'preset:obsidian', label: 'Obsidian', bg: 'linear-gradient(135deg,#27272a,#09090b)', border: '#71717a' },
   { id: 'preset:minimal', label: 'Carbon', bg: 'linear-gradient(135deg,#1f2937,#0f172a)', border: '#94a3b8' },
 ];

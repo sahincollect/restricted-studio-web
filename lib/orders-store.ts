@@ -159,7 +159,7 @@ export async function createOrderWithWelcomeMessage(params: {
     senderUserId: null,
     senderRole: 'system',
     senderName: isDirectSupport ? 'Restricted Studio Canlı Destek' : 'Restricted Studio Teslimat Masası',
-    senderAvatar: '/assets/newstlogo.jpg',
+    senderAvatar: '/assets/restricted-mark.png',
     messageType: 'status_update',
     body:
       params.welcomeBody ||

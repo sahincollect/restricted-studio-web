@@ -259,8 +259,8 @@ export default function AdminOrdersManager() {
             marginBottom: '12px',
             padding: '10px 14px',
             borderRadius: '12px',
-            backgroundColor: 'rgba(249, 115, 22, 0.14)',
-            border: '1px solid rgba(249, 115, 22, 0.42)',
+            backgroundColor: 'rgba(255, 0, 0, 0.14)',
+            border: '1px solid rgba(255, 0, 0, 0.42)',
             fontSize: '12.5px',
             color: '#f3f2f2',
           }}
@@ -344,7 +344,7 @@ export default function AdminOrdersManager() {
                         <span
                           style={{
                             fontSize: '11px',
-                            color: isSup ? '#38bdf8' : ord.status === 'delivered' ? '#4ade80' : '#f97316',
+                            color: isSup ? '#38bdf8' : ord.status === 'delivered' ? '#4ade80' : '#FF3B3B',
                           }}
                         >
                           {isSup ? 'CANLI DESTEK' : ord.status}
@@ -407,14 +407,14 @@ export default function AdminOrdersManager() {
                   style={{
                     padding: '14px',
                     borderRadius: '14px',
-                    background: 'rgba(249, 115, 22, 0.09)',
-                    border: '1px solid rgba(249, 115, 22, 0.34)',
+                    background: 'rgba(255, 0, 0, 0.09)',
+                    border: '1px solid rgba(255, 0, 0, 0.34)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '10px',
                   }}
                 >
-                  <strong style={{ fontSize: '12.5px', color: '#FF9B55' }}>
+                  <strong style={{ fontSize: '12.5px', color: '#FF3B3B' }}>
                     KURUMSAL DİJİTAL TESLİMAT YAP (MÜŞTERİ KASASINA SABİTLENİR)
                   </strong>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px' }}>

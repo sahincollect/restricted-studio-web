@@ -382,7 +382,7 @@ export default function AdminPage() {
         <div className="rs-admin-header-inner">
           <Link href="/" className="rs-admin-brand">
             <Image
-              src="/assets/newstlogo.jpg"
+              src="/assets/restricted-mark.png"
               alt="Restricted Studio"
               width={28}
               height={28}

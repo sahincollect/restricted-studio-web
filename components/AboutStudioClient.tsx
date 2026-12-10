@@ -73,7 +73,7 @@ export default function AboutStudioClient() {
               <div className="st-asym-split-card">
                 <div className="st-split-visual" style={{ padding: '24px', alignItems: 'flex-end' }}>
                   <Image
-                    src="/assets/mlo-orange-visual.svg"
+                    src="/assets/mlo-crimson-visual.svg"
                     alt="Restricted Studio MLO"
                     fill
                     unoptimized

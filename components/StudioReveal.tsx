@@ -20,28 +20,28 @@ export function VetraHorizonArc({ className = '' }: { className?: string }) {
       >
         <defs>
           <radialGradient id="vetraHorizonAura" cx="50%" cy="62%" r="54%" fx="50%" fy="58%">
-            <stop offset="0%" stopColor="#F97316" stopOpacity="0.48" />
-            <stop offset="30%" stopColor="#EA580C" stopOpacity="0.24" />
-            <stop offset="62%" stopColor="#9A3412" stopOpacity="0.09" />
+            <stop offset="0%" stopColor="#FF0000" stopOpacity="0.44" />
+            <stop offset="30%" stopColor="#CC0000" stopOpacity="0.22" />
+            <stop offset="62%" stopColor="#7F0000" stopOpacity="0.08" />
             <stop offset="100%" stopColor="#060608" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="vetraRimCorona" cx="50%" cy="60%" r="42%" fx="50%" fy="58%">
-            <stop offset="0%" stopColor="#FDBA74" stopOpacity="0.42" />
-            <stop offset="32%" stopColor="#F97316" stopOpacity="0.22" />
-            <stop offset="68%" stopColor="#EA580C" stopOpacity="0.06" />
+            <stop offset="0%" stopColor="#FF5252" stopOpacity="0.38" />
+            <stop offset="32%" stopColor="#FF0000" stopOpacity="0.2" />
+            <stop offset="68%" stopColor="#CC0000" stopOpacity="0.06" />
             <stop offset="100%" stopColor="#060608" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="vetraArcRim" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#EA580C" stopOpacity="0.14" />
-            <stop offset="20%" stopColor="#F97316" stopOpacity="0.76" />
-            <stop offset="50%" stopColor="#FED7AA" stopOpacity="0.96" />
-            <stop offset="80%" stopColor="#F97316" stopOpacity="0.76" />
-            <stop offset="100%" stopColor="#EA580C" stopOpacity="0.14" />
+            <stop offset="0%" stopColor="#CC0000" stopOpacity="0.14" />
+            <stop offset="20%" stopColor="#FF0000" stopOpacity="0.78" />
+            <stop offset="50%" stopColor="#FF6B6B" stopOpacity="0.96" />
+            <stop offset="80%" stopColor="#FF0000" stopOpacity="0.78" />
+            <stop offset="100%" stopColor="#CC0000" stopOpacity="0.14" />
           </linearGradient>
           <linearGradient id="vetraArcGlowBand" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#F97316" stopOpacity="0.26" />
-            <stop offset="18%" stopColor="#C2410C" stopOpacity="0.12" />
-            <stop offset="48%" stopColor="#080708" stopOpacity="0.95" />
+            <stop offset="0%" stopColor="#FF0000" stopOpacity="0.22" />
+            <stop offset="18%" stopColor="#990000" stopOpacity="0.1" />
+            <stop offset="48%" stopColor="#080709" stopOpacity="0.95" />
             <stop offset="100%" stopColor="#060608" stopOpacity="1" />
           </linearGradient>
         </defs>

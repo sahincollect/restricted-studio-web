@@ -984,7 +984,7 @@ export const COOKIE_INVENTORY: CookieInventoryRow[] = [
     type: { tr: 'Zorunlu Güvenlik', en: 'Strictly Necessary', ru: 'Обязательный', fr: 'Strictement nécessaire' },
   },
   {
-    name: 'rs_bear_claw_intro_ts',
+    name: 'rs_restricted_intro_ts_v2',
     storage: {
       tr: 'localStorage',
       en: 'localStorage',

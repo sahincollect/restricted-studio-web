@@ -998,7 +998,7 @@ export default function CatalogClient({
                           {titleSegments
                             ? titleSegments.map((seg, i) =>
                                 seg.match ? (
-                                  <mark key={i} style={{ background: 'rgba(249,115,22,0.38)', color: '#fff', borderRadius: '4px', padding: '0 2px' }}>
+                                  <mark key={i} style={{ background: 'rgba(255,0,0,0.42)', color: '#FAFAFA', borderRadius: '4px', padding: '0 2px' }}>
                                     {seg.text}
                                   </mark>
                                 ) : (
@@ -1191,7 +1191,7 @@ export default function CatalogClient({
               </button>
             </div>
 
-            <div style={{ padding: '14px 22px', background: isDiscounted ? 'rgba(249,115,22,0.16)' : 'rgba(255,255,255,0.03)', borderBottom: '1px solid var(--border-hairline)' }}>
+            <div style={{ padding: '14px 22px', background: isDiscounted ? 'rgba(255,0,0,0.16)' : 'rgba(255,255,255,0.03)', borderBottom: '1px solid var(--border-hairline)' }}>
               <strong style={{ display: 'block', fontSize: '13px', color: isDiscounted ? 'var(--accent-coral)' : '#fff' }}>
                 {isDiscounted ? t.catalog.drawerDiscountTitle : t.catalog.drawerCampaignTitle}
               </strong>
