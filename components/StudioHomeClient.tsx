@@ -980,7 +980,7 @@ export default function StudioHomeClient() {
                   <span>{copy.whyBadge}</span>
                 </div>
 
-                <h1 className="rs-noir-h1">{copy.whyTitle}</h1>
+                <h2 className="rs-noir-h1">{copy.whyTitle}</h2>
                 <p className="rs-noir-lead">{copy.whySub}</p>
               </div>
             </StudioReveal>

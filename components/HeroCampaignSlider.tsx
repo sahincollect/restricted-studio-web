@@ -2,15 +2,24 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import catalogStats from '@/lib/catalog-stats.json';
 import { useI18n } from '@/components/I18nProvider';
 import type { Locale } from '@/lib/i18n';
 
+const ITEMSATIS_URL = 'https://www.itemsatis.com/p/saintstudio';
 const GTAVI_RENTAL_URL =
   'https://www.itemsatis.com/gta-6/gta-vi-ultimate-edition-playstation-48-saat-6103139.html';
 
 const AUTO_ADVANCE_MS = 6500;
 
-interface SliderLocaleCopy {
+interface WelcomeStageCopy {
+  kicker: string;
+  h1Primary: string;
+  h1Muted: string;
+  lead: string;
+  primaryCta: string;
+  secondaryCta: string;
+  metrics: { value: string; label: string; accent?: boolean }[];
   ariaLabel: string;
   prevAria: string;
   nextAria: string;
@@ -42,8 +51,24 @@ interface SliderLocaleCopy {
   };
 }
 
-const SLIDER_COPY: Record<Locale, SliderLocaleCopy> = {
+const TOTAL_FORMATTED_TR = `${catalogStats.total.toLocaleString('tr-TR')}+`;
+const TOTAL_FORMATTED_EN = `${catalogStats.total.toLocaleString('en-US')}+`;
+const TOTAL_FORMATTED_RU = `${catalogStats.total.toLocaleString('ru-RU')}+`;
+const TOTAL_FORMATTED_FR = `${catalogStats.total.toLocaleString('fr-FR')}+`;
+
+const WELCOME_COPY: Record<Locale, WelcomeStageCopy> = {
   tr: {
+    kicker: 'RESTRICTED STUDIO // KURUMSAL FİVEM & GTA VI ALTYAPISI',
+    h1Primary: 'Kurumsal FiveM Altyapısı',
+    h1Muted: 've Açık Kaynak Ekosistemi',
+    lead: '6.446+ doğrulanmış açık kaynak Script, MLO ve Araç Paketi; sıfır şifreleme politikası, sabit fiyatlandırma ve İtemsatış 3D güvencesiyle.',
+    primaryCta: 'Kataloğu İncele',
+    secondaryCta: 'İtemsatış Mağazası',
+    metrics: [
+      { value: TOTAL_FORMATTED_TR, label: 'Açık Kaynak Paket' },
+      { value: '%0', label: 'Escrow Kilidi', accent: true },
+      { value: '100₺ / 50₺', label: 'Tekil / 15+ Toplu' },
+    ],
     ariaLabel: 'Öne çıkan kampanyalar',
     prevAria: 'Önceki slayt',
     nextAria: 'Sonraki slayt',
@@ -75,6 +100,17 @@ const SLIDER_COPY: Record<Locale, SliderLocaleCopy> = {
     },
   },
   en: {
+    kicker: 'RESTRICTED STUDIO // ENTERPRISE FIVEM & GTA VI STACK',
+    h1Primary: 'Enterprise FiveM Architecture',
+    h1Muted: '& Open-Source Ecosystem',
+    lead: '6,446+ verified open-source Scripts, MLO interiors, and Vehicle fleets backed by zero escrow locks, flat pricing, and İtemsatış 3D Secure.',
+    primaryCta: 'Explore Catalog',
+    secondaryCta: 'İtemsatış Store',
+    metrics: [
+      { value: TOTAL_FORMATTED_EN, label: 'Open-Source Assets' },
+      { value: '0%', label: 'Escrow Locks', accent: true },
+      { value: '100₺ / 50₺', label: 'Single / 15+ Bulk' },
+    ],
     ariaLabel: 'Featured campaigns',
     prevAria: 'Previous slide',
     nextAria: 'Next slide',
@@ -106,6 +142,17 @@ const SLIDER_COPY: Record<Locale, SliderLocaleCopy> = {
     },
   },
   ru: {
+    kicker: 'RESTRICTED STUDIO // КОРПОРАТИВНАЯ ИНФРАСТРУКТУРА FIVEM',
+    h1Primary: 'Инфраструктура FiveM',
+    h1Muted: 'и открытая экосистема',
+    lead: 'Более 6 446 проверенных модулей с открытым исходным кодом без escrow-блокировок, с единой ценой и защитой сделки через İtemsatış.',
+    primaryCta: 'Открыть каталог',
+    secondaryCta: 'Магазин İtemsatış',
+    metrics: [
+      { value: TOTAL_FORMATTED_RU, label: 'Открытых пакетов' },
+      { value: '0%', label: 'Escrow-защит', accent: true },
+      { value: '100₺ / 50₺', label: 'Штучно / от 15' },
+    ],
     ariaLabel: 'Избранные акции',
     prevAria: 'Предыдущий слайд',
     nextAria: 'Следующий слайд',
@@ -137,6 +184,17 @@ const SLIDER_COPY: Record<Locale, SliderLocaleCopy> = {
     },
   },
   fr: {
+    kicker: 'RESTRICTED STUDIO // INFRASTRUCTURE FIVEM & GTA VI',
+    h1Primary: 'Infrastructure FiveM',
+    h1Muted: '& Écosystème Open-Source',
+    lead: 'Plus de 6 446 scripts, MLO et véhicules open-source vérifiés sans verrou escrow, à tarif fixe et sous garantie İtemsatış.',
+    primaryCta: 'Explorer le catalogue',
+    secondaryCta: 'Boutique İtemsatış',
+    metrics: [
+      { value: TOTAL_FORMATTED_FR, label: 'Ressources Open' },
+      { value: '0%', label: 'Verrou Escrow', accent: true },
+      { value: '100₺ / 50₺', label: 'Unité / Lot 15+' },
+    ],
     ariaLabel: 'Campagnes mises en avant',
     prevAria: 'Diapositive précédente',
     nextAria: 'Diapositive suivante',
@@ -171,7 +229,7 @@ const SLIDER_COPY: Record<Locale, SliderLocaleCopy> = {
 
 export default function HeroCampaignSlider() {
   const { locale } = useI18n();
-  const copy = SLIDER_COPY[locale] || SLIDER_COPY.tr;
+  const copy = WELCOME_COPY[locale] || WELCOME_COPY.tr;
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
@@ -236,199 +294,254 @@ export default function HeroCampaignSlider() {
   };
 
   return (
-    <div
-      className="st-campaign-slider"
-      role="region"
-      aria-roledescription="carousel"
-      aria-label={copy.ariaLabel}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
-      onKeyDown={handleKeyDown}
-    >
-      <div
-        className={`st-campaign-viewport ${activeIndex === 0 ? 'is-vice-active' : 'is-ember-active'}`}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        <div
-          className="st-campaign-track"
-          style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
-        >
-          {/* SLIDE 1: GTA VI — 499 TL (Full GTA VI Vice Palette + Official Rockstar Photo) */}
-          <article
-            className="st-campaign-slide is-gtavi-slide"
-            aria-hidden={activeIndex !== 0}
-          >
-            <div className="st-campaign-media">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/gtavi-rockstar-banner.jpg"
-                alt="GTA VI Ultimate Edition PlayStation 48 Saat — 499 TL"
-                className="st-campaign-img is-gtavi-img"
-                loading="eager"
-                decoding="async"
-              />
-              <div className="st-campaign-scrim is-vice-scrim" aria-hidden="true" />
-              <div className="st-campaign-corner-vi" aria-hidden="true">
-                VI
-              </div>
-            </div>
+    <div className="rs-welcome">
+      {/* Corporate Editorial Masthead */}
+      <div className="rs-welcome-head">
+        <div className="rs-welcome-copy">
+          <div className="rs-welcome-kicker">
+            <span className="rs-welcome-pip" aria-hidden="true" />
+            <span>{copy.kicker}</span>
+          </div>
 
-            <div className="st-campaign-content">
-              <div className="st-campaign-badges">
-                <span className="st-campaign-badge is-vice">{copy.slide1.badgePrimary}</span>
-                <span className="st-campaign-badge is-vice-ghost">{copy.slide1.badgeSecondary}</span>
-              </div>
+          <h1 className="rs-welcome-h1">
+            <span>{copy.h1Primary}</span>
+            <span className="rs-welcome-h1-muted">{copy.h1Muted}</span>
+          </h1>
 
-              <h2 className="st-campaign-title is-vice-title">{copy.slide1.title}</h2>
-              <p className="st-campaign-sub">{copy.slide1.subtitle}</p>
-
-              <div className="st-campaign-gtavi-price-box">
-                <span className="st-campaign-gtavi-price">{copy.slide1.priceValue}</span>
-                <span className="st-campaign-price-sep" aria-hidden="true" />
-                <div className="st-campaign-price-meta">
-                  <strong>{copy.slide1.priceNoteTop}</strong>
-                  <span>{copy.slide1.priceNoteBottom}</span>
-                </div>
-              </div>
-
-              <div className="st-campaign-actions">
-                <Link
-                  href="/GTAVI"
-                  tabIndex={activeIndex === 0 ? 0 : -1}
-                  className="st-campaign-btn is-vice-primary"
-                >
-                  <span>{copy.slide1.primaryCta}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <a
-                  href={GTAVI_RENTAL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tabIndex={activeIndex === 0 ? 0 : -1}
-                  className="st-campaign-btn is-vice-secondary"
-                >
-                  <span>{copy.slide1.secondaryCta}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          {/* SLIDE 2: FiveM 6.400+ Kampanya! Adet 100 TL · Toplu Alımda 50 TL (Obsidian & Orange Palette) */}
-          <article
-            className="st-campaign-slide is-fivem-slide"
-            aria-hidden={activeIndex !== 1}
-          >
-            <div className="st-campaign-media">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/fivem-campaign-banner.jpg"
-                alt="FiveM 6400+ Kampanya — Adet 100 TL, Toplu Alımda 50 TL"
-                className="st-campaign-img is-fivem-img"
-                loading="eager"
-                decoding="async"
-              />
-              <div className="st-campaign-scrim is-ember-scrim" aria-hidden="true" />
-            </div>
-
-            <div className="st-campaign-content">
-              <div className="st-campaign-badges">
-                <span className="st-campaign-badge is-ember">{copy.slide2.badgePrimary}</span>
-                <span className="st-campaign-badge is-ember-ghost">{copy.slide2.badgeSecondary}</span>
-              </div>
-
-              <h2 className="st-campaign-title is-ember-title">{copy.slide2.title}</h2>
-              <p className="st-campaign-sub">{copy.slide2.subtitle}</p>
-
-              <div className="st-campaign-pricing-tiers">
-                <div className="st-campaign-tier">
-                  <span className="st-campaign-tier-lbl">{copy.slide2.unitLabel}</span>
-                  <strong className="st-campaign-tier-val">{copy.slide2.unitPrice}</strong>
-                </div>
-
-                <span className="st-campaign-tier-arrow" aria-hidden="true">
-                  →
-                </span>
-
-                <div className="st-campaign-tier is-highlight">
-                  <div className="st-campaign-tier-top">
-                    <span className="st-campaign-tier-lbl">{copy.slide2.bulkLabel}</span>
-                    <span className="st-campaign-tier-off">{copy.slide2.bulkBadge}</span>
-                  </div>
-                  <strong className="st-campaign-tier-val">{copy.slide2.bulkPrice}</strong>
-                </div>
-              </div>
-
-              <div className="st-campaign-actions">
-                <Link
-                  href="/katalog"
-                  tabIndex={activeIndex === 1 ? 0 : -1}
-                  className="st-campaign-btn is-ember-primary"
-                >
-                  <span>{copy.slide2.primaryCta}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link
-                  href="/katalog?view=featured"
-                  tabIndex={activeIndex === 1 ? 0 : -1}
-                  className="st-campaign-btn is-ember-secondary"
-                >
-                  <span>{copy.slide2.secondaryCta}</span>
-                </Link>
-              </div>
-            </div>
-          </article>
+          <p className="rs-welcome-lead">{copy.lead}</p>
         </div>
 
-        {/* Left / Right Subtle Navigation Arrows */}
-        <button
-          type="button"
-          onClick={goPrev}
-          className="st-campaign-arrow is-prev"
-          aria-label={copy.prevAria}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          onClick={goNext}
-          className="st-campaign-arrow is-next"
-          aria-label={copy.nextAria}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </button>
+        <div className="rs-welcome-side">
+          <div className="rs-welcome-actions">
+            <Link href="/katalog" className="st-pill-btn is-light is-sm">
+              <span>{copy.primaryCta}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <a
+              href={ITEMSATIS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="st-pill-btn is-outline is-sm"
+            >
+              <span>{copy.secondaryCta}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div className="rs-welcome-metrics">
+            {copy.metrics.map((metric) => (
+              <div key={metric.label} className="rs-welcome-metric">
+                <strong className={metric.accent ? 'is-accent' : ''}>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Bottom 2-Tab Progress Switcher */}
-      <div className="st-campaign-tabs" role="tablist" aria-label={copy.ariaLabel}>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeIndex === 0}
-          onClick={() => goTo(0)}
-          className={`st-campaign-tab is-vice-tab ${activeIndex === 0 ? 'is-active' : ''}`}
-        >
-          <span className="st-campaign-tab-num">01</span>
-          <span className="st-campaign-tab-text">{copy.slide1.tabLabel}</span>
-        </button>
+      {/* Architectural Framed Widescreen Showcase Carousel */}
+      <div
+        className={`rs-stage ${activeIndex === 0 ? 'is-vice' : 'is-crimson'}`}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={copy.ariaLabel}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocusCapture={() => setPaused(true)}
+        onBlurCapture={() => setPaused(false)}
+        onKeyDown={handleKeyDown}
+      >
+        {/* Integrated Top Control Rail */}
+        <div className="rs-stage-bar">
+          <div className="rs-stage-tabs" role="tablist" aria-label={copy.ariaLabel}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeIndex === 0}
+              onClick={() => goTo(0)}
+              className={`rs-stage-tab is-vice ${activeIndex === 0 ? 'is-active' : ''}`}
+            >
+              <span className="rs-stage-tab-num">01</span>
+              <span className="rs-stage-tab-label">{copy.slide1.tabLabel}</span>
+            </button>
 
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeIndex === 1}
-          onClick={() => goTo(1)}
-          className={`st-campaign-tab is-ember-tab ${activeIndex === 1 ? 'is-active' : ''}`}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeIndex === 1}
+              onClick={() => goTo(1)}
+              className={`rs-stage-tab is-crimson ${activeIndex === 1 ? 'is-active' : ''}`}
+            >
+              <span className="rs-stage-tab-num">02</span>
+              <span className="rs-stage-tab-label">{copy.slide2.tabLabel}</span>
+            </button>
+          </div>
+
+          <div className="rs-stage-controls">
+            <span className="rs-stage-counter" aria-live="polite">
+              {String(activeIndex + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={goPrev}
+              className="rs-stage-nav-btn"
+              aria-label={copy.prevAria}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              className="rs-stage-nav-btn"
+              aria-label={copy.nextAria}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Slides Viewport */}
+        <div
+          className="rs-stage-viewport"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
         >
-          <span className="st-campaign-tab-num">02</span>
-          <span className="st-campaign-tab-text">{copy.slide2.tabLabel}</span>
-        </button>
+          <div
+            className="rs-stage-track"
+            style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
+          >
+            {/* SLIDE 1: GTA VI — 499 TL (Vice City Palette + Official Rockstar Artwork) */}
+            <article className="rs-stage-slide is-gtavi" aria-hidden={activeIndex !== 0}>
+              <div className="rs-stage-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/assets/gtavi-rockstar-banner.jpg"
+                  alt="GTA VI Ultimate Edition PlayStation 48 Saat — 499 TL"
+                  className="rs-stage-img is-gtavi-img"
+                  loading="eager"
+                  decoding="async"
+                />
+                <div className="rs-stage-scrim is-vice-scrim" aria-hidden="true" />
+                <span className="rs-stage-stamp is-vice-stamp" aria-hidden="true">
+                  VI
+                </span>
+              </div>
+
+              <div className="rs-stage-content">
+                <div className="rs-stage-tags">
+                  <span className="rs-stage-tag is-vice">{copy.slide1.badgePrimary}</span>
+                  <span className="rs-stage-tag is-vice-muted">{copy.slide1.badgeSecondary}</span>
+                </div>
+
+                <h2 className="rs-stage-title is-vice-title">{copy.slide1.title}</h2>
+                <p className="rs-stage-sub">{copy.slide1.subtitle}</p>
+
+                <div className="rs-stage-ledger is-vice-ledger">
+                  <strong className="rs-stage-price-vice">{copy.slide1.priceValue}</strong>
+                  <span className="rs-stage-ledger-sep" aria-hidden="true" />
+                  <div className="rs-stage-ledger-meta">
+                    <strong>{copy.slide1.priceNoteTop}</strong>
+                    <span>{copy.slide1.priceNoteBottom}</span>
+                  </div>
+                </div>
+
+                <div className="rs-stage-actions">
+                  <Link
+                    href="/GTAVI"
+                    tabIndex={activeIndex === 0 ? 0 : -1}
+                    className="rs-stage-cta is-vice-primary"
+                  >
+                    <span>{copy.slide1.primaryCta}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                  <a
+                    href={GTAVI_RENTAL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={activeIndex === 0 ? 0 : -1}
+                    className="rs-stage-cta is-vice-outline"
+                  >
+                    <span>{copy.slide1.secondaryCta}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            {/* SLIDE 2: FiveM 6.400+ Kampanya (Obsidian & Restricted Red Corporate Palette) */}
+            <article className="rs-stage-slide is-fivem" aria-hidden={activeIndex !== 1}>
+              <div className="rs-stage-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/assets/fivem-campaign-banner.jpg"
+                  alt="FiveM 6400+ Kampanya — Adet 100 TL, Toplu Alımda 50 TL"
+                  className="rs-stage-img is-fivem-img"
+                  loading="eager"
+                  decoding="async"
+                />
+                <div className="rs-stage-scrim is-crimson-scrim" aria-hidden="true" />
+                <span className="rs-stage-stamp is-crimson-stamp" aria-hidden="true">
+                  6.400+
+                </span>
+              </div>
+
+              <div className="rs-stage-content">
+                <div className="rs-stage-tags">
+                  <span className="rs-stage-tag is-crimson">{copy.slide2.badgePrimary}</span>
+                  <span className="rs-stage-tag is-neutral">{copy.slide2.badgeSecondary}</span>
+                </div>
+
+                <h2 className="rs-stage-title">{copy.slide2.title}</h2>
+                <p className="rs-stage-sub">{copy.slide2.subtitle}</p>
+
+                <div className="rs-stage-dual-ledger">
+                  <div className="rs-stage-tier">
+                    <span className="rs-stage-tier-lbl">{copy.slide2.unitLabel}</span>
+                    <strong className="rs-stage-tier-val">{copy.slide2.unitPrice}</strong>
+                  </div>
+
+                  <div className="rs-stage-tier is-highlight">
+                    <div className="rs-stage-tier-head">
+                      <span className="rs-stage-tier-lbl">{copy.slide2.bulkLabel}</span>
+                      <span className="rs-stage-tier-off">{copy.slide2.bulkBadge}</span>
+                    </div>
+                    <strong className="rs-stage-tier-val">{copy.slide2.bulkPrice}</strong>
+                  </div>
+                </div>
+
+                <div className="rs-stage-actions">
+                  <Link
+                    href="/katalog"
+                    tabIndex={activeIndex === 1 ? 0 : -1}
+                    className="st-pill-btn is-light is-sm"
+                  >
+                    <span>{copy.slide2.primaryCta}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link
+                    href="/katalog?view=featured"
+                    tabIndex={activeIndex === 1 ? 0 : -1}
+                    className="st-pill-btn is-outline is-sm"
+                  >
+                    <span>{copy.slide2.secondaryCta}</span>
+                  </Link>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        {/* Bottom Progress Rail */}
+        <div className="rs-stage-progress" aria-hidden="true">
+          <span
+            className={`rs-stage-progress-fill ${activeIndex === 0 ? 'is-vice' : 'is-crimson'}`}
+            style={{ transform: `scaleX(${(activeIndex + 1) / slideCount})` }}
+          />
+        </div>
       </div>
     </div>
   );
