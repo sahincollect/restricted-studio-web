@@ -9268,3 +9268,363 @@ body.has-catalog-cart .st-cookie-banner {
     border-radius: 20px;
   }
 }
+
+/* ============================================================================
+ * SHARP ARCHITECTURAL MENU & BUTTON SYSTEM (RESTRICTED STUDIO EDITORIAL)
+ * Precision 2px-4px micro-chamfer corners, crisp structural borders & #FF0000 lines
+ * ============================================================================ */
+
+/* 1. Navbar, Menu Links, Active Rail & Icon Buttons */
+.st-brand-mark {
+  border-radius: 3px;
+}
+
+.st-nav-center {
+  gap: 6px;
+}
+
+.st-nav-link {
+  padding: 8px 13px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  letter-spacing: 0.015em;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.st-nav-link:hover {
+  background: #0E0E11;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #FAFAFA;
+}
+
+.st-nav-link.is-active {
+  background: rgba(255, 0, 0, 0.08);
+  border-color: rgba(255, 0, 0, 0.28);
+  color: #FAFAFA;
+}
+
+.st-nav-dot {
+  bottom: -1px;
+  width: 22px;
+  height: 2px;
+  border-radius: 0;
+  background: #FF0000;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.72);
+}
+
+.gtavi-theme-scope .st-nav-link.is-active {
+  background: rgba(220, 71, 202, 0.12);
+  border-color: rgba(220, 71, 202, 0.36);
+}
+
+.gtavi-theme-scope .st-nav-dot {
+  background: #DC47CA;
+  box-shadow: 0 0 10px rgba(220, 71, 202, 0.72);
+}
+
+/* Segmented Angular Language Switcher */
+.rs-lang-switcher {
+  border-radius: 3px;
+  background: #0E0E11;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 2px;
+  gap: 2px;
+}
+
+.rs-lang-btn {
+  border-radius: 2px;
+  height: 28px;
+  padding: 0 9px;
+}
+
+.rs-lang-btn.is-active {
+  background: #FAFAFA;
+  color: #060608;
+  font-weight: 700;
+}
+
+/* Angular Square Navbar & Modal Icon Buttons */
+.st-circle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+  background: #FAFAFA;
+  color: #060608;
+  border: 1px solid rgba(250, 250, 250, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.st-circle-btn:hover {
+  transform: translateY(-1px);
+  background: #FF0000;
+  border-color: #FF0000;
+  color: #FAFAFA;
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.36);
+}
+
+.st-circle-btn.is-account-active {
+  border-radius: 3px;
+  border-color: #FF0000;
+  background: #0E0E11;
+}
+
+/* Angular Cart & Mobile Hamburger Buttons */
+.st-nav-cart-btn {
+  border-radius: 3px;
+  background: #0E0E11;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  letter-spacing: 0.015em;
+}
+
+.st-nav-cart-count {
+  border-radius: 2px;
+}
+
+.st-mobile-toggle {
+  border-radius: 3px;
+  background: #0E0E11;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.st-mobile-toggle:hover,
+.st-mobile-toggle.is-open {
+  border-color: #FF0000;
+  background: rgba(255, 0, 0, 0.1);
+}
+
+.st-mobile-toggle span {
+  border-radius: 0;
+}
+
+/* 2. Sharp Editorial Dropdown Menus & Mobile Drawer */
+.st-catalog-dropdown,
+.st-catalog-dropdown.is-mega,
+.st-account-dropdown,
+.st-notif-dropdown,
+.st-mobile-drawer {
+  border-radius: 4px;
+  background: #0E0E11;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 2px solid #FF0000;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+}
+
+.gtavi-theme-scope .st-catalog-dropdown,
+.gtavi-theme-scope .st-account-dropdown,
+.gtavi-theme-scope .st-notif-dropdown,
+.gtavi-theme-scope .st-mobile-drawer {
+  border-top-color: #DC47CA;
+}
+
+.st-mega-search,
+.st-mega-search-btn,
+.st-mega-search-clear,
+.st-mega-cat-row,
+.st-cat-choice-card,
+.st-cat-choice-card.is-compact .st-cat-choice-icon,
+.st-cat-choice-icon,
+.st-cat-choice-badge,
+.st-cat-choice-arrow,
+.st-mega-foot-cta,
+.st-catalog-subcat-pill,
+.st-catalog-subcat-count,
+.st-account-drop-item,
+.st-mobile-link,
+.st-mobile-subchoice,
+.st-mobile-account-submenu,
+.st-mobile-install-hint {
+  border-radius: 3px;
+}
+
+.st-mega-cat-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
+}
+
+.st-mega-cat-row:hover {
+  background: rgba(255, 0, 0, 0.08);
+  border-color: rgba(255, 0, 0, 0.32);
+}
+
+.st-mobile-link {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #060608;
+}
+
+/* 3. Sharp Architectural Primary, Secondary, Outline & Campaign Buttons */
+.st-pill-btn {
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  border-width: 1px;
+}
+
+.st-pill-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.st-pill-btn.is-light {
+  background: #FAFAFA;
+  color: #060608;
+  border-color: #FAFAFA;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.st-pill-btn.is-light:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #FF0000;
+  box-shadow: 0 10px 28px rgba(255, 0, 0, 0.24);
+}
+
+.st-pill-btn.is-ember {
+  background: linear-gradient(180deg, #FF1A1A 0%, #FF0000 55%, #CC0000 100%);
+  color: #FAFAFA;
+  border-color: rgba(255, 107, 107, 0.45);
+  box-shadow:
+    0 8px 24px rgba(255, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.st-pill-btn.is-ember:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FF3333 0%, #FF0000 50%, #B80000 100%);
+  border-color: #FF6B6B;
+  box-shadow:
+    0 12px 32px rgba(255, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.st-pill-btn.is-dark {
+  background: #0E0E11;
+  color: #FAFAFA;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.st-pill-btn.is-dark:hover:not(:disabled) {
+  background: #FF0000;
+  border-color: #FF0000;
+  color: #FAFAFA;
+}
+
+.st-pill-btn.is-outline,
+.st-pill-btn.is-outline.st-hero-cta-secondary {
+  background: #0E0E11;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #FAFAFA;
+}
+
+.st-pill-btn.is-outline:hover:not(:disabled),
+.st-pill-btn.is-outline.st-hero-cta-secondary:hover:not(:disabled) {
+  background: #141418;
+  border-color: #FF0000;
+  color: #FAFAFA;
+}
+
+.st-pill-btn.is-itemsatis {
+  border-radius: 3px;
+}
+
+/* Campaign Slider Buttons, Tabs & Arrows */
+.st-campaign-btn,
+.st-campaign-tab,
+.st-campaign-arrow,
+.st-campaign-badge,
+.st-campaign-tier-off {
+  border-radius: 3px;
+}
+
+.st-campaign-arrow {
+  background: rgba(14, 14, 17, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.st-campaign-arrow:hover {
+  border-color: #FF0000;
+  background: #0E0E11;
+}
+
+.st-campaign-tab {
+  background: #0E0E11;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.st-campaign-tab::after {
+  border-radius: 0;
+}
+
+/* Hero Kickers, Scroll Pill, Tabs, Catalog Filter & Card Buttons */
+.st-hero-kicker-badge,
+.st-kicker-tag,
+.st-split-scroll-pill,
+.st-code-tab,
+.st-filter-pill,
+.st-cat-btn,
+.st-mobile-cat-chip,
+.st-btn-card-add,
+.st-drawer-remove-btn,
+.st-drawer-clear-btn,
+.st-service-addon-pill,
+.st-cookie-banner button,
+.rs-auth-btn-primary,
+.rs-auth-btn-secondary,
+.rs-auth-btn-oauth,
+.rs-admin-btn,
+.rs-admin-menu-btn,
+.rs-admin-store-btn-ghost,
+.gtavi-ps-buy-btn,
+.gtavi-ps-info-circle,
+.gtavi-cta-primary,
+.gtavi-cta-secondary,
+.gtavi-ps-duration-pill,
+.gtavi-kicker-pill,
+.gtavi-ps-tag {
+  border-radius: 3px;
+}
+
+.st-btn-card-add {
+  letter-spacing: 0.015em;
+  border-color: rgba(250, 250, 250, 0.9);
+}
+
+.st-btn-card-add:hover {
+  border-color: #FF0000;
+}
+
+.st-btn-card-add.in-cart {
+  background: rgba(255, 0, 0, 0.16);
+  border-color: #FF0000;
+  color: #FAFAFA;
+  box-shadow: 0 4px 14px rgba(255, 0, 0, 0.24);
+}
+
+.st-cat-btn.is-active {
+  border-left: 2px solid #FF0000;
+}
+
+.st-input,
+.st-select,
+.st-textarea,
+.rs-auth-input {
+  border-radius: 4px;
+}
+
+@media (max-width: 1140px) and (min-width: 961px) {
+  .st-nav-center {
+    gap: 4px;
+  }
+
+  .st-nav-link {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .st-mobile-toggle {
+    border-radius: 3px;
+  }
+}

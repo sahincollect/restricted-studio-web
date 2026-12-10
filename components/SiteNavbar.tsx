@@ -1201,7 +1201,7 @@ function SiteNavbar({
                         style={{
                           width: '100%',
                           height: '100%',
-                          borderRadius: '999px',
+                          borderRadius: '2px',
                           objectFit: 'cover',
                           display: 'block',
                         }}
@@ -1211,7 +1211,7 @@ function SiteNavbar({
                         style={{
                           width: '100%',
                           height: '100%',
-                          borderRadius: '999px',
+                          borderRadius: '2px',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',

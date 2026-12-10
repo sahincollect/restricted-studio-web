@@ -54,7 +54,7 @@ export default function ItemsatisLogo({
           padding: '3px 8px',
           background: '#0E0E11',
           border: '1px solid rgba(255, 0, 0, 0.52)',
-          borderRadius: '999px',
+          borderRadius: '3px',
           fontSize: '11px',
           fontWeight: 700,
           color: '#F0F0F0',
