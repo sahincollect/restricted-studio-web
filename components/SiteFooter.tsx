@@ -134,14 +134,13 @@ export default function SiteFooter({ mainOrigin = '' }: { mainOrigin?: string })
         <div className="st-footer-brand-col">
           <div className="st-footer-logo-row">
             <Image
-              src="/assets/restricted-mark.png"
+              src="/assets/restricted-logo-stamp.png"
               alt="Restricted Studio"
-              width={36}
-              height={36}
-              sizes="36px"
-              className="st-brand-mark"
+              width={1200}
+              height={295}
+              sizes="190px"
+              className="st-footer-brand-stamp"
             />
-            <span className="st-footer-brand-title">RESTRICTED STUDIO</span>
             <span className="st-brand-collab-x" aria-hidden="true">
               ×
             </span>
@@ -168,16 +167,6 @@ export default function SiteFooter({ mainOrigin = '' }: { mainOrigin?: string })
           <a href="mailto:info@restrictedstudio.shop" className="st-footer-mail">
             info@restrictedstudio.shop
           </a>
-          <div className="st-footer-stamp-row">
-            <Image
-              src="/assets/restricted-logo-stamp.png"
-              alt="Restricted Studio — Exclusive FiveM Content"
-              width={480}
-              height={123}
-              sizes="236px"
-              className="st-footer-stamp-img"
-            />
-          </div>
         </div>
 
         <div className="st-footer-col">

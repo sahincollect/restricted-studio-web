@@ -10262,22 +10262,22 @@ body.has-catalog-cart .st-cookie-banner {
 .rs-noir-orbit-core {
   position: relative;
   z-index: 3;
-  width: 54px;
-  height: 54px;
-  border-radius: 6px;
-  background: #0E0E11;
-  border: 1px solid rgba(255, 0, 0, 0.45);
-  box-shadow: 0 0 30px rgba(255, 0, 0, 0.18), 0 10px 24px rgba(0, 0, 0, 0.7);
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: #0A0A0D;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 32px rgba(255, 0, 0, 0.14), 0 10px 24px rgba(0, 0, 0, 0.72);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .rs-noir-orbit-logo {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
-  border-radius: 2px;
+  display: block;
 }
 
 .rs-noir-orbit-node {
@@ -10473,11 +10473,33 @@ body.has-catalog-cart .st-cookie-banner {
   justify-content: center;
 }
 
-.rs-noir-emblem-img {
-  width: 72px;
-  height: 72px;
+.rs-noir-emblem-tile.is-wide-stamp {
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 40px);
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #131318 0%, #09090C 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.rs-noir-emblem-stamp {
+  width: 248px;
+  max-width: 100%;
+  height: auto;
+  display: block;
   object-fit: contain;
-  border-radius: 4px;
+}
+
+.st-footer-brand-stamp {
+  height: 40px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 /* 5. Monochrome 3-Column Pricing Section */
@@ -10988,43 +11010,20 @@ body.has-catalog-cart .st-cookie-banner {
 .rs-hdr-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   min-width: 0;
   transition: opacity 0.16s ease;
 }
 
 .rs-hdr-brand:hover {
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
-.rs-hdr-mark-box {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: #0B0B0E;
-  border: 1px solid rgba(255, 0, 0, 0.42);
-  box-shadow: 0 4px 16px rgba(255, 0, 0, 0.18);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.rs-hdr-mark {
-  width: 28px;
-  height: 28px;
-  object-fit: cover;
+.rs-hdr-stamp {
+  height: 38px;
+  width: auto;
   display: block;
-}
-
-.rs-hdr-wordmark {
-  font-family: var(--font-heading);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: #FAFAFA;
-  line-height: 1;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .rs-hdr-collab-sep {
@@ -12348,9 +12347,8 @@ body.has-catalog-cart .st-cookie-banner {
     font-size: 12px;
   }
 
-  .rs-hdr-wordmark {
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
+  .rs-hdr-stamp {
+    height: 33px;
   }
 
   .rs-hdr-partner-label {
@@ -12405,24 +12403,8 @@ body.has-catalog-cart .st-cookie-banner {
     gap: 6px;
   }
 
-  .rs-hdr-brand {
-    gap: 8px;
-  }
-
-  .rs-hdr-mark-box {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-  }
-
-  .rs-hdr-mark {
-    width: 26px;
-    height: 26px;
-  }
-
-  .rs-hdr-wordmark {
-    font-size: 11px;
-    letter-spacing: 0.06em;
+  .rs-hdr-stamp {
+    height: 30px;
   }
 
   .rs-hdr-partner {

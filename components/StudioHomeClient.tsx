@@ -1171,14 +1171,14 @@ export default function StudioHomeClient() {
                     <path d="M 10 200 Q 190 110 370 200" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
                     <line x1="0" y1="110" x2="380" y2="110" stroke="rgba(255,0,0,0.22)" strokeWidth="1" />
                   </svg>
-                  <div className="rs-noir-emblem-tile">
+                  <div className="rs-noir-emblem-tile is-wide-stamp">
                     <Image
-                      src="/assets/restricted-mark.png"
+                      src="/assets/restricted-logo-stamp.png"
                       alt="Restricted Studio"
-                      width={76}
-                      height={76}
-                      sizes="76px"
-                      className="rs-noir-emblem-img"
+                      width={1200}
+                      height={295}
+                      sizes="260px"
+                      className="rs-noir-emblem-stamp"
                     />
                   </div>
                 </div>

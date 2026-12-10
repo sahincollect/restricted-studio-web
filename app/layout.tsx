@@ -40,7 +40,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const ICON_VERSION = '20261210';
+const ICON_VERSION = '20261210v2';
 
 const OG_LOCALE_MAP = {
   tr: 'tr_TR',

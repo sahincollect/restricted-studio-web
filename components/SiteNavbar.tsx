@@ -516,38 +516,32 @@ function SiteNavbar({
     <>
       <header className="rs-header" id="navbar">
         <div className="rs-header-inner">
-          {/* Left: Clean Co-Brand Identity */}
+          {/* Left: Authentic Restricted Studio Logo + Partner Lockup */}
           <div className="rs-hdr-left">
             <div className="rs-hdr-brand-group">
               {mainOrigin ? (
                 <a href={siteLink('/')} className="rs-hdr-brand" aria-label={`Restricted Studio ${labels.home}`}>
-                  <span className="rs-hdr-mark-box">
-                    <Image
-                      src="/assets/restricted-mark.png"
-                      alt="Restricted Studio"
-                      width={30}
-                      height={30}
-                      sizes="30px"
-                      priority
-                      className="rs-hdr-mark"
-                    />
-                  </span>
-                  <span className="rs-hdr-wordmark">RESTRICTED STUDIO</span>
+                  <Image
+                    src="/assets/restricted-logo-stamp.png"
+                    alt="Restricted Studio"
+                    width={1200}
+                    height={295}
+                    sizes="(max-width: 680px) 132px, 170px"
+                    priority
+                    className="rs-hdr-stamp"
+                  />
                 </a>
               ) : (
                 <Link href="/" className="rs-hdr-brand" aria-label={`Restricted Studio ${labels.home}`}>
-                  <span className="rs-hdr-mark-box">
-                    <Image
-                      src="/assets/restricted-mark.png"
-                      alt="Restricted Studio"
-                      width={30}
-                      height={30}
-                      sizes="30px"
-                      priority
-                      className="rs-hdr-mark"
-                    />
-                  </span>
-                  <span className="rs-hdr-wordmark">RESTRICTED STUDIO</span>
+                  <Image
+                    src="/assets/restricted-logo-stamp.png"
+                    alt="Restricted Studio"
+                    width={1200}
+                    height={295}
+                    sizes="(max-width: 680px) 132px, 170px"
+                    priority
+                    className="rs-hdr-stamp"
+                  />
                 </Link>
               )}
 

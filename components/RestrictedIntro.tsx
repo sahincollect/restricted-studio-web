@@ -95,7 +95,7 @@ export default function RestrictedIntro() {
             src="/assets/restricted-logo-stamp.png"
             alt="Restricted Studio"
             width={1200}
-            height={308}
+            height={295}
             className="rs-classified-stamp-img"
             loading="eager"
             decoding="sync"
