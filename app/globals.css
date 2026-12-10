@@ -10982,7 +10982,7 @@ body.has-catalog-cart .st-cookie-banner {
 }
 
 .rs-header-inner {
-  max-width: 1240px;
+  max-width: 1180px;
   margin: 0 auto;
   height: 70px;
   padding: 0 24px;
@@ -11761,7 +11761,7 @@ body.has-catalog-cart .st-cookie-banner {
 
 .rs-drawer-action-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 8px;
 }
 
@@ -12465,9 +12465,9 @@ body.has-catalog-cart .st-cookie-banner {
  * ============================================================================ */
 @media (max-width: 1180px) {
   .rs-header-inner {
-    display: flex;
-    justify-content: space-between;
-    padding: 0 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    padding: 0 24px;
     gap: 12px;
   }
 
@@ -12514,8 +12514,10 @@ body.has-catalog-cart .st-cookie-banner {
 
 @media (max-width: 960px) {
   .rs-header-inner {
+    display: flex;
+    justify-content: space-between;
     height: 62px;
-    padding: 0 16px;
+    padding: 0 24px;
   }
 
   .rs-hdr-dock,
@@ -12564,7 +12566,7 @@ body.has-catalog-cart .st-cookie-banner {
 
 @media (max-width: 680px) {
   .rs-header-inner {
-    padding: 0 14px;
+    padding: 0 16px;
     gap: 8px;
   }
 

@@ -1,23 +1,20 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import type { OrderMessageRecord, OrderRecord } from '@/lib/orders-store';
+import type { OrderRecord } from '@/lib/orders-store';
 
 export default function AdminOrdersManager() {
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [tableReady, setTableReady] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedRef, setSelectedRef] = useState<string | null>(null);
-  const [threadFilter, setThreadFilter] = useState<'all' | 'orders' | 'support'>('all');
   const [selectedOrder, setSelectedOrder] = useState<OrderRecord | null>(null);
-  const [messages, setMessages] = useState<OrderMessageRecord[]>([]);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
-  const [replyText, setReplyText] = useState('');
   const [licenseCode, setLicenseCode] = useState('');
   const [downloadUrl, setDownloadUrl] = useState('');
   const [instructions, setInstructions] = useState(
-    'Kurulum dosyası / teslimat adımları hazır. Sorunuz olursa bu oda üzerinden yanıt verebilirsiniz.'
+    'Kurulum dosyası / teslimat adımları hazır. Destek için İletişim sayfamız üzerinden bize ulaşabilirsiniz.'
   );
   const [busy, setBusy] = useState(false);
   const [tgInfo, setTgInfo] = useState<{
@@ -39,10 +36,13 @@ export default function AdminOrdersManager() {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        setOrders(data.orders || []);
+        const orderOnly = (data.orders || []).filter(
+          (o: OrderRecord) => o.source !== 'support' && o.paymentProvider !== 'direct'
+        );
+        setOrders(orderOnly);
         setTableReady(Boolean(data.tableReady));
-        if (!selectedRef && Array.isArray(data.orders) && data.orders.length > 0) {
-          setSelectedRef(data.orders[0].referenceCode);
+        if (!selectedRef && orderOnly.length > 0) {
+          setSelectedRef(orderOnly[0].referenceCode);
         }
       }
     } catch {
@@ -61,7 +61,6 @@ export default function AdminOrdersManager() {
       const data = await res.json();
       if (res.ok && data.success) {
         setSelectedOrder(data.order);
-        setMessages(data.messages || []);
       }
     } catch {
       // ignore
@@ -120,30 +119,6 @@ export default function AdminOrdersManager() {
     if (selectedRef) void loadOrderThread(selectedRef);
   }, [selectedRef, loadOrderThread]);
 
-  const handleReply = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedRef || !replyText.trim() || busy) return;
-    setBusy(true);
-    setStatusMsg(null);
-    try {
-      const res = await fetch(`/api/admin/orders/${encodeURIComponent(selectedRef)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify({ mode: 'reply', body: replyText.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.message || 'Mesaj gönderilemedi.');
-      setReplyText('');
-      setSelectedOrder(data.order);
-      setMessages(data.messages || []);
-    } catch (err: unknown) {
-      setStatusMsg(err instanceof Error ? err.message : 'Mesaj hatası.');
-    } finally {
-      setBusy(false);
-    }
-  };
-
   const handleDeliverBundle = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedRef || !instructions.trim() || busy) return;
@@ -166,7 +141,6 @@ export default function AdminOrdersManager() {
       setLicenseCode('');
       setDownloadUrl('');
       setSelectedOrder(data.order);
-      setMessages(data.messages || []);
       setOrders((prev) => prev.map((o) => (o.referenceCode === selectedRef ? data.order : o)));
       setStatusMsg(data.message);
     } catch (err: unknown) {
@@ -180,12 +154,12 @@ export default function AdminOrdersManager() {
     <section className="rs-admin-store-card" aria-labelledby="admin-orders-heading">
       <div className="rs-admin-store-head">
         <div>
-          <div className="rs-admin-store-kicker">İTEMSATIŞ &amp; CANLI DESTEK TESLİMATI</div>
+          <div className="rs-admin-store-kicker">İTEMSATIŞ &amp; DİJİTAL TESLİMAT</div>
           <h2 id="admin-orders-heading" className="rs-admin-store-title">
-            Siparişler ve Müşteri Teslimat Sohbeti ({orders.length})
+            Siparişler ve Dijital Teslimat ({orders.length})
           </h2>
           <p className="rs-admin-store-sub">
-            Müşteri teslimat odasından mesajlaşın ve kurulum / dosya paketlerini doğrudan teslim edin.
+            Müşteri siparişlerini inceleyin ve kurulum / dosya paketlerini doğrudan müşteri kasasına teslim edin.
           </p>
         </div>
 
@@ -291,167 +265,126 @@ export default function AdminOrdersManager() {
         </div>
       ) : orders.length === 0 ? (
         <div style={{ padding: '24px', color: 'rgba(255,255,255,0.6)', fontSize: '13px' }}>
-          Henüz oluşturulmuş sipariş veya destek kaydı yok.
+          Henüz oluşturulmuş sipariş kaydı yok.
         </div>
       ) : (
-        <>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
-            {(
-              [
-                { key: 'all', label: `Tümü (${orders.length})` },
-                {
-                  key: 'orders',
-                  label: `Siparişler (${orders.filter((o) => o.source !== 'support' && o.paymentProvider !== 'direct').length})`,
-                },
-                {
-                  key: 'support',
-                  label: `Canlı Destek Mesajları (${orders.filter((o) => o.source === 'support' || o.paymentProvider === 'direct').length})`,
-                },
-              ] as const
-            ).map((f) => (
+        <div className="rs-admin-orders-grid">
+          <div className="rs-admin-orders-list">
+            {orders.map((ord) => (
               <button
-                key={f.key}
+                key={ord.referenceCode}
                 type="button"
-                onClick={() => setThreadFilter(f.key)}
-                className={`st-filter-pill ${threadFilter === f.key ? 'is-active' : ''}`}
-                style={{ padding: '6px 13px', fontSize: '12px' }}
+                onClick={() => setSelectedRef(ord.referenceCode)}
+                className={`rs-order-list-btn ${selectedRef === ord.referenceCode ? 'is-selected' : ''}`}
               >
-                {f.label}
+                <div className="rs-order-list-top">
+                  <span className="rs-order-ref">{ord.referenceCode}</span>
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      color: ord.status === 'delivered' ? '#4ade80' : '#FF3B3B',
+                    }}
+                  >
+                    {ord.status}
+                  </span>
+                </div>
+                <div className="rs-order-title">{ord.title}</div>
+                <div className="rs-order-meta">
+                  <span>{ord.buyerName || ord.buyerEmail || 'Üye'}</span>
+                  <span>{ord.totalAmount} TL</span>
+                </div>
               </button>
             ))}
           </div>
 
-          <div className="rs-admin-orders-grid">
-            <div className="rs-admin-orders-list">
-              {orders
-                .filter((ord) => {
-                  const isSup = ord.source === 'support' || ord.paymentProvider === 'direct';
-                  if (threadFilter === 'support') return isSup;
-                  if (threadFilter === 'orders') return !isSup;
-                  return true;
-                })
-                .map((ord) => {
-                  const isSup = ord.source === 'support' || ord.paymentProvider === 'direct';
-                  return (
-                    <button
-                      key={ord.referenceCode}
-                      type="button"
-                      onClick={() => setSelectedRef(ord.referenceCode)}
-                      className={`rs-order-list-btn ${selectedRef === ord.referenceCode ? 'is-selected' : ''}`}
-                    >
-                      <div className="rs-order-list-top">
-                        <span className="rs-order-ref">{ord.referenceCode}</span>
-                        <span
-                          style={{
-                            fontSize: '11px',
-                            color: isSup ? '#38bdf8' : ord.status === 'delivered' ? '#4ade80' : '#FF3B3B',
-                          }}
-                        >
-                          {isSup ? 'CANLI DESTEK' : ord.status}
-                        </span>
-                      </div>
-                      <div className="rs-order-title">{ord.title}</div>
-                      <div className="rs-order-meta">
-                        <span>{ord.buyerName || ord.buyerEmail || 'Üye'}</span>
-                        <span>{isSup ? 'Mesajlaşma' : `${ord.totalAmount} TL`}</span>
-                      </div>
-                    </button>
-                  );
-                })}
-            </div>
-
-            {selectedOrder && (
-              <div className="rs-admin-order-room">
-                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
-                  <div>
-                    <strong style={{ fontSize: '15px', color: '#fff' }}>
-                      {selectedOrder.referenceCode} · {selectedOrder.title}
-                    </strong>
-                    <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>
-                      Gönderen: {selectedOrder.buyerName} ({selectedOrder.buyerEmail || selectedOrder.userId}) ·{' '}
-                      {selectedOrder.source === 'support' || selectedOrder.paymentProvider === 'direct'
-                        ? 'Canlı Destek Mesajı'
-                        : `${selectedOrder.totalAmount} TL`}
-                    </div>
+          {selectedOrder && (
+            <div className="rs-admin-order-room">
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
+                <div>
+                  <strong style={{ fontSize: '15px', color: '#fff' }}>
+                    {selectedOrder.referenceCode} · {selectedOrder.title}
+                  </strong>
+                  <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>
+                    Gönderen: {selectedOrder.buyerName} ({selectedOrder.buyerEmail || selectedOrder.userId}) · {selectedOrder.totalAmount} TL
                   </div>
                 </div>
-
-              <div className="rs-chat-feed" style={{ maxHeight: '260px', marginBottom: '12px' }}>
-                {messages.map((m) => (
-                  <div key={m.id} className={`rs-chat-msg is-${m.senderRole}`}>
-                    <div className="rs-chat-msg-meta">
-                      <strong>{m.senderName}</strong>
-                      <span>{new Date(m.createdAt).toLocaleString('tr-TR')}</span>
-                    </div>
-                    <p className="rs-chat-msg-body">{m.body}</p>
-                  </div>
-                ))}
               </div>
 
-              <form onSubmit={handleReply} style={{ display: 'flex', gap: '8px', marginBottom: '14px' }}>
-                <input
-                  type="text"
-                  value={replyText}
-                  onChange={(e) => setReplyText(e.target.value)}
-                  placeholder="Müşteriye hızlı yanıt yaz..."
-                  className="st-input"
-                />
-                <button type="submit" disabled={busy || !replyText.trim()} className="rs-admin-store-btn-ghost">
-                  Yanıtla
-                </button>
-              </form>
-
-              {selectedOrder.source !== 'support' && selectedOrder.paymentProvider !== 'direct' && (
-                <form
-                  onSubmit={handleDeliverBundle}
+              {selectedOrder.deliveryPayload && (
+                <div
                   style={{
-                    padding: '14px',
-                    borderRadius: '14px',
-                    background: 'rgba(255, 0, 0, 0.09)',
-                    border: '1px solid rgba(255, 0, 0, 0.34)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '10px',
+                    marginBottom: '14px',
+                    padding: '12px 14px',
+                    borderRadius: '12px',
+                    background: 'rgba(74, 222, 128, 0.08)',
+                    border: '1px solid rgba(74, 222, 128, 0.28)',
+                    fontSize: '12.5px',
+                    color: '#e5e7eb',
                   }}
                 >
-                  <strong style={{ fontSize: '12.5px', color: '#FF3B3B' }}>
-                    KURUMSAL DİJİTAL TESLİMAT YAP (MÜŞTERİ KASASINA SABİTLENİR)
+                  <strong style={{ color: '#4ade80', display: 'block', marginBottom: '4px' }}>
+                    Mevcut Teslimat Kaydı
                   </strong>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px' }}>
-                    <input
-                      type="text"
-                      value={licenseCode}
-                      onChange={(e) => setLicenseCode(e.target.value)}
-                      placeholder="Erişim / Teslimat Kodu (opsiyonel)"
-                      className="st-input"
-                    />
-                    <input
-                      type="url"
-                      value={downloadUrl}
-                      onChange={(e) => setDownloadUrl(e.target.value)}
-                      placeholder="https:// indirme / dosya linki (opsiyonel)"
-                      className="st-input"
-                    />
-                  </div>
-                  <textarea
-                    rows={2}
-                    required
-                    value={instructions}
-                    onChange={(e) => setInstructions(e.target.value)}
-                    placeholder="Teslimat & kurulum açıklaması..."
+                  {selectedOrder.deliveryPayload.licenseCode && (
+                    <div>Kod: <code>{selectedOrder.deliveryPayload.licenseCode}</code></div>
+                  )}
+                  {selectedOrder.deliveryPayload.downloadUrl && (
+                    <div>Link: {selectedOrder.deliveryPayload.downloadUrl}</div>
+                  )}
+                  {selectedOrder.deliveryPayload.instructions && (
+                    <div style={{ marginTop: '4px', opacity: 0.85 }}>{selectedOrder.deliveryPayload.instructions}</div>
+                  )}
+                </div>
+              )}
+
+              <form
+                onSubmit={handleDeliverBundle}
+                style={{
+                  padding: '14px',
+                  borderRadius: '14px',
+                  background: 'rgba(255, 0, 0, 0.09)',
+                  border: '1px solid rgba(255, 0, 0, 0.34)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px',
+                }}
+              >
+                <strong style={{ fontSize: '12.5px', color: '#FF3B3B' }}>
+                  KURUMSAL DİJİTAL TESLİMAT YAP (MÜŞTERİ KASASINA SABİTLENİR)
+                </strong>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px' }}>
+                  <input
+                    type="text"
+                    value={licenseCode}
+                    onChange={(e) => setLicenseCode(e.target.value)}
+                    placeholder="Erişim / Teslimat Kodu (opsiyonel)"
                     className="st-input"
                   />
-                  <div>
-                    <button type="submit" disabled={busy} className="rs-admin-store-btn-primary">
-                      {busy ? 'Gönderiliyor...' : 'Ürünü Teslim Et (Teslim Edildi İşaretle)'}
-                    </button>
-                  </div>
-                </form>
-              )}
+                  <input
+                    type="url"
+                    value={downloadUrl}
+                    onChange={(e) => setDownloadUrl(e.target.value)}
+                    placeholder="https:// indirme / dosya linki (opsiyonel)"
+                    className="st-input"
+                  />
+                </div>
+                <textarea
+                  rows={2}
+                  required
+                  value={instructions}
+                  onChange={(e) => setInstructions(e.target.value)}
+                  placeholder="Teslimat & kurulum açıklaması..."
+                  className="st-input"
+                />
+                <div>
+                  <button type="submit" disabled={busy} className="rs-admin-store-btn-primary">
+                    {busy ? 'Gönderiliyor...' : 'Ürünü Teslim Et (Teslim Edildi İşaretle)'}
+                  </button>
+                </div>
+              </form>
             </div>
           )}
         </div>
-        </>
       )}
     </section>
   );

@@ -8,7 +8,7 @@ import { HeroPrismBackdrop } from '@/components/StudioReveal';
 import { useI18n } from '@/components/I18nProvider';
 import type { DashboardSessionMeta } from '@/lib/customer-session';
 import type { UserProfileRecord } from '@/lib/account-store';
-import type { OrderMessageRecord, OrderRecord, OrderStatus } from '@/lib/orders-store';
+import type { OrderRecord, OrderStatus } from '@/lib/orders-store';
 import type { Locale } from '@/lib/i18n';
 
 const ITEMSATIS_URL = 'https://www.itemsatis.com/p/saintstudio';
@@ -85,9 +85,6 @@ const ACCT_UI: Record<
     vaultCode: string;
     vaultLink: string;
     vaultNote: string;
-    chatTitle: string;
-    chatPlaceholder: string;
-    chatSendBtn: string;
     profileTitle: string;
     avatarUploadBtn: string;
     avatarClearBtn: string;
@@ -112,24 +109,21 @@ const ACCT_UI: Record<
 > = {
   tr: {
     eyebrow: 'HESABIM & TESLİMAT MERKEZİ',
-    title: 'Profil Ayarları ve Kişiye Özel Teslimat',
-    subtitle: 'İtemsatış siparişlerinizi ve canlı destek görüşmelerinizi takip edin, yetkililerle birebir yazışın ve hesap ayarlarınızı yönetin.',
-    tabOrders: 'Siparişler & Destek Sohbeti',
+    title: 'Profil Ayarları ve Sipariş Takibi',
+    subtitle: 'İtemsatış siparişlerinizi ve teslimat kasanızı takip edin, hesap ayarlarınızı yönetin.',
+    tabOrders: 'Siparişler & Teslimat',
     tabProfile: 'Profil & Fotoğraf',
     tabSecurity: 'Güvenlik & Bağlantılar',
     slaTitle: 'KURUMSAL TESLİMAT STANDARTI',
     slaText: 'Ürünlerimiz ortalama 2 saat içerisinde teslim edilmektedir. Yoğunluk vb. durumlarda teslimat süresi 6 ila 24 saate uzayabilmektedir.',
-    noOrdersTitle: 'Henüz aktif sipariş veya destek kaydınız yok',
-    noOrdersDesc: 'Katalogdan seçtiğiniz paketleri İtemsatış resmi mağazamız üzerinden güvenle edinebilir veya canlı mesajlaşma merkezinden ekibimizle doğrudan yazışabilirsiniz.',
+    noOrdersTitle: 'Henüz aktif sipariş kaydınız yok',
+    noOrdersDesc: 'Katalogdan seçtiğiniz paketleri İtemsatış resmi mağazamız üzerinden güvenle edinebilirsiniz.',
     goCatalog: 'Kataloğu İncele',
     goItemsatis: 'İtemsatış Mağazası ↗',
     vaultTitle: 'TESLİMAT KASASI (KURUMSAL TESLİM)',
     vaultCode: 'Erişim / Teslimat Kodu',
     vaultLink: 'Teslimat Dosyası / Bağlantısı',
     vaultNote: 'Kurulum & Teslimat Notu',
-    chatTitle: 'Kişiye Özel Teslimat Sohbeti',
-    chatPlaceholder: 'Discord kullanıcı adınızı, sunucu bilginizi veya teslimat sorunuzu yazın...',
-    chatSendBtn: 'Gönder',
     profileTitle: 'Profil Bilgileri & Fotoğraf',
     avatarUploadBtn: 'Fotoğraf Yükle (PNG/JPG)',
     avatarClearBtn: 'Temizle',
@@ -153,24 +147,21 @@ const ACCT_UI: Record<
   },
   en: {
     eyebrow: 'MY ACCOUNT & DELIVERY WORKSPACE',
-    title: 'Profile Settings & Private Delivery Chat',
-    subtitle: 'Track İtemsatış orders and live support conversations, chat directly with fulfillment engineers, and manage your profile.',
-    tabOrders: 'Orders & Support Chat',
+    title: 'Profile Settings & Order Delivery',
+    subtitle: 'Track İtemsatış orders and your digital delivery vault, and manage your profile.',
+    tabOrders: 'Orders & Delivery',
     tabProfile: 'Profile & Avatar',
     tabSecurity: 'Security & Logins',
     slaTitle: 'FULFILLMENT SLA POLICY',
     slaText: 'Digital products are delivered within 2 hours on average. During high volume or verification queues, delivery may extend to 6–24 hours.',
-    noOrdersTitle: 'No active orders or support threads yet',
-    noOrdersDesc: 'Order packages via our official İtemsatış storefront or open the Live Messaging Center to chat directly with our team.',
+    noOrdersTitle: 'No active orders yet',
+    noOrdersDesc: 'Order packages via our official İtemsatış storefront to track deliveries here.',
     goCatalog: 'Browse Catalog',
     goItemsatis: 'İtemsatış Store ↗',
     vaultTitle: 'DIGITAL DELIVERY VAULT',
     vaultCode: 'Access / Delivery Code',
     vaultLink: 'Download / Delivery URL',
     vaultNote: 'Delivery & Setup Notes',
-    chatTitle: 'Private Order Delivery Chat',
-    chatPlaceholder: 'Share your Discord handle, server details, or questions for delivery...',
-    chatSendBtn: 'Send',
     profileTitle: 'Profile Identity & Avatar',
     avatarUploadBtn: 'Upload Photo (PNG/JPG)',
     avatarClearBtn: 'Clear',
@@ -194,24 +185,21 @@ const ACCT_UI: Record<
   },
   ru: {
     eyebrow: 'МОЙ АККАУНТ И ДОСТАВКА',
-    title: 'Профиль и персональный чат выдачи',
-    subtitle: 'Отслеживайте заказы İtemsatış и диалоги поддержки, общайтесь с инженерами и управляйте профилем.',
-    tabOrders: 'Заказы и чат поддержки',
+    title: 'Профиль и отслеживание заказов',
+    subtitle: 'Отслеживайте заказы İtemsatış и хранилище выдачи, управляйте профилем.',
+    tabOrders: 'Заказы и выдача',
     tabProfile: 'Профиль и фото',
     tabSecurity: 'Безопасность',
     slaTitle: 'СРОКИ ВЫДАЧИ ЗАКАЗОВ',
     slaText: 'В среднем заказы выдаются в течение 2 часов. При высокой нагрузке срок выдачи может составлять от 6 до 24 часов.',
-    noOrdersTitle: 'У вас пока нет активных заказов или диалогов',
-    noOrdersDesc: 'Оформляйте заказы через официальный магазин İtemsatış или начните чат с нашей командой в центре сообщений.',
+    noOrdersTitle: 'У вас пока нет активных заказов',
+    noOrdersDesc: 'Оформляйте заказы через официальный магазин İtemsatış.',
     goCatalog: 'В каталог',
     goItemsatis: 'Магазин İtemsatış ↗',
     vaultTitle: 'ХРАНИЛИЩЕ ВЫДАЧИ',
     vaultCode: 'Код доступа / доставки',
     vaultLink: 'Ссылка на скачивание',
     vaultNote: 'Инструкция по установке',
-    chatTitle: 'Персональный чат доставки',
-    chatPlaceholder: 'Укажите ваш Discord, проект или вопрос по доставке...',
-    chatSendBtn: 'Отправить',
     profileTitle: 'Данные профиля и аватар',
     avatarUploadBtn: 'Загрузить фото (PNG/JPG)',
     avatarClearBtn: 'Удалить',
@@ -235,24 +223,21 @@ const ACCT_UI: Record<
   },
   fr: {
     eyebrow: 'MON COMPTE & LIVRAISON',
-    title: 'Paramètres du profil et salon de livraison privé',
-    subtitle: 'Suivez vos commandes İtemsatış et discussions de support, échangez en direct et configurez votre profil.',
-    tabOrders: 'Commandes & Support',
+    title: 'Paramètres du profil et suivi de livraison',
+    subtitle: 'Suivez vos commandes İtemsatış et votre coffre de livraison, et configurez votre profil.',
+    tabOrders: 'Commandes & Livraison',
     tabProfile: 'Profil & Photo',
     tabSecurity: 'Sécurité & Connexions',
     slaTitle: 'DÉLAI DE LIVRAISON',
     slaText: 'Nos produits numériques sont livrés en moyenne sous 2 heures. En cas de forte affluence, le délai peut aller de 6 à 24 heures.',
-    noOrdersTitle: 'Aucune commande ou discussion active',
-    noOrdersDesc: 'Commandez vos packs sur notre boutique officielle İtemsatış ou démarrez une discussion dans la messagerie en direct.',
+    noOrdersTitle: 'Aucune commande active',
+    noOrdersDesc: 'Commandez vos packs sur notre boutique officielle İtemsatış.',
     goCatalog: 'Voir le catalogue',
     goItemsatis: 'Boutique İtemsatış ↗',
     vaultTitle: 'COFFRE DE LIVRAISON',
     vaultCode: 'Code d’accès / livraison',
     vaultLink: 'Lien de téléchargement',
     vaultNote: 'Notes d’installation',
-    chatTitle: 'Salon de livraison privé',
-    chatPlaceholder: 'Indiquez votre pseudo Discord, serveur ou question...',
-    chatSendBtn: 'Envoyer',
     profileTitle: 'Identité & Photo de profil',
     avatarUploadBtn: 'Importer photo (PNG/JPG)',
     avatarClearBtn: 'Effacer',
@@ -333,10 +318,6 @@ export default function AccountPortalClient({
   const [activeOrder, setActiveOrder] = useState<OrderRecord | null>(
     () => orders.find((o) => o.referenceCode === selectedRef) || null
   );
-  const [messages, setMessages] = useState<OrderMessageRecord[]>([]);
-  const [chatLoading, setChatLoading] = useState(false);
-  const [chatText, setChatText] = useState('');
-  const [chatSending, setChatSending] = useState(false);
   const [tgState, setTgState] = useState<{
     configured: boolean;
     linked: boolean;
@@ -369,7 +350,6 @@ export default function AccountPortalClient({
   const [copiedKey, setCopiedKey] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const chatEndRef = useRef<HTMLDivElement | null>(null);
 
   const loadTelegramNotifState = useCallback(async () => {
     try {
@@ -413,8 +393,7 @@ export default function AccountPortalClient({
     }
   };
 
-  const loadOrderThread = useCallback(async (ref: string, silent = false) => {
-    if (!silent) setChatLoading(true);
+  const loadOrderThread = useCallback(async (ref: string) => {
     try {
       const res = await fetch(`/api/orders/${encodeURIComponent(ref)}`, {
         credentials: 'same-origin',
@@ -423,13 +402,10 @@ export default function AccountPortalClient({
       const data = await res.json();
       if (res.ok && data.success) {
         setActiveOrder(data.order);
-        setMessages(data.messages || []);
         setOrders((prev) => prev.map((o) => (o.referenceCode === ref ? data.order : o)));
       }
     } catch {
       // ignore transient poll error
-    } finally {
-      if (!silent) setChatLoading(false);
     }
   }, []);
 
@@ -443,42 +419,11 @@ export default function AccountPortalClient({
     if (!selectedRef || tab !== 'orders') return;
     const id = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
-        void loadOrderThread(selectedRef, true);
+        void loadOrderThread(selectedRef);
       }
-    }, 12000);
+    }, 15000);
     return () => window.clearInterval(id);
   }, [selectedRef, tab, loadOrderThread]);
-
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, [messages.length]);
-
-  const handleSendChat = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedRef || !chatText.trim() || chatSending) return;
-    setChatSending(true);
-    setNotice(null);
-    try {
-      const res = await fetch(`/api/orders/${encodeURIComponent(selectedRef)}/messages`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify({ body: chatText.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.message || 'Mesaj gönderilemedi.');
-      }
-      setChatText('');
-      if (data.message) {
-        setMessages((prev) => [...prev, data.message]);
-      }
-    } catch (err: unknown) {
-      setNotice({ type: 'err', text: err instanceof Error ? err.message : 'Hata oluştu.' });
-    } finally {
-      setChatSending(false);
-    }
-  };
 
   const handleAvatarFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -921,58 +866,6 @@ export default function AccountPortalClient({
                         </div>
                       </div>
                     )}
-
-                    {/* Private 1-on-1 Order Delivery Chat */}
-                    <div className="rs-chat-section">
-                      <div className="rs-chat-head">
-                        <span>{ui.chatTitle}</span>
-                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
-                          🔒 Birebir Şifreli Oda
-                        </span>
-                      </div>
-
-                      <div className="rs-chat-feed">
-                        {chatLoading ? (
-                          <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '13px' }}>
-                            Sohbet yükleniyor...
-                          </div>
-                        ) : (
-                          messages.map((m) => (
-                            <div
-                              key={m.id}
-                              className={`rs-chat-msg is-${m.senderRole} ${
-                                m.messageType === 'delivery_bundle' ? 'is-bundle' : ''
-                              }`}
-                            >
-                              <div className="rs-chat-msg-meta">
-                                <strong>{m.senderName}</strong>
-                                <span>{new Date(m.createdAt).toLocaleString('tr-TR')}</span>
-                              </div>
-                              <p className="rs-chat-msg-body">{m.body}</p>
-                            </div>
-                          ))
-                        )}
-                        <div ref={chatEndRef} />
-                      </div>
-
-                      <form onSubmit={handleSendChat} className="rs-chat-composer">
-                        <input
-                          type="text"
-                          value={chatText}
-                          onChange={(e) => setChatText(e.target.value)}
-                          placeholder={ui.chatPlaceholder}
-                          maxLength={1500}
-                          className="st-input"
-                        />
-                        <button
-                          type="submit"
-                          disabled={chatSending || !chatText.trim()}
-                          className="st-pill-btn is-ember is-sm"
-                        >
-                          {ui.chatSendBtn}
-                        </button>
-                      </form>
-                    </div>
                   </>
                 )}
               </section>

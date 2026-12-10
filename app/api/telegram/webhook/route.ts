@@ -205,7 +205,7 @@ export async function POST(request: Request) {
 
   await sendTelegramMessage(
     chatId,
-    `Sipariş sorgulamak için /durum yazabilir veya canlı teslimat sohbeti için Hesabım sayfanızı kullanabilirsiniz.`,
+    `Sipariş sorgulamak için /durum yazabilir veya sipariş teslimat detayları için Hesabım sayfanızı kullanabilirsiniz.`,
     { text: 'Hesabım & Teslimat', url: `${SITE_URL}/hesabim` }
   );
   return NextResponse.json({ ok: true });

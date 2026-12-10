@@ -82,68 +82,12 @@ export async function POST(
   const input = validated.data;
 
   if (input.mode === 'reply') {
-    const cleanBody = sanitizePlainText(input.body, 2000);
-    if (!cleanBody) {
-      return finalizeAdminResponse(request, auth, { success: false, message: 'Mesaj boş olamaz.' }, 400);
-    }
-
-    let updatedOrder = current.order;
-    if (input.nextStatus && input.nextStatus !== current.order.status) {
-      updatedOrder = await updateOrderStatusAndDelivery({
-        order: current.order,
-        status: input.nextStatus,
-        paidAt:
-          input.nextStatus === 'paid' || input.nextStatus === 'preparing' || input.nextStatus === 'delivered'
-            ? current.order.paidAt || new Date().toISOString()
-            : current.order.paidAt,
-        deliveredAt:
-          input.nextStatus === 'delivered'
-            ? current.order.deliveredAt || new Date().toISOString()
-            : current.order.deliveredAt,
-      });
-    }
-
-    const msg = await appendOrderMessage({
-      order: updatedOrder,
-      senderUserId: null,
-      senderRole: 'admin',
-      senderName: 'Restricted Studio Yetkilisi',
-      senderAvatar: '/assets/restricted-mark.png',
-      messageType: 'text',
-      body: cleanBody,
-    });
-
-    await writeAuditLog({
+    return finalizeAdminResponse(
       request,
-      actorId: auth.actorId,
-      actorType: 'admin',
-      action: 'ADMIN_ORDER_REPLY',
-      resourceType: 'order',
-      resourceId: updatedOrder.referenceCode,
-      metadata: { nextStatus: input.nextStatus || null },
-    });
-
-    if (input.nextStatus === 'delivered') {
-      await dispatchOrderNotification({
-        type: 'order_delivered',
-        order: updatedOrder,
-        instructions: cleanBody,
-      });
-    } else {
-      await dispatchOrderNotification({
-        type: 'admin_message',
-        order: updatedOrder,
-        messageBody: cleanBody,
-      });
-    }
-
-    const fresh = await getOrderWithMessages(ref);
-    return finalizeAdminResponse(request, auth, {
-      success: true,
-      order: fresh.order,
-      messages: fresh.messages,
-      message: msg,
-    });
+      auth,
+      { success: false, message: 'Mesajlaşma özelliği devre dışı bırakılmıştır.' },
+      410
+    );
   }
 
   // Corporate Digital Delivery Bundle Mode

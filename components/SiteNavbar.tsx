@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useI18n } from '@/components/I18nProvider';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
-import MessagingCenterModal from '@/components/MessagingCenterModal';
 import { LOCALE_LABELS, SUPPORTED_LOCALES, type Locale } from '@/lib/i18n';
 
 const ITEMSATIS_URL = 'https://www.itemsatis.com/p/saintstudio';
@@ -15,7 +14,6 @@ interface NavLabels {
   home: string;
   catalog: string;
   about: string;
-  status: string;
   contact: string;
   itemsatis: string;
   partnerSub: string;
@@ -32,7 +30,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     home: 'Ana Sayfa',
     catalog: 'Katalog',
     about: 'GTA VI',
-    status: 'Durum',
     contact: 'İletişim',
     itemsatis: 'İtemsatış Resmi Mağaza',
     partnerSub: 'RESMİ MAĞAZA',
@@ -47,7 +44,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     home: 'Home',
     catalog: 'Catalog',
     about: 'GTA VI',
-    status: 'Status',
     contact: 'Contact',
     itemsatis: 'İtemsatış Official Store',
     partnerSub: 'OFFICIAL STORE',
@@ -62,7 +58,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     home: 'Главная',
     catalog: 'Каталог',
     about: 'GTA VI',
-    status: 'Статус',
     contact: 'Контакты',
     itemsatis: 'Магазин İtemsatış',
     partnerSub: 'ОФИЦ. МАГАЗИН',
@@ -77,7 +72,6 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     home: 'Accueil',
     catalog: 'Catalogue',
     about: 'GTA VI',
-    status: 'Statut',
     contact: 'Contact',
     itemsatis: 'Boutique İtemsatış',
     partnerSub: 'BOUTIQUE OFF.',
@@ -104,7 +98,6 @@ const ACCOUNT_NAV_COPY: Record<
     notificationsTitle: string;
     notificationsEmpty: string;
     markAllRead: string;
-    messagesBtn: string;
   }
 > = {
   tr: {
@@ -119,7 +112,6 @@ const ACCOUNT_NAV_COPY: Record<
     notificationsTitle: 'Bildirimler',
     notificationsEmpty: 'Yeni bildiriminiz bulunmuyor.',
     markAllRead: 'Tümünü Oku',
-    messagesBtn: 'Canlı Mesajlaşma',
   },
   en: {
     account: 'My Account',
@@ -133,7 +125,6 @@ const ACCOUNT_NAV_COPY: Record<
     notificationsTitle: 'Notifications',
     notificationsEmpty: 'No new notifications yet.',
     markAllRead: 'Mark All Read',
-    messagesBtn: 'Messages',
   },
   ru: {
     account: 'Аккаунт',
@@ -147,7 +138,6 @@ const ACCOUNT_NAV_COPY: Record<
     notificationsTitle: 'Уведомления',
     notificationsEmpty: 'Новых уведомлений пока нет.',
     markAllRead: 'Прочитать все',
-    messagesBtn: 'Сообщения',
   },
   fr: {
     account: 'Mon compte',
@@ -161,7 +151,6 @@ const ACCOUNT_NAV_COPY: Record<
     notificationsTitle: 'Notifications',
     notificationsEmpty: 'Aucune nouvelle notification.',
     markAllRead: 'Tout marquer lu',
-    messagesBtn: 'Messagerie',
   },
 };
 
@@ -227,8 +216,6 @@ function SiteNavbar({
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [notifMenuOpen, setNotifMenuOpen] = useState(false);
-  const [msgModalOpen, setMsgModalOpen] = useState(false);
-  const [msgModalInitialRef, setMsgModalInitialRef] = useState<string | null>(null);
   const [notifications, setNotifications] = useState<NavNotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [mobileAccountOpen, setMobileAccountOpen] = useState(false);
@@ -273,26 +260,6 @@ function SiteNavbar({
     }
     setIosInstallHintOpen((prev) => !prev);
   };
-
-  const unreadMsgCount = notifications.filter((n) => !n.readAt && n.kind === 'admin_message').length;
-
-  const openMessagingCenter = (refCode: string | null = null) => {
-    setLangMenuOpen(false);
-    setAccountMenuOpen(false);
-    setNotifMenuOpen(false);
-    setDrawerOpen(false);
-    setMsgModalInitialRef(refCode);
-    setMsgModalOpen(true);
-  };
-
-  useEffect(() => {
-    if (mainOrigin || typeof window === 'undefined') return;
-    const chatParam = new URLSearchParams(window.location.search).get('chat');
-    if (chatParam) {
-      setMsgModalInitialRef(chatParam === 'open' ? null : chatParam);
-      setMsgModalOpen(true);
-    }
-  }, [mainOrigin, pathname]);
 
   const current = activePath || pathname || '/';
   const siteLink = (path: string) => (mainOrigin ? `${mainOrigin}${path}` : path);
@@ -478,11 +445,10 @@ function SiteNavbar({
     );
   };
 
-  const navItems: { href: string; label: string; isStatusRoute?: boolean }[] = [
+  const navItems: { href: string; label: string }[] = [
     { href: '/', label: labels.home },
     { href: '/katalog', label: labels.catalog },
     { href: '/GTAVI', label: labels.about },
-    { href: '/status', label: labels.status, isStatusRoute: true },
     { href: '/iletisim', label: labels.contact },
   ];
 
@@ -586,9 +552,7 @@ function SiteNavbar({
                 <>
                   {active && <span className="rs-hdr-active-dot" aria-hidden="true" />}
                   <span>{item.label}</span>
-                </>,
-                undefined,
-                item.isStatusRoute
+                </>
               );
             })}
           </nav>
@@ -676,52 +640,8 @@ function SiteNavbar({
               )}
             </div>
 
-            {/* Quiet Icon Controls + Primary Auth Pill */}
+            {/* Quiet Controls + Primary Auth Pill */}
             <div className="rs-hdr-utility-cluster">
-              {mainOrigin ? (
-                <a
-                  href={siteLink('/?chat=open')}
-                  className="rs-hdr-icon-btn"
-                  title={accountCopy.messagesBtn}
-                  aria-label={accountCopy.messagesBtn}
-                >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                  </svg>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => openMessagingCenter(null)}
-                  className="rs-hdr-icon-btn"
-                  title={accountCopy.messagesBtn}
-                  aria-label={accountCopy.messagesBtn}
-                >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                  </svg>
-                  {unreadMsgCount > 0 && (
-                    <span className="rs-hdr-badge">{unreadMsgCount > 9 ? '9+' : unreadMsgCount}</span>
-                  )}
-                </button>
-              )}
-
               {mainOrigin ? (
                 <a
                   href={siteLink('/hesabim')}
@@ -785,36 +705,21 @@ function SiteNavbar({
                           {notifications.length === 0 ? (
                             <div className="rs-hdr-notif-empty">{accountCopy.notificationsEmpty}</div>
                           ) : (
-                            notifications.slice(0, 8).map((n) =>
-                              n.kind === 'admin_message' && n.referenceCode ? (
-                                <button
-                                  key={n.id}
-                                  type="button"
-                                  className={`rs-hdr-notif-item ${!n.readAt ? 'is-unread' : ''}`}
-                                  onClick={() => {
-                                    if (!n.readAt) void handleMarkNotificationsRead(n.id);
-                                    openMessagingCenter(n.referenceCode || null);
-                                  }}
-                                >
-                                  <span className="rs-hdr-notif-title">{n.title}</span>
-                                  <span className="rs-hdr-notif-body">{n.body}</span>
-                                </button>
-                              ) : (
-                                <Link
-                                  key={n.id}
-                                  href={n.href}
-                                  prefetch={false}
-                                  className={`rs-hdr-notif-item ${!n.readAt ? 'is-unread' : ''}`}
-                                  onClick={() => {
-                                    if (!n.readAt) void handleMarkNotificationsRead(n.id);
-                                    setNotifMenuOpen(false);
-                                  }}
-                                >
-                                  <span className="rs-hdr-notif-title">{n.title}</span>
-                                  <span className="rs-hdr-notif-body">{n.body}</span>
-                                </Link>
-                              )
-                            )
+                            notifications.slice(0, 8).map((n) => (
+                              <Link
+                                key={n.id}
+                                href={n.href}
+                                prefetch={false}
+                                className={`rs-hdr-notif-item ${!n.readAt ? 'is-unread' : ''}`}
+                                onClick={() => {
+                                  if (!n.readAt) void handleMarkNotificationsRead(n.id);
+                                  setNotifMenuOpen(false);
+                                }}
+                              >
+                                <span className="rs-hdr-notif-title">{n.title}</span>
+                                <span className="rs-hdr-notif-body">{n.body}</span>
+                              </Link>
+                            ))
                           )}
                         </div>
                       </div>
@@ -960,35 +865,13 @@ function SiteNavbar({
                       →
                     </span>
                   </>,
-                  () => setDrawerOpen(false),
-                  item.isStatusRoute
+                  () => setDrawerOpen(false)
                 );
               })}
             </nav>
 
             <div className="rs-drawer-actions">
               <div className="rs-drawer-action-row">
-                {mainOrigin ? (
-                  <a
-                    href={siteLink('/?chat=open')}
-                    className="rs-drawer-btn is-ghost"
-                    onClick={() => setDrawerOpen(false)}
-                  >
-                    <span>{accountCopy.messagesBtn}</span>
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    className="rs-drawer-btn is-ghost"
-                    onClick={() => openMessagingCenter(null)}
-                  >
-                    <span>
-                      {accountCopy.messagesBtn}
-                      {unreadMsgCount > 0 ? ` (${unreadMsgCount})` : ''}
-                    </span>
-                  </button>
-                )}
-
                 {mainOrigin ? (
                   <a
                     href={siteLink('/hesabim')}
@@ -1114,14 +997,6 @@ function SiteNavbar({
             </div>
           </div>
         </>
-      )}
-
-      {!mainOrigin && (
-        <MessagingCenterModal
-          open={msgModalOpen}
-          initialRef={msgModalInitialRef}
-          onClose={() => setMsgModalOpen(false)}
-        />
       )}
     </>
   );
