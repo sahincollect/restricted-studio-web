@@ -25,6 +25,7 @@ interface FooterCopy {
   };
   portal: string;
   itemsatis: string;
+  partnerSub: string;
 }
 
 const FOOTER_COPY: Record<Locale, FooterCopy> = {
@@ -46,6 +47,7 @@ const FOOTER_COPY: Record<Locale, FooterCopy> = {
     },
     portal: 'Müşteri Portalı',
     itemsatis: 'İtemsatış Resmi Mağaza',
+    partnerSub: 'RESMİ MAĞAZA',
   },
   en: {
     tagline:
@@ -65,6 +67,7 @@ const FOOTER_COPY: Record<Locale, FooterCopy> = {
     },
     portal: 'Client Portal',
     itemsatis: 'İtemsatış Official Store',
+    partnerSub: 'OFFICIAL STORE',
   },
   ru: {
     tagline:
@@ -84,6 +87,7 @@ const FOOTER_COPY: Record<Locale, FooterCopy> = {
     },
     portal: 'Портал клиентов',
     itemsatis: 'Магазин İtemsatış',
+    partnerSub: 'ОФИЦ. МАГАЗИН',
   },
   fr: {
     tagline:
@@ -103,6 +107,7 @@ const FOOTER_COPY: Record<Locale, FooterCopy> = {
     },
     portal: 'Portail client',
     itemsatis: 'Boutique İtemsatış',
+    partnerSub: 'BOUTIQUE OFF.',
   },
 };
 
@@ -138,29 +143,30 @@ export default function SiteFooter({ mainOrigin = '' }: { mainOrigin?: string })
               alt="Restricted Studio"
               width={1200}
               height={295}
-              sizes="190px"
+              sizes="170px"
               className="st-footer-brand-stamp"
             />
-            <span className="st-brand-collab-x" aria-hidden="true">
-              ×
-            </span>
+            <span className="rs-hdr-brand-div" aria-hidden="true" />
             <a
               href={ITEMSATIS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="st-brand-partner"
+              className="rs-hdr-partner"
               title={copy.itemsatis}
               aria-label={copy.itemsatis}
             >
               <Image
                 src="/assets/itemsatis-icon.png"
                 alt=""
-                width={16}
-                height={16}
-                sizes="16px"
-                className="st-brand-partner-icon"
+                width={20}
+                height={20}
+                sizes="20px"
+                className="rs-hdr-partner-icon"
               />
-              <span className="st-brand-partner-name">İTEMSATIŞ</span>
+              <span className="rs-hdr-partner-text">
+                <span className="rs-hdr-partner-sub">{copy.partnerSub}</span>
+                <span className="rs-hdr-partner-label">İTEMSATIŞ</span>
+              </span>
             </a>
           </div>
           <p className="st-footer-tagline">{copy.tagline}</p>

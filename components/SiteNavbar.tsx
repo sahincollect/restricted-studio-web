@@ -18,6 +18,7 @@ interface NavLabels {
   status: string;
   contact: string;
   itemsatis: string;
+  partnerSub: string;
   cart: string;
   openMenu: string;
   closeMenu: string;
@@ -34,6 +35,7 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     status: 'Durum',
     contact: 'İletişim',
     itemsatis: 'İtemsatış Resmi Mağaza',
+    partnerSub: 'RESMİ MAĞAZA',
     cart: 'Sepet',
     openMenu: 'Menüyü aç',
     closeMenu: 'Menüyü kapat',
@@ -48,6 +50,7 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     status: 'Status',
     contact: 'Contact',
     itemsatis: 'İtemsatış Official Store',
+    partnerSub: 'OFFICIAL STORE',
     cart: 'Cart',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -62,6 +65,7 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     status: 'Статус',
     contact: 'Контакты',
     itemsatis: 'Магазин İtemsatış',
+    partnerSub: 'ОФИЦ. МАГАЗИН',
     cart: 'Корзина',
     openMenu: 'Открыть меню',
     closeMenu: 'Закрыть меню',
@@ -76,6 +80,7 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     status: 'Statut',
     contact: 'Contact',
     itemsatis: 'Boutique İtemsatış',
+    partnerSub: 'BOUTIQUE OFF.',
     cart: 'Panier',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
@@ -545,9 +550,7 @@ function SiteNavbar({
                 </Link>
               )}
 
-              <span className="rs-hdr-collab-sep" aria-hidden="true">
-                ×
-              </span>
+              <span className="rs-hdr-brand-div" aria-hidden="true" />
 
               <a
                 href={ITEMSATIS_URL}
@@ -560,12 +563,15 @@ function SiteNavbar({
                 <Image
                   src="/assets/itemsatis-icon.png"
                   alt=""
-                  width={15}
-                  height={15}
-                  sizes="15px"
+                  width={20}
+                  height={20}
+                  sizes="20px"
                   className="rs-hdr-partner-icon"
                 />
-                <span className="rs-hdr-partner-label">İTEMSATIŞ</span>
+                <span className="rs-hdr-partner-text">
+                  <span className="rs-hdr-partner-sub">{labels.partnerSub}</span>
+                  <span className="rs-hdr-partner-label">İTEMSATIŞ</span>
+                </span>
               </a>
             </div>
           </div>
