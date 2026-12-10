@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useI18n } from '@/components/I18nProvider';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import MessagingCenterModal from '@/components/MessagingCenterModal';
-import type { Locale } from '@/lib/i18n';
+import { LOCALE_LABELS, SUPPORTED_LOCALES, type Locale } from '@/lib/i18n';
 
 const ITEMSATIS_URL = 'https://www.itemsatis.com/p/saintstudio';
 
@@ -17,11 +17,11 @@ interface NavLabels {
   about: string;
   status: string;
   contact: string;
-  portal: string;
   itemsatis: string;
   cart: string;
   openMenu: string;
   closeMenu: string;
+  navHeading: string;
   installAppBtn: string;
   installAppHintIos: string;
 }
@@ -33,12 +33,12 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     about: 'GTA VI',
     status: 'Durum',
     contact: 'İletişim',
-    portal: 'Müşteri Portalı',
-    itemsatis: 'İtemsatış Mağazası',
+    itemsatis: 'İtemsatış Resmi Mağaza',
     cart: 'Sepet',
     openMenu: 'Menüyü aç',
     closeMenu: 'Menüyü kapat',
-    installAppBtn: '📲 Uygulamayı İndir (Ana Ekrana Ekle)',
+    navHeading: 'NAVİGASYON',
+    installAppBtn: 'Uygulamayı İndir (Ana Ekrana Ekle)',
     installAppHintIos: 'iOS Safari: Paylaş butonuna basıp "Ana Ekrana Ekle" seçeneğini seçin.',
   },
   en: {
@@ -47,12 +47,12 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     about: 'GTA VI',
     status: 'Status',
     contact: 'Contact',
-    portal: 'Client Portal',
-    itemsatis: 'İtemsatış Store',
+    itemsatis: 'İtemsatış Official Store',
     cart: 'Cart',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    installAppBtn: '📲 Install App (Add to Home Screen)',
+    navHeading: 'NAVIGATION',
+    installAppBtn: 'Install App (Add to Home Screen)',
     installAppHintIos: 'iOS Safari: Tap Share and select "Add to Home Screen".',
   },
   ru: {
@@ -61,12 +61,12 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     about: 'GTA VI',
     status: 'Статус',
     contact: 'Контакты',
-    portal: 'Портал',
     itemsatis: 'Магазин İtemsatış',
     cart: 'Корзина',
     openMenu: 'Открыть меню',
     closeMenu: 'Закрыть меню',
-    installAppBtn: '📲 Установить приложение',
+    navHeading: 'НАВИГАЦИЯ',
+    installAppBtn: 'Установить приложение',
     installAppHintIos: 'iOS Safari: Нажмите «Поделиться» и выберите «На экран Домой».',
   },
   fr: {
@@ -75,12 +75,12 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     about: 'GTA VI',
     status: 'Statut',
     contact: 'Contact',
-    portal: 'Portail Client',
     itemsatis: 'Boutique İtemsatış',
     cart: 'Panier',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
-    installAppBtn: '📲 Installer l’application',
+    navHeading: 'NAVIGATION',
+    installAppBtn: 'Installer l’application',
     installAppHintIos: 'iOS Safari : Appuyez sur Partager puis « Sur l’écran d’accueil ».',
   },
 };
@@ -90,6 +90,7 @@ const ACCOUNT_NAV_COPY: Record<
   {
     account: string;
     guest: string;
+    loginShort: string;
     loginBtn: string;
     viewProfile: string;
     logout: string;
@@ -104,9 +105,10 @@ const ACCOUNT_NAV_COPY: Record<
   tr: {
     account: 'Hesabım',
     guest: 'Misafir Hesap',
+    loginShort: 'Giriş Yap',
     loginBtn: 'Giriş Yap / Hesap',
     viewProfile: 'Profili Gör',
-    logout: 'Çıkış',
+    logout: 'Çıkış Yap',
     loggingOut: 'Çıkış yapılıyor...',
     ordersBadge: (n) => `${n} aktif sipariş`,
     notificationsTitle: 'Bildirimler',
@@ -117,6 +119,7 @@ const ACCOUNT_NAV_COPY: Record<
   en: {
     account: 'My Account',
     guest: 'Guest Account',
+    loginShort: 'Sign In',
     loginBtn: 'Sign In / Account',
     viewProfile: 'View Profile',
     logout: 'Sign Out',
@@ -130,6 +133,7 @@ const ACCOUNT_NAV_COPY: Record<
   ru: {
     account: 'Аккаунт',
     guest: 'Гость',
+    loginShort: 'Войти',
     loginBtn: 'Войти / Аккаунт',
     viewProfile: 'Открыть профиль',
     logout: 'Выйти',
@@ -143,6 +147,7 @@ const ACCOUNT_NAV_COPY: Record<
   fr: {
     account: 'Mon compte',
     guest: 'Compte invité',
+    loginShort: 'Connexion',
     loginBtn: 'Connexion / Compte',
     viewProfile: 'Voir le profil',
     logout: 'Déconnexion',
@@ -209,10 +214,12 @@ function SiteNavbar({
   onCartOpen,
 }: SiteNavbarProps) {
   const pathname = usePathname();
-  const { locale, t } = useI18n();
+  const { locale, setLocale, t } = useI18n();
   const labels = NAV_COPY[locale] || NAV_COPY.tr;
   const accountCopy = ACCOUNT_NAV_COPY[locale] || ACCOUNT_NAV_COPY.tr;
+
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [notifMenuOpen, setNotifMenuOpen] = useState(false);
   const [msgModalOpen, setMsgModalOpen] = useState(false);
@@ -225,6 +232,8 @@ function SiteNavbar({
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null);
   const [isStandalonePwa, setIsStandalonePwa] = useState(false);
   const [iosInstallHintOpen, setIosInstallHintOpen] = useState(false);
+
+  const langDropRef = useRef<HTMLDivElement | null>(null);
   const accountDropRef = useRef<HTMLDivElement | null>(null);
   const notifDropRef = useRef<HTMLDivElement | null>(null);
 
@@ -263,6 +272,7 @@ function SiteNavbar({
   const unreadMsgCount = notifications.filter((n) => !n.readAt && n.kind === 'admin_message').length;
 
   const openMessagingCenter = (refCode: string | null = null) => {
+    setLangMenuOpen(false);
     setAccountMenuOpen(false);
     setNotifMenuOpen(false);
     setDrawerOpen(false);
@@ -284,6 +294,7 @@ function SiteNavbar({
 
   useEffect(() => {
     setDrawerOpen(false);
+    setLangMenuOpen(false);
     setAccountMenuOpen(false);
     setNotifMenuOpen(false);
     setMobileAccountOpen(false);
@@ -293,15 +304,20 @@ function SiteNavbar({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setDrawerOpen(false);
+        setLangMenuOpen(false);
         setAccountMenuOpen(false);
         setNotifMenuOpen(false);
       }
     };
     const onOutsideClick = (e: MouseEvent) => {
-      if (accountDropRef.current && !accountDropRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (langDropRef.current && !langDropRef.current.contains(target)) {
+        setLangMenuOpen(false);
+      }
+      if (accountDropRef.current && !accountDropRef.current.contains(target)) {
         setAccountMenuOpen(false);
       }
-      if (notifDropRef.current && !notifDropRef.current.contains(e.target as Node)) {
+      if (notifDropRef.current && !notifDropRef.current.contains(target)) {
         setNotifMenuOpen(false);
       }
     };
@@ -441,8 +457,7 @@ function SiteNavbar({
     className: string,
     content: React.ReactNode,
     onClick?: () => void,
-    isStatusRoute?: boolean,
-    noPrefetch = false
+    isStatusRoute?: boolean
   ) => {
     if (mainOrigin && !isStatusRoute) {
       return (
@@ -452,92 +467,125 @@ function SiteNavbar({
       );
     }
     return (
-      <Link
-        key={href}
-        href={href}
-        prefetch={noPrefetch ? false : undefined}
-        className={className}
-        onClick={onClick}
-      >
+      <Link key={href} href={href} className={className} onClick={onClick}>
         {content}
       </Link>
     );
   };
 
-  const navItems: { href: string; label: string; isStatusRoute?: boolean; isGtaVi?: boolean }[] = [
+  const navItems: { href: string; label: string; isStatusRoute?: boolean }[] = [
     { href: '/', label: labels.home },
     { href: '/katalog', label: labels.catalog },
-    { href: '/GTAVI', label: labels.about, isGtaVi: true },
+    { href: '/GTAVI', label: labels.about },
     { href: '/status', label: labels.status, isStatusRoute: true },
     { href: '/iletisim', label: labels.contact },
   ];
 
+  const renderAvatarInner = () => {
+    if (
+      accountSummary?.avatarUrl &&
+      (accountSummary.avatarUrl.startsWith('https://') ||
+        accountSummary.avatarUrl.startsWith('data:image/'))
+    ) {
+      return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={accountSummary.avatarUrl}
+          alt={accountSummary.displayName || accountCopy.account}
+          width={26}
+          height={26}
+          className="rs-hdr-avatar-img"
+        />
+      );
+    }
+    return (
+      <span
+        className="rs-hdr-avatar-fallback"
+        style={{
+          background:
+            NAV_AVATAR_PRESETS[accountSummary?.avatarUrl || 'preset:ember'] ||
+            NAV_AVATAR_PRESETS['preset:ember'],
+        }}
+      >
+        {(accountSummary?.displayName || 'Ü').slice(0, 1).toUpperCase()}
+      </span>
+    );
+  };
+
   return (
     <>
-      <header className="st-navbar-wrap" id="navbar">
-        <div className="st-navbar">
-          <div className="st-nav-left">
-            <div className="st-brand-collab">
+      <header className="rs-header" id="navbar">
+        <div className="rs-header-inner">
+          {/* Left Zone: Brand + Official Partner Lockup */}
+          <div className="rs-hdr-left">
+            <div className="rs-hdr-brand-group">
               {mainOrigin ? (
-                <a href={siteLink('/')} className="st-brand-link" aria-label={`Restricted Studio ${labels.home}`}>
-                  <Image
-                    src="/assets/restricted-mark.png"
-                    alt="Restricted Studio"
-                    width={34}
-                    height={34}
-                    sizes="34px"
-                    priority
-                    className="st-brand-mark"
-                  />
-                  <span className="st-brand-name">RESTRICTED STUDIO</span>
+                <a href={siteLink('/')} className="rs-hdr-brand" aria-label={`Restricted Studio ${labels.home}`}>
+                  <span className="rs-hdr-mark-box">
+                    <Image
+                      src="/assets/restricted-mark.png"
+                      alt="Restricted Studio"
+                      width={30}
+                      height={30}
+                      sizes="30px"
+                      priority
+                      className="rs-hdr-mark"
+                    />
+                  </span>
+                  <span className="rs-hdr-wordmark">RESTRICTED STUDIO</span>
                 </a>
               ) : (
-                <Link href="/" className="st-brand-link" aria-label={`Restricted Studio ${labels.home}`}>
-                  <Image
-                    src="/assets/restricted-mark.png"
-                    alt="Restricted Studio"
-                    width={34}
-                    height={34}
-                    sizes="34px"
-                    priority
-                    className="st-brand-mark"
-                  />
-                  <span className="st-brand-name">RESTRICTED STUDIO</span>
+                <Link href="/" className="rs-hdr-brand" aria-label={`Restricted Studio ${labels.home}`}>
+                  <span className="rs-hdr-mark-box">
+                    <Image
+                      src="/assets/restricted-mark.png"
+                      alt="Restricted Studio"
+                      width={30}
+                      height={30}
+                      sizes="30px"
+                      priority
+                      className="rs-hdr-mark"
+                    />
+                  </span>
+                  <span className="rs-hdr-wordmark">RESTRICTED STUDIO</span>
                 </Link>
               )}
-              <span className="st-brand-collab-x" aria-hidden="true">
+
+              <span className="rs-hdr-collab-sep" aria-hidden="true">
                 ×
               </span>
+
               <a
                 href={ITEMSATIS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="st-brand-partner"
+                className="rs-hdr-partner"
                 title={labels.itemsatis}
                 aria-label={labels.itemsatis}
               >
                 <Image
                   src="/assets/itemsatis-icon.png"
                   alt=""
-                  width={17}
-                  height={17}
-                  sizes="17px"
-                  className="st-brand-partner-icon"
+                  width={15}
+                  height={15}
+                  sizes="15px"
+                  className="rs-hdr-partner-icon"
                 />
-                <span className="st-brand-partner-name">İTEMSATIŞ</span>
+                <span className="rs-hdr-partner-label">İTEMSATIŞ</span>
               </a>
             </div>
           </div>
 
-          <nav className="st-nav-center" aria-label={labels.home}>
+          {/* Center Zone: Framed Monochrome Navigation Dock */}
+          <nav className="rs-hdr-dock" aria-label={labels.home}>
             {navItems.map((item) => {
               const active = isActive(item.href);
               return renderLink(
                 item.href,
-                `st-nav-link ${active ? 'is-active' : ''}`,
+                `rs-hdr-link ${active ? 'is-active' : ''}`,
                 <>
                   <span>{item.label}</span>
-                  {active && <span className="st-nav-dot" aria-hidden="true" />}
+                  {active && <span className="rs-hdr-active-bar" aria-hidden="true" />}
                 </>,
                 undefined,
                 item.isStatusRoute
@@ -545,12 +593,13 @@ function SiteNavbar({
             })}
           </nav>
 
-          <div className="st-nav-right">
+          {/* Right Zone: Restrained Utility Controls + Single High-Contrast CTA */}
+          <div className="rs-hdr-right">
             {onCartOpen && (
               <button
                 type="button"
                 onClick={onCartOpen}
-                className={`st-nav-cart-btn ${cartCount > 0 ? 'has-items' : ''}`}
+                className={`rs-hdr-cart-btn ${cartCount > 0 ? 'has-items' : ''}`}
                 aria-label={labels.cart}
               >
                 <svg
@@ -559,45 +608,95 @@ function SiteNavbar({
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2.1"
+                  strokeWidth="2"
                   aria-hidden="true"
                 >
                   <circle cx="9" cy="21" r="1" />
                   <circle cx="20" cy="21" r="1" />
                   <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
                 </svg>
-                <span>{labels.cart}</span>
-                {cartCount > 0 && <span className="st-nav-cart-count">{cartCount}</span>}
+                <span className="rs-hdr-cart-label">{labels.cart}</span>
+                {cartCount > 0 && <span className="rs-hdr-cart-count">{cartCount}</span>}
               </button>
             )}
 
-            <div className="st-nav-lang-desktop">
-              <LanguageSwitcher compact />
+            {/* Compact Desktop Language Dropdown */}
+            <div className="rs-hdr-popover-wrap rs-hdr-lang-wrap" ref={langDropRef}>
+              <button
+                type="button"
+                className={`rs-hdr-lang-trigger ${langMenuOpen ? 'is-open' : ''}`}
+                onClick={() => {
+                  setLangMenuOpen((prev) => !prev);
+                  setNotifMenuOpen(false);
+                  setAccountMenuOpen(false);
+                }}
+                aria-label={t.common.langLabel}
+                aria-expanded={langMenuOpen}
+                aria-haspopup="menu"
+                title={t.common.langLabel}
+              >
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9.5" />
+                  <path d="M2.5 12h19" />
+                  <path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19" />
+                </svg>
+                <span>{LOCALE_LABELS[locale].code}</span>
+                <svg
+                  width="10"
+                  height="10"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  className={`rs-hdr-chev ${langMenuOpen ? 'is-open' : ''}`}
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+
+              {langMenuOpen && (
+                <div className="rs-hdr-popover is-lang" role="menu" aria-label={t.common.langLabel}>
+                  {SUPPORTED_LOCALES.map((loc: Locale) => {
+                    const active = locale === loc;
+                    return (
+                      <button
+                        key={loc}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={active}
+                        className={`rs-hdr-lang-option ${active ? 'is-active' : ''}`}
+                        onClick={() => {
+                          setLocale(loc);
+                          setLangMenuOpen(false);
+                        }}
+                      >
+                        <span className="rs-hdr-lang-code">{LOCALE_LABELS[loc].code}</span>
+                        <span className="rs-hdr-lang-native">{LOCALE_LABELS[loc].native}</span>
+                        <span className="rs-hdr-lang-pip" aria-hidden="true" />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
-            <div className="st-nav-circles">
-              <a
-                href={ITEMSATIS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="st-circle-btn st-circle-itemsatis"
-                title={labels.itemsatis}
-                aria-label={labels.itemsatis}
-              >
-                <Image
-                  src="/assets/itemsatis-icon.png"
-                  alt="İtemsatış"
-                  width={18}
-                  height={18}
-                  sizes="18px"
-                  style={{ borderRadius: '4px', objectFit: 'contain' }}
-                />
-              </a>
+            <span className="rs-hdr-divider" aria-hidden="true" />
 
+            {/* Desktop Utility Icons + Auth CTA */}
+            <div className="rs-hdr-utility-cluster">
               {mainOrigin ? (
                 <a
                   href={siteLink('/?chat=open')}
-                  className="st-circle-btn"
+                  className="rs-hdr-icon-btn"
                   title={accountCopy.messagesBtn}
                   aria-label={accountCopy.messagesBtn}
                 >
@@ -607,7 +706,7 @@ function SiteNavbar({
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.1"
+                    strokeWidth="1.9"
                     aria-hidden="true"
                   >
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
@@ -617,10 +716,9 @@ function SiteNavbar({
                 <button
                   type="button"
                   onClick={() => openMessagingCenter(null)}
-                  className="st-circle-btn st-circle-msg"
+                  className="rs-hdr-icon-btn"
                   title={accountCopy.messagesBtn}
                   aria-label={accountCopy.messagesBtn}
-                  style={{ position: 'relative' }}
                 >
                   <svg
                     width="15"
@@ -628,13 +726,13 @@ function SiteNavbar({
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.1"
+                    strokeWidth="1.9"
                     aria-hidden="true"
                   >
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                   </svg>
                   {unreadMsgCount > 0 && (
-                    <span className="st-notif-badge">{unreadMsgCount > 9 ? '9+' : unreadMsgCount}</span>
+                    <span className="rs-hdr-badge">{unreadMsgCount > 9 ? '9+' : unreadMsgCount}</span>
                   )}
                 </button>
               )}
@@ -642,33 +740,35 @@ function SiteNavbar({
               {mainOrigin ? (
                 <a
                   href={siteLink('/hesabim')}
-                  className="st-circle-btn"
+                  className="rs-hdr-auth-cta"
                   title={accountCopy.account}
                   aria-label={accountCopy.account}
                 >
                   <svg
-                    width="15"
-                    height="15"
+                    width="13"
+                    height="13"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.1"
+                    strokeWidth="2.2"
                     aria-hidden="true"
                   >
                     <circle cx="12" cy="8" r="4" />
                     <path d="M20 21a8 8 0 0 0-16 0" />
                   </svg>
+                  <span>{accountCopy.account}</span>
                 </a>
               ) : accountSummary?.authenticated ? (
                 <>
-                  <div className="st-nav-account-wrap" ref={notifDropRef}>
+                  <div className="rs-hdr-popover-wrap" ref={notifDropRef}>
                     <button
                       type="button"
                       onClick={() => {
                         setNotifMenuOpen((prev) => !prev);
                         setAccountMenuOpen(false);
+                        setLangMenuOpen(false);
                       }}
-                      className="st-circle-btn"
+                      className={`rs-hdr-icon-btn ${notifMenuOpen ? 'is-open' : ''}`}
                       title={accountCopy.notificationsTitle}
                       aria-label={accountCopy.notificationsTitle}
                       aria-expanded={notifMenuOpen}
@@ -680,67 +780,65 @@ function SiteNavbar({
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        strokeWidth="2.1"
+                        strokeWidth="1.9"
                         aria-hidden="true"
                       >
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
                         <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                       </svg>
                       {unreadCount > 0 && (
-                        <span className="st-notif-badge">{unreadCount > 9 ? '9+' : unreadCount}</span>
+                        <span className="rs-hdr-badge">{unreadCount > 9 ? '9+' : unreadCount}</span>
                       )}
                     </button>
 
                     {notifMenuOpen && (
-                      <div className="st-notif-dropdown" role="menu" aria-label={accountCopy.notificationsTitle}>
-                        <div className="st-notif-head">
-                          <strong style={{ fontSize: '12.5px', color: '#fff' }}>
+                      <div className="rs-hdr-popover is-notif" role="menu" aria-label={accountCopy.notificationsTitle}>
+                        <div className="rs-hdr-pop-head">
+                          <strong>
                             {accountCopy.notificationsTitle} {unreadCount > 0 ? `(${unreadCount})` : ''}
                           </strong>
                           {notifications.length > 0 && (
                             <button
                               type="button"
                               onClick={() => void handleMarkNotificationsRead()}
-                              className="st-notif-mark-btn"
+                              className="rs-hdr-pop-action"
                             >
                               {accountCopy.markAllRead}
                             </button>
                           )}
                         </div>
 
-                        <div className="st-notif-list">
+                        <div className="rs-hdr-notif-list">
                           {notifications.length === 0 ? (
-                            <div style={{ padding: '14px 8px', textAlign: 'center', fontSize: '12px', color: 'var(--text-muted)' }}>
-                              {accountCopy.notificationsEmpty}
-                            </div>
+                            <div className="rs-hdr-notif-empty">{accountCopy.notificationsEmpty}</div>
                           ) : (
                             notifications.slice(0, 8).map((n) =>
                               n.kind === 'admin_message' && n.referenceCode ? (
                                 <button
                                   key={n.id}
                                   type="button"
-                                  className={`st-notif-item ${!n.readAt ? 'is-unread' : ''}`}
+                                  className={`rs-hdr-notif-item ${!n.readAt ? 'is-unread' : ''}`}
                                   onClick={() => {
                                     if (!n.readAt) void handleMarkNotificationsRead(n.id);
                                     openMessagingCenter(n.referenceCode || null);
                                   }}
                                 >
-                                  <span className="st-notif-item-title">{n.title}</span>
-                                  <span className="st-notif-item-body">{n.body}</span>
+                                  <span className="rs-hdr-notif-title">{n.title}</span>
+                                  <span className="rs-hdr-notif-body">{n.body}</span>
                                 </button>
                               ) : (
                                 <Link
                                   key={n.id}
                                   href={n.href}
                                   prefetch={false}
-                                  className={`st-notif-item ${!n.readAt ? 'is-unread' : ''}`}
+                                  className={`rs-hdr-notif-item ${!n.readAt ? 'is-unread' : ''}`}
                                   onClick={() => {
                                     if (!n.readAt) void handleMarkNotificationsRead(n.id);
                                     setNotifMenuOpen(false);
                                   }}
                                 >
-                                  <span className="st-notif-item-title">{n.title}</span>
-                                  <span className="st-notif-item-body">{n.body}</span>
+                                  <span className="rs-hdr-notif-title">{n.title}</span>
+                                  <span className="rs-hdr-notif-body">{n.body}</span>
                                 </Link>
                               )
                             )
@@ -750,130 +848,112 @@ function SiteNavbar({
                     )}
                   </div>
 
-                  <div className="st-nav-account-wrap" ref={accountDropRef}>
+                  <div className="rs-hdr-popover-wrap" ref={accountDropRef}>
                     <button
                       type="button"
                       onClick={() => {
                         setAccountMenuOpen((prev) => !prev);
                         setNotifMenuOpen(false);
+                        setLangMenuOpen(false);
                       }}
-                      className="st-circle-btn is-account-active"
-                    title={`${accountSummary.displayName || accountCopy.account}${
-                      accountSummary.pendingOrdersCount
-                        ? ` · ${accountCopy.ordersBadge(accountSummary.pendingOrdersCount)}`
-                        : ''
-                    }`}
-                    aria-label={accountCopy.account}
-                    aria-expanded={accountMenuOpen}
-                    aria-haspopup="menu"
-                  >
-                    {accountSummary.avatarUrl &&
-                    (accountSummary.avatarUrl.startsWith('https://') ||
-                      accountSummary.avatarUrl.startsWith('data:image/')) ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={accountSummary.avatarUrl}
-                        alt={accountSummary.displayName || accountCopy.account}
-                        width={34}
-                        height={34}
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          borderRadius: '2px',
-                          objectFit: 'cover',
-                          display: 'block',
-                        }}
-                      />
-                    ) : (
-                      <span
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          borderRadius: '2px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontWeight: 700,
-                          fontSize: '12px',
-                          color: '#fff',
-                          background:
-                            NAV_AVATAR_PRESETS[accountSummary.avatarUrl || 'preset:ember'] ||
-                            NAV_AVATAR_PRESETS['preset:ember'],
-                        }}
-                      >
-                        {(accountSummary.displayName || 'Ü').slice(0, 1).toUpperCase()}
-                      </span>
-                    )}
-                    {(accountSummary.pendingOrdersCount ?? 0) > 0 && (
-                      <span className="st-account-order-dot" aria-hidden="true" />
-                    )}
-                  </button>
-
-                  {accountMenuOpen && (
-                    <div className="st-account-dropdown" role="menu" aria-label={accountCopy.account}>
-                      <div className="st-account-drop-head">
-                        <strong className="st-account-drop-name">
-                          {accountSummary.displayName || accountCopy.account}
-                        </strong>
+                      className={`rs-hdr-account-btn ${accountMenuOpen ? 'is-open' : ''}`}
+                      title={`${accountSummary.displayName || accountCopy.account}${
+                        accountSummary.pendingOrdersCount
+                          ? ` · ${accountCopy.ordersBadge(accountSummary.pendingOrdersCount)}`
+                          : ''
+                      }`}
+                      aria-label={accountCopy.account}
+                      aria-expanded={accountMenuOpen}
+                      aria-haspopup="menu"
+                    >
+                      <span className="rs-hdr-avatar-box">
+                        {renderAvatarInner()}
                         {(accountSummary.pendingOrdersCount ?? 0) > 0 && (
-                          <span className="st-account-drop-badge">
-                            {accountCopy.ordersBadge(accountSummary.pendingOrdersCount || 0)}
-                          </span>
+                          <span className="rs-hdr-order-dot" aria-hidden="true" />
                         )}
+                      </span>
+                      <span className="rs-hdr-account-name">
+                        {accountSummary.displayName || accountCopy.account}
+                      </span>
+                      <svg
+                        width="10"
+                        height="10"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        className={`rs-hdr-chev ${accountMenuOpen ? 'is-open' : ''}`}
+                        aria-hidden="true"
+                      >
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </button>
+
+                    {accountMenuOpen && (
+                      <div className="rs-hdr-popover is-account" role="menu" aria-label={accountCopy.account}>
+                        <div className="rs-hdr-pop-head is-stack">
+                          <strong>{accountSummary.displayName || accountCopy.account}</strong>
+                          {(accountSummary.pendingOrdersCount ?? 0) > 0 && (
+                            <span className="rs-hdr-pop-sub">
+                              {accountCopy.ordersBadge(accountSummary.pendingOrdersCount || 0)}
+                            </span>
+                          )}
+                        </div>
+
+                        <Link
+                          href="/hesabim"
+                          prefetch={false}
+                          role="menuitem"
+                          className="rs-hdr-menu-item"
+                          onClick={() => setAccountMenuOpen(false)}
+                        >
+                          <span>{accountCopy.viewProfile}</span>
+                          <span aria-hidden="true">→</span>
+                        </Link>
+
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => void handleAccountLogout()}
+                          disabled={loggingOut}
+                          className="rs-hdr-menu-item is-danger"
+                        >
+                          <span>{loggingOut ? accountCopy.loggingOut : accountCopy.logout}</span>
+                          <span aria-hidden="true">↗</span>
+                        </button>
                       </div>
-
-                      <Link
-                        href="/hesabim"
-                        prefetch={false}
-                        role="menuitem"
-                        className="st-account-drop-item"
-                        onClick={() => setAccountMenuOpen(false)}
-                      >
-                        <span>{accountCopy.viewProfile}</span>
-                        <span aria-hidden="true">→</span>
-                      </Link>
-
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => void handleAccountLogout()}
-                        disabled={loggingOut}
-                        className="st-account-drop-item is-danger"
-                      >
-                        <span>{loggingOut ? accountCopy.loggingOut : accountCopy.logout}</span>
-                        <span aria-hidden="true">↗</span>
-                      </button>
-                    </div>
-                  )}
+                    )}
                   </div>
                 </>
               ) : (
                 <Link
                   href="/login"
                   prefetch={false}
-                  className="st-circle-btn"
+                  className="rs-hdr-auth-cta"
                   title={accountCopy.loginBtn}
                   aria-label={accountCopy.loginBtn}
                 >
                   <svg
-                    width="15"
-                    height="15"
+                    width="13"
+                    height="13"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.1"
+                    strokeWidth="2.2"
                     aria-hidden="true"
                   >
                     <circle cx="12" cy="8" r="4" />
                     <path d="M20 21a8 8 0 0 0-16 0" />
                   </svg>
+                  <span>{accountCopy.loginShort}</span>
                 </Link>
               )}
             </div>
 
+            {/* Mobile & Tablet Drawer Toggle */}
             <button
               type="button"
-              className={`st-mobile-toggle ${drawerOpen ? 'is-open' : ''}`}
+              className={`rs-hdr-menu-toggle ${drawerOpen ? 'is-open' : ''}`}
               onClick={() => setDrawerOpen((prev) => !prev)}
               aria-label={drawerOpen ? labels.closeMenu : labels.openMenu}
               aria-expanded={drawerOpen}
@@ -885,173 +965,196 @@ function SiteNavbar({
         </div>
       </header>
 
+      {/* Architectural Mobile & Tablet Drawer */}
       {drawerOpen && (
-        <div
-          className="st-mobile-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label={labels.openMenu}
-        >
-          <div className="st-mobile-drawer-head">
-            <span className="st-mobile-drawer-label">{t.common.langLabel}</span>
-            <LanguageSwitcher compact />
-          </div>
+        <>
+          <div
+            className="rs-drawer-scrim"
+            onClick={() => setDrawerOpen(false)}
+            aria-hidden="true"
+          />
+          <div
+            className="rs-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label={labels.openMenu}
+          >
+            <div className="rs-drawer-top">
+              <span className="rs-drawer-kicker">{labels.navHeading}</span>
+              <LanguageSwitcher compact />
+            </div>
 
-          <div className="st-mobile-drawer-links">
-            {navItems.map((item) => {
-              const active = isActive(item.href);
-              return renderLink(
-                item.href,
-                `st-mobile-link ${active ? 'is-active' : ''}`,
-                <>
-                  <span>{item.label}</span>
-                  <span aria-hidden="true">→</span>
-                </>,
-                () => setDrawerOpen(false),
-                item.isStatusRoute
-              );
-            })}
-          </div>
+            <nav className="rs-drawer-links" aria-label={labels.home}>
+              {navItems.map((item, idx) => {
+                const active = isActive(item.href);
+                const indexLabel = String(idx + 1).padStart(2, '0');
+                return renderLink(
+                  item.href,
+                  `rs-drawer-link ${active ? 'is-active' : ''}`,
+                  <>
+                    <span className="rs-drawer-link-left">
+                      <span className="rs-drawer-index">{indexLabel}</span>
+                      <span>{item.label}</span>
+                    </span>
+                    <span className="rs-drawer-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </>,
+                  () => setDrawerOpen(false),
+                  item.isStatusRoute
+                );
+              })}
+            </nav>
 
-          <div className="st-mobile-drawer-ctas">
-            {!isStandalonePwa && (
-              <div className="st-mobile-install-wrap">
-                <button
-                  type="button"
-                  className="st-pill-btn is-outline is-full st-mobile-install-btn"
-                  onClick={() => void handleInstallAppClick()}
-                >
-                  {labels.installAppBtn}
-                </button>
-                {iosInstallHintOpen && (
-                  <p className="st-mobile-install-hint">{labels.installAppHintIos}</p>
+            <div className="rs-drawer-actions">
+              <div className="rs-drawer-action-row">
+                {mainOrigin ? (
+                  <a
+                    href={siteLink('/?chat=open')}
+                    className="st-pill-btn is-outline is-full is-sm"
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    <span>{accountCopy.messagesBtn}</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="st-pill-btn is-outline is-full is-sm"
+                    onClick={() => openMessagingCenter(null)}
+                  >
+                    <span>
+                      {accountCopy.messagesBtn}
+                      {unreadMsgCount > 0 ? ` (${unreadMsgCount})` : ''}
+                    </span>
+                  </button>
+                )}
+
+                {mainOrigin ? (
+                  <a
+                    href={siteLink('/hesabim')}
+                    className="st-pill-btn is-light is-full is-sm"
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    <span>{accountCopy.account} →</span>
+                  </a>
+                ) : accountSummary?.authenticated ? (
+                  <button
+                    type="button"
+                    className="st-pill-btn is-light is-full is-sm"
+                    onClick={() => setMobileAccountOpen((p) => !p)}
+                    aria-expanded={mobileAccountOpen}
+                  >
+                    <span>
+                      {accountSummary.displayName || accountCopy.account}
+                      {(accountSummary.pendingOrdersCount ?? 0) > 0
+                        ? ` (${accountSummary.pendingOrdersCount})`
+                        : ''}
+                    </span>
+                    <span aria-hidden="true">{mobileAccountOpen ? '−' : '▾'}</span>
+                  </button>
+                ) : (
+                  <Link
+                    href="/login"
+                    prefetch={false}
+                    className="st-pill-btn is-light is-full is-sm"
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    <span>{accountCopy.loginShort} →</span>
+                  </Link>
                 )}
               </div>
-            )}
 
-            {mainOrigin ? (
-              <a
-                href={siteLink('/?chat=open')}
-                className="st-pill-btn is-light is-full"
-                onClick={() => setDrawerOpen(false)}
-              >
-                {accountCopy.messagesBtn} 💬
-              </a>
-            ) : (
-              <button
-                type="button"
-                className="st-pill-btn is-light is-full"
-                onClick={() => openMessagingCenter(null)}
-              >
-                {accountCopy.messagesBtn}
-                {unreadMsgCount > 0 ? ` (${unreadMsgCount})` : ''} 💬
-              </button>
-            )}
-
-            {onCartOpen && (
-              <button
-                type="button"
-                className="st-pill-btn is-light is-full"
-                onClick={() => {
-                  setDrawerOpen(false);
-                  onCartOpen();
-                }}
-              >
-                {labels.cart} ({cartCount})
-              </button>
-            )}
-
-            {mainOrigin ? (
-              <a
-                href={siteLink('/hesabim')}
-                className="st-pill-btn is-ember is-full"
-                onClick={() => setDrawerOpen(false)}
-              >
-                {accountCopy.account} →
-              </a>
-            ) : accountSummary?.authenticated ? (
-              <div className="st-mobile-account-box">
-                <button
-                  type="button"
-                  className="st-pill-btn is-ember is-full st-mobile-account-trigger"
-                  onClick={() => setMobileAccountOpen((p) => !p)}
-                  aria-expanded={mobileAccountOpen}
-                >
-                  <span>
-                    {accountSummary.displayName || accountCopy.account}
-                    {(accountSummary.pendingOrdersCount ?? 0) > 0
-                      ? ` (${accountSummary.pendingOrdersCount})`
-                      : ''}
-                  </span>
-                  <span aria-hidden="true">{mobileAccountOpen ? '−' : '▾'}</span>
-                </button>
-
-                {mobileAccountOpen && (
-                  <div className="st-mobile-account-submenu">
+              {accountSummary?.authenticated && mobileAccountOpen && !mainOrigin && (
+                <div className="rs-drawer-subaccount">
+                  <Link
+                    href="/hesabim"
+                    prefetch={false}
+                    className="rs-hdr-menu-item"
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    <span>{accountCopy.viewProfile}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                  {unreadCount > 0 && (
                     <Link
-                      href="/hesabim"
+                      href="/hesabim?tab=orders"
                       prefetch={false}
-                      className="st-account-drop-item"
-                      onClick={() => setDrawerOpen(false)}
+                      className="rs-hdr-menu-item"
+                      onClick={() => {
+                        void handleMarkNotificationsRead();
+                        setDrawerOpen(false);
+                      }}
                     >
-                      <span>{accountCopy.viewProfile}</span>
+                      <span>
+                        {accountCopy.notificationsTitle} ({unreadCount})
+                      </span>
                       <span aria-hidden="true">→</span>
                     </Link>
-                    {unreadCount > 0 && (
-                      <Link
-                        href="/hesabim?tab=orders"
-                        prefetch={false}
-                        className="st-account-drop-item"
-                        onClick={() => {
-                          void handleMarkNotificationsRead();
-                          setDrawerOpen(false);
-                        }}
-                      >
-                        <span>{accountCopy.notificationsTitle} ({unreadCount})</span>
-                        <span aria-hidden="true">🔔</span>
-                      </Link>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => void handleAccountLogout()}
-                      disabled={loggingOut}
-                      className="st-account-drop-item is-danger"
-                    >
-                      <span>{loggingOut ? accountCopy.loggingOut : accountCopy.logout}</span>
-                      <span aria-hidden="true">↗</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link
-                href="/login"
-                prefetch={false}
-                className="st-pill-btn is-ember is-full"
-                onClick={() => setDrawerOpen(false)}
-              >
-                {accountCopy.loginBtn} →
-              </Link>
-            )}
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => void handleAccountLogout()}
+                    disabled={loggingOut}
+                    className="rs-hdr-menu-item is-danger"
+                  >
+                    <span>{loggingOut ? accountCopy.loggingOut : accountCopy.logout}</span>
+                    <span aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              )}
 
-            <a
-              href={ITEMSATIS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="st-pill-btn is-itemsatis is-full"
-            >
-              <Image
-                src="/assets/itemsatis-icon.png"
-                alt="İtemsatış"
-                width={16}
-                height={16}
-                sizes="16px"
-                style={{ borderRadius: '4px', objectFit: 'contain' }}
-              />
-              <span>{labels.itemsatis} ↗</span>
-            </a>
+              {onCartOpen && (
+                <button
+                  type="button"
+                  className="st-pill-btn is-ember is-full is-sm"
+                  onClick={() => {
+                    setDrawerOpen(false);
+                    onCartOpen();
+                  }}
+                >
+                  <span>
+                    {labels.cart} ({cartCount})
+                  </span>
+                </button>
+              )}
+
+              <a
+                href={ITEMSATIS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rs-drawer-store-btn"
+              >
+                <Image
+                  src="/assets/itemsatis-icon.png"
+                  alt=""
+                  width={15}
+                  height={15}
+                  sizes="15px"
+                  className="rs-hdr-partner-icon"
+                />
+                <span>{labels.itemsatis}</span>
+                <span className="rs-drawer-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+
+              {!isStandalonePwa && (
+                <div className="rs-drawer-install-wrap">
+                  <button
+                    type="button"
+                    className="rs-drawer-install-btn"
+                    onClick={() => void handleInstallAppClick()}
+                  >
+                    {labels.installAppBtn}
+                  </button>
+                  {iosInstallHintOpen && (
+                    <p className="rs-drawer-install-hint">{labels.installAppHintIos}</p>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
+        </>
       )}
 
       {!mainOrigin && (
