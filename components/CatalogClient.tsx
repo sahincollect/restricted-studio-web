@@ -79,13 +79,14 @@ let inflightCatalogPromise: Promise<CatalogItem[]> | null = null;
 
 function expandCompactCatalog(payload: CompactCatalogPayload): CatalogItem[] {
   const { c: categories, s: statuses, v: tuples } = payload;
-  return tuples.map(([id, title, catIdx, slug, verifiedFlag, statusIdx]) => ({
+  return tuples.map(([id, title, catIdx, slug, verifiedFlag, statusIdx, image]) => ({
     id,
     title,
     category: categories[catIdx] || 'Script & Sistemler',
     slug,
     source: verifiedFlag === 1 ? 'restricted-verified' : 'restricted-archive',
     status: statuses[statusIdx] || 'Doğrulandı / Hazır',
+    ...(image ? { image } : {}),
   }));
 }
 
@@ -201,9 +202,14 @@ export default function CatalogClient({
   const [templateCopied, setTemplateCopied] = useState(false);
   const [previewItem, setPreviewItem] = useState<CatalogItem | null>(null);
   const [previewCopied, setPreviewCopied] = useState(false);
+  const [failedImages, setFailedImages] = useState<Record<string, true>>({});
   const [clickCounts, setClickCounts] = useState<Record<string, number>>(
     () => ({ ...FEATURED_BASELINE_CLICKS })
   );
+
+  const markImageFailed = (id: string) => {
+    setFailedImages((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  };
 
   // Cart State
   const [cart, setCart] = useState<CatalogItem[]>([]);
@@ -498,15 +504,27 @@ export default function CatalogClient({
     const items = entries.map((e) => e.item);
 
     if (sortMode === 'popular' || (viewMode === 'popular' && sortMode === 'default')) {
-      items.sort(
-        (a, b) => getItemPopularityScore(b.id, clickCounts) - getItemPopularityScore(a.id, clickCounts)
-      );
+      items.sort((a, b) => {
+        const popA = getItemPopularityScore(a.id, clickCounts);
+        const popB = getItemPopularityScore(b.id, clickCounts);
+        const tierA = isFeaturedCatalogItem(a.id) || popA >= 20 ? 2 : a.image ? 1 : 0;
+        const tierB = isFeaturedCatalogItem(b.id) || popB >= 20 ? 2 : b.image ? 1 : 0;
+        if (tierB !== tierA) return tierB - tierA;
+        if (popB !== popA) return popB - popA;
+        return (b.image ? 1 : 0) - (a.image ? 1 : 0);
+      });
     } else if (sortMode === 'featured') {
       items.sort((a, b) => {
         const fa = isFeaturedCatalogItem(a.id) ? 1 : 0;
         const fb = isFeaturedCatalogItem(b.id) ? 1 : 0;
         if (fb !== fa) return fb - fa;
-        return getItemPopularityScore(b.id, clickCounts) - getItemPopularityScore(a.id, clickCounts);
+        const popA = getItemPopularityScore(a.id, clickCounts);
+        const popB = getItemPopularityScore(b.id, clickCounts);
+        const tierA = popA >= 20 ? 2 : a.image ? 1 : 0;
+        const tierB = popB >= 20 ? 2 : b.image ? 1 : 0;
+        if (tierB !== tierA) return tierB - tierA;
+        if (popB !== popA) return popB - popA;
+        return (b.image ? 1 : 0) - (a.image ? 1 : 0);
       });
     } else if (sortMode === 'name-asc') {
       items.sort((a, b) => a.title.localeCompare(b.title, locale));
@@ -919,31 +937,45 @@ export default function CatalogClient({
                   const intel = analyzeCatalogItem(item, locale);
                   const titleSegments = search.trim() ? splitTitleHighlight(item.title, search) : null;
                   const categoryDisplay = t.catalog.categoryLabels[item.category] || item.category;
+                  const hasImage = Boolean(item.image && !failedImages[item.id]);
 
                   return (
                     <article key={item.id} className="st-product-card spotlight-surface">
                       <div
-                        className="st-product-visual"
+                        className={`st-product-visual ${hasImage ? 'has-image' : 'no-image'}`}
                         onClick={() => {
                           trackItemClick(item);
                           setPreviewItem(item);
                         }}
                       >
+                        {hasImage ? (
+                          <>
+                            <img
+                              src={item.image}
+                              alt={item.title}
+                              loading="lazy"
+                              decoding="async"
+                              referrerPolicy="no-referrer"
+                              className="st-product-thumb"
+                              onError={() => markImageFailed(item.id)}
+                            />
+                            <div className="st-product-visual-scrim" aria-hidden="true" />
+                          </>
+                        ) : (
+                          <div className="st-product-stage-emblem" aria-hidden="true">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                              {renderSystemIcon(intel.systemKey)}
+                            </svg>
+                          </div>
+                        )}
                         <span className="st-product-sys-icon" aria-hidden="true">
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             {renderSystemIcon(intel.systemKey)}
                           </svg>
                         </span>
-                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px' }}>
+                        <div className="st-product-badges">
                           {isFeatured && (
-                            <span
-                              className="st-product-badge"
-                              style={{
-                                background: 'rgba(249, 115, 22, 0.16)',
-                                border: '1px solid rgba(251, 146, 60, 0.42)',
-                                color: '#fed7aa',
-                              }}
-                            >
+                            <span className="st-product-badge is-featured">
                               ★ {extraT.featuredTag}
                             </span>
                           )}
@@ -1180,12 +1212,26 @@ export default function CatalogClient({
                     key={item.id}
                     className="st-drawer-item"
                   >
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: '13px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {idx + 1}. {item.title}
-                      </div>
-                      <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                        {isDiscounted ? '50 TL' : '100 TL'} · {t.catalog.categoryLabels[item.category] || item.category}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1 }}>
+                      {item.image && !failedImages[item.id] && (
+                        <img
+                          src={item.image}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="st-drawer-item-thumb"
+                          onError={() => markImageFailed(item.id)}
+                        />
+                      )}
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: '13px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {idx + 1}. {item.title}
+                        </div>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                          {isDiscounted ? '50 TL' : '100 TL'} · {t.catalog.categoryLabels[item.category] || item.category}
+                        </div>
                       </div>
                     </div>
                     <button
@@ -1282,6 +1328,19 @@ export default function CatalogClient({
                   ✕
                 </button>
               </div>
+
+              {previewItem.image && !failedImages[previewItem.id] && (
+                <div className="st-preview-media">
+                  <img
+                    src={previewItem.image}
+                    alt={previewItem.title}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="st-preview-media-img"
+                    onError={() => markImageFailed(previewItem.id)}
+                  />
+                </div>
+              )}
 
               <h2 id="preview-modal-title" style={{ marginTop: '12px', fontSize: '20px', fontWeight: 700 }}>
                 {previewItem.title}

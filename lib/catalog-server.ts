@@ -1,4 +1,5 @@
 import catalogDataRaw from './catalog-data.json';
+import catalogImagesRaw from './catalog-images.json';
 import catalogStats from './catalog-stats.json';
 import { FEATURED_BASELINE_CLICKS, isFeaturedCatalogItem } from './catalog-featured';
 import { normalizeSearchText, scoreSearchMatch } from './catalog-intel';
@@ -20,6 +21,7 @@ export type CompactCatalogTuple = [
   slug: string,
   verifiedFlag: 0 | 1,
   statusIndex: number,
+  image?: string,
 ];
 
 export interface CompactCatalogPayload {
@@ -28,7 +30,11 @@ export interface CompactCatalogPayload {
   v: CompactCatalogTuple[];
 }
 
-const catalogRecords = catalogDataRaw as CatalogRecord[];
+const catalogImages = catalogImagesRaw as Record<string, string>;
+const catalogRecords: CatalogRecord[] = (catalogDataRaw as CatalogRecord[]).map((item) => {
+  const image = item.image || catalogImages[item.id];
+  return image ? { ...item, image } : item;
+});
 
 let cachedCompactJson: string | null = null;
 let cachedSortedDefault: CatalogRecord[] | null = null;
@@ -39,9 +45,11 @@ function getPopularityBaseline(id: string): number {
 
 function getDefaultPopularOrder(): CatalogRecord[] {
   if (!cachedSortedDefault) {
-    cachedSortedDefault = [...catalogRecords].sort(
-      (a, b) => getPopularityBaseline(b.id) - getPopularityBaseline(a.id)
-    );
+    cachedSortedDefault = [...catalogRecords].sort((a, b) => {
+      const popDiff = getPopularityBaseline(b.id) - getPopularityBaseline(a.id);
+      if (popDiff !== 0) return popDiff;
+      return (b.image ? 1 : 0) - (a.image ? 1 : 0);
+    });
   }
   return cachedSortedDefault;
 }
@@ -67,6 +75,18 @@ export function getCompactCatalogJson(): string {
       statusIdx = statusList.length;
       statusList.push(item.status);
       statusIndexMap.set(item.status, statusIdx);
+    }
+
+    if (item.image) {
+      return [
+        item.id,
+        item.title,
+        catIdx,
+        item.slug,
+        item.source === 'restricted-verified' ? 1 : 0,
+        statusIdx,
+        item.image,
+      ];
     }
 
     return [
