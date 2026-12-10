@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useI18n } from '@/components/I18nProvider';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import MessagingCenterModal from '@/components/MessagingCenterModal';
@@ -18,43 +18,6 @@ interface CatalogChoice {
   desc: string;
   icon: 'code' | 'web' | 'bot';
 }
-
-function renderChoiceIcon(icon: CatalogChoice['icon']) {
-  switch (icon) {
-    case 'code':
-      return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <polyline points="16 18 22 12 16 6" />
-          <polyline points="8 6 2 12 8 18" />
-        </svg>
-      );
-    case 'web':
-      return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="16" rx="2.5" />
-          <line x1="3" y1="9" x2="21" y2="9" />
-          <circle cx="7" cy="6.5" r="0.8" fill="currentColor" />
-          <circle cx="10" cy="6.5" r="0.8" fill="currentColor" />
-        </svg>
-      );
-    case 'bot':
-      return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <rect x="4" y="7" width="16" height="12" rx="3" />
-          <path d="M12 7V3" />
-          <circle cx="9.5" cy="13" r="1.2" fill="currentColor" />
-          <circle cx="14.5" cy="13" r="1.2" fill="currentColor" />
-        </svg>
-      );
-  }
-}
-
-const CATALOG_SEARCH_PLACEHOLDER: Record<string, string> = {
-  tr: 'Paket ara: LB Phone, Gabz, Qbox…',
-  en: 'Search packages: LB Phone, Gabz, Qbox…',
-  ru: 'Поиск пакетов: LB Phone, Gabz, Qbox…',
-  fr: 'Rechercher : LB Phone, Gabz, Qbox…',
-};
 
 interface CatalogCategoryShortcut {
   href: string;
@@ -94,9 +57,9 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Sepet',
     openMenu: 'Menüyü aç',
     closeMenu: 'Menüyü kapat',
-    catalogChoicesTitle: 'KATALOG VE HİZMETLER',
-    catalogCategoriesTitle: 'HIZLI FİVEM KATEGORİLERİ',
-    catalogOpenAllCta: 'Tüm 6.446+ Paketi Aç →',
+    catalogChoicesTitle: 'HİZMETLER',
+    catalogCategoriesTitle: 'KATALOG',
+    catalogOpenAllCta: 'Tüm Katalog Arşivi',
     installAppBtn: '📲 Uygulamayı İndir (Ana Ekrana Ekle)',
     installAppHintIos: 'iOS Safari: Paylaş butonuna basıp "Ana Ekrana Ekle" seçeneğini seçin.',
     catalogChoices: [
@@ -128,7 +91,7 @@ const NAV_COPY: Record<Locale, NavLabels> = {
       { href: '/katalog?category=Ara%C3%A7%20Paketleri', label: 'Araç Paketleri', count: '1.152' },
       { href: '/katalog?category=Modlar%20%26%20Eklentiler', label: 'Modlar & Eklentiler', count: '230' },
       { href: '/katalog?category=K%C4%B1yafet%20%26%20EUP', label: 'Kıyafet & EUP', count: '192' },
-      { href: '/katalog?view=featured', label: '★ Öne Çıkanlar', count: 'VİTRİN' },
+      { href: '/katalog?view=featured', label: 'Öne Çıkanlar', count: '16' },
     ],
   },
   en: {
@@ -142,9 +105,9 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Cart',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    catalogChoicesTitle: 'CATALOG & SERVICES',
-    catalogCategoriesTitle: 'QUICK FIVEM CATEGORIES',
-    catalogOpenAllCta: 'Browse All 6,446+ Packages →',
+    catalogChoicesTitle: 'SERVICES',
+    catalogCategoriesTitle: 'CATALOG',
+    catalogOpenAllCta: 'Full Catalog Archive',
     installAppBtn: '📲 Install App (Add to Home Screen)',
     installAppHintIos: 'iOS Safari: Tap Share and select "Add to Home Screen".',
     catalogChoices: [
@@ -176,7 +139,7 @@ const NAV_COPY: Record<Locale, NavLabels> = {
       { href: '/katalog?category=Ara%C3%A7%20Paketleri', label: 'Vehicle Packs', count: '1,152' },
       { href: '/katalog?category=Modlar%20%26%20Eklentiler', label: 'Mods & Add-ons', count: '230' },
       { href: '/katalog?category=K%C4%B1yafet%20%26%20EUP', label: 'Clothing & EUP', count: '192' },
-      { href: '/katalog?view=featured', label: '★ Featured Picks', count: 'TOP' },
+      { href: '/katalog?view=featured', label: 'Featured Picks', count: '16' },
     ],
   },
   ru: {
@@ -190,9 +153,9 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Корзина',
     openMenu: 'Открыть меню',
     closeMenu: 'Закрыть меню',
-    catalogChoicesTitle: 'КАТАЛОГ И УСЛУГИ',
-    catalogCategoriesTitle: 'КАТЕГОРИИ FIVEM',
-    catalogOpenAllCta: 'Открыть все 6 446+ пакетов →',
+    catalogChoicesTitle: 'УСЛУГИ',
+    catalogCategoriesTitle: 'КАТАЛОГ',
+    catalogOpenAllCta: 'Весь архив каталога',
     installAppBtn: '📲 Установить приложение',
     installAppHintIos: 'iOS Safari: Нажмите «Поделиться» и выберите «На экран Домой».',
     catalogChoices: [
@@ -224,7 +187,7 @@ const NAV_COPY: Record<Locale, NavLabels> = {
       { href: '/katalog?category=Ara%C3%A7%20Paketleri', label: 'Автопаки', count: '1 152' },
       { href: '/katalog?category=Modlar%20%26%20Eklentiler', label: 'Моды и аддоны', count: '230' },
       { href: '/katalog?category=K%C4%B1yafet%20%26%20EUP', label: 'Одежда и EUP', count: '192' },
-      { href: '/katalog?view=featured', label: '★ Избранное', count: 'ТОП' },
+      { href: '/katalog?view=featured', label: 'Избранное', count: '16' },
     ],
   },
   fr: {
@@ -238,9 +201,9 @@ const NAV_COPY: Record<Locale, NavLabels> = {
     cart: 'Panier',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
-    catalogChoicesTitle: 'CATALOGUE & SERVICES',
-    catalogCategoriesTitle: 'CATÉGORIES FIVEM RAPIDES',
-    catalogOpenAllCta: 'Voir les 6 446+ ressources →',
+    catalogChoicesTitle: 'SERVICES',
+    catalogCategoriesTitle: 'CATALOGUE',
+    catalogOpenAllCta: 'Archives complètes',
     installAppBtn: '📲 Installer l’application',
     installAppHintIos: 'iOS Safari : Appuyez sur Partager puis « Sur l’écran d’accueil ».',
     catalogChoices: [
@@ -272,7 +235,7 @@ const NAV_COPY: Record<Locale, NavLabels> = {
       { href: '/katalog?category=Ara%C3%A7%20Paketleri', label: 'Packs Véhicules', count: '1 152' },
       { href: '/katalog?category=Modlar%20%26%20Eklentiler', label: 'Mods & Addons', count: '230' },
       { href: '/katalog?category=K%C4%B1yafet%20%26%20EUP', label: 'Vêtements & EUP', count: '192' },
-      { href: '/katalog?view=featured', label: '★ En vedette', count: 'TOP' },
+      { href: '/katalog?view=featured', label: 'En vedette', count: '16' },
     ],
   },
 };
@@ -416,11 +379,8 @@ function SiteNavbar({
   const [mobileAccountOpen, setMobileAccountOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [accountSummary, setAccountSummary] = useState<AccountNavSummary | null>(null);
-  const router = useRouter();
-  const [catalogQuery, setCatalogQuery] = useState('');
   const catalogHoverTimer = useRef<number | null>(null);
   const catalogPinnedRef = useRef(false);
-  const catalogSearchInputRef = useRef<HTMLInputElement | null>(null);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null);
   const [isStandalonePwa, setIsStandalonePwa] = useState(false);
   const [iosInstallHintOpen, setIosInstallHintOpen] = useState(false);
@@ -465,12 +425,6 @@ function SiteNavbar({
     if (typeof window === 'undefined' || !window.matchMedia('(hover: hover)').matches) return;
     if (catalogHoverTimer.current) window.clearTimeout(catalogHoverTimer.current);
     if (catalogPinnedRef.current) return;
-    if (
-      catalogSearchInputRef.current &&
-      document.activeElement === catalogSearchInputRef.current
-    ) {
-      return;
-    }
     catalogHoverTimer.current = window.setTimeout(() => {
       if (!catalogPinnedRef.current) {
         setCatalogMenuOpen(false);
@@ -492,19 +446,6 @@ function SiteNavbar({
     }
     catalogPinnedRef.current = false;
     setCatalogMenuOpen(false);
-  };
-
-  const handleCatalogSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = catalogQuery.trim();
-    const href = q ? `/katalog?q=${encodeURIComponent(q)}` : '/katalog';
-    closeCatalogMenu();
-    setCatalogQuery('');
-    if (mainOrigin) {
-      window.location.href = `${mainOrigin}${href}`;
-    } else {
-      router.push(href);
-    }
   };
 
   const handleInstallAppClick = async () => {
@@ -742,38 +683,7 @@ function SiteNavbar({
     );
   };
 
-  const renderChoiceLink = (choice: CatalogChoice, className: string, onClick?: () => void) => {
-    const body = (
-      <>
-        <span className="st-cat-choice-icon" aria-hidden="true">
-          {renderChoiceIcon(choice.icon)}
-        </span>
-        <div className="st-cat-choice-main">
-          <div className="st-cat-choice-title-row">
-            <strong className="st-cat-choice-title">{choice.title}</strong>
-            <span className="st-cat-choice-badge">{choice.badge}</span>
-          </div>
-          <span className="st-cat-choice-desc">{choice.desc}</span>
-        </div>
-        <span className="st-cat-choice-arrow" aria-hidden="true">
-          →
-        </span>
-      </>
-    );
-
-    if (mainOrigin) {
-      return (
-        <a key={choice.href} href={siteLink(choice.href)} className={className} onClick={onClick}>
-          {body}
-        </a>
-      );
-    }
-    return (
-      <Link key={choice.href} href={choice.href} prefetch={false} className={className} onClick={onClick}>
-        {body}
-      </Link>
-    );
-  };
+  const serviceItems = labels.catalogChoices.filter((c) => c.href !== '/katalog');
 
   const plainNavItems: { href: string; label: string; isStatusRoute?: boolean; isGtaVi?: boolean }[] = [
     { href: '/GTAVI', label: labels.about, isGtaVi: true },
@@ -880,73 +790,58 @@ function SiteNavbar({
               </button>
 
               {catalogMenuOpen && (
-                <div className="st-catalog-dropdown is-mega" role="menu" aria-label={labels.catalog}>
-                  <form className="st-mega-search" onSubmit={handleCatalogSearchSubmit} role="search">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                      <circle cx="11" cy="11" r="7" />
-                      <line x1="21" y1="21" x2="16.6" y2="16.6" />
-                    </svg>
-                    <input
-                      ref={catalogSearchInputRef}
-                      type="search"
-                      value={catalogQuery}
-                      onChange={(e) => setCatalogQuery(e.target.value)}
-                      placeholder={CATALOG_SEARCH_PLACEHOLDER[locale] || CATALOG_SEARCH_PLACEHOLDER.tr}
-                      aria-label={CATALOG_SEARCH_PLACEHOLDER[locale] || CATALOG_SEARCH_PLACEHOLDER.tr}
-                      className="st-mega-search-input"
-                    />
-                    {catalogQuery && (
-                      <button
-                        type="button"
-                        onClick={() => setCatalogQuery('')}
-                        className="st-mega-search-clear"
-                        aria-label="Clear"
-                      >
-                        ✕
-                      </button>
-                    )}
-                    <button type="submit" className="st-mega-search-btn" aria-label={labels.catalog}>
-                      ↵
-                    </button>
-                  </form>
-
-                  <div className="st-mega-body">
-                    <div className="st-mega-col st-mega-col-cats">
-                      <div className="st-mega-col-title">{labels.catalogCategoriesTitle}</div>
-                      <div className="st-mega-cat-list">
-                        {labels.catalogCategories.map((cat) =>
-                          renderLink(
-                            cat.href,
-                            'st-mega-cat-row',
-                            <>
-                              <span className="st-mega-cat-dot" aria-hidden="true" />
-                              <span className="st-mega-cat-label">{cat.label}</span>
-                              <span className="st-catalog-subcat-count">{cat.count}</span>
-                            </>,
-                            closeCatalogMenu,
-                            false,
-                            true
-                          )
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="st-mega-col">
-                      <div className="st-mega-col-title">{labels.catalogChoicesTitle}</div>
-                      <div className="st-mega-svc-list">
-                        {labels.catalogChoices.map((choice) =>
-                          renderChoiceLink(
-                            choice,
-                            `st-cat-choice-card is-compact ${current === choice.href ? 'is-current' : ''}`,
-                            closeCatalogMenu
-                          )
-                        )}
-                      </div>
+                <div className="st-catalog-dropdown is-minimal" role="menu" aria-label={labels.catalog}>
+                  <div className="st-cat-min-section">
+                    <div className="st-cat-min-heading">{labels.catalogCategoriesTitle}</div>
+                    <div className="st-cat-min-list">
+                      {renderLink(
+                        '/katalog',
+                        `st-cat-min-item is-primary ${current === '/katalog' ? 'is-current' : ''}`,
+                        <>
+                          <span className="st-cat-min-label">{labels.catalogOpenAllCta}</span>
+                          <span className="st-cat-min-meta">6.446+</span>
+                        </>,
+                        closeCatalogMenu,
+                        false,
+                        true
+                      )}
+                      {labels.catalogCategories.map((cat) =>
+                        renderLink(
+                          cat.href,
+                          'st-cat-min-item',
+                          <>
+                            <span className="st-cat-min-label">{cat.label}</span>
+                            <span className="st-cat-min-meta">{cat.count}</span>
+                          </>,
+                          closeCatalogMenu,
+                          false,
+                          true
+                        )
+                      )}
                     </div>
                   </div>
 
-                  <div className="st-mega-foot">
-                    {renderLink('/katalog', 'st-mega-foot-cta', labels.catalogOpenAllCta, closeCatalogMenu, false, true)}
+                  <div className="st-cat-min-divider" role="separator" />
+
+                  <div className="st-cat-min-section">
+                    <div className="st-cat-min-heading">{labels.catalogChoicesTitle}</div>
+                    <div className="st-cat-min-list">
+                      {serviceItems.map((svc) =>
+                        renderLink(
+                          svc.href,
+                          `st-cat-min-item ${current === svc.href ? 'is-current' : ''}`,
+                          <>
+                            <span className="st-cat-min-label">{svc.title}</span>
+                            <span className="st-cat-min-arrow" aria-hidden="true">
+                              →
+                            </span>
+                          </>,
+                          closeCatalogMenu,
+                          false,
+                          true
+                        )
+                      )}
+                    </div>
                   </div>
                 </div>
               )}
@@ -1342,27 +1237,45 @@ function SiteNavbar({
               </button>
 
               {mobileCatalogOpen && (
-                <div className="st-mobile-cat-choices">
-                  <div className="st-mobile-quick-cats">
-                    {labels.catalogCategories.map((cat) =>
-                      renderLink(
-                        cat.href,
-                        'st-catalog-subcat-pill is-mobile',
-                        <>
-                          <span>{cat.label}</span>
-                          <span className="st-catalog-subcat-count">{cat.count}</span>
-                        </>,
-                        () => setDrawerOpen(false),
-                        false,
-                        true
-                      )
-                    )}
-                  </div>
-                  {labels.catalogChoices.map((choice) =>
-                    renderChoiceLink(
-                      choice,
-                      `st-mobile-subchoice ${current === choice.href ? 'is-active' : ''}`,
-                      () => setDrawerOpen(false)
+                <div className="st-mobile-cat-minimal">
+                  {renderLink(
+                    '/katalog',
+                    `st-mobile-min-item is-primary ${current === '/katalog' ? 'is-current' : ''}`,
+                    <>
+                      <span>{labels.catalogOpenAllCta}</span>
+                      <span className="st-cat-min-meta">6.446+</span>
+                    </>,
+                    () => setDrawerOpen(false),
+                    false,
+                    true
+                  )}
+                  {labels.catalogCategories.map((cat) =>
+                    renderLink(
+                      cat.href,
+                      'st-mobile-min-item',
+                      <>
+                        <span>{cat.label}</span>
+                        <span className="st-cat-min-meta">{cat.count}</span>
+                      </>,
+                      () => setDrawerOpen(false),
+                      false,
+                      true
+                    )
+                  )}
+                  <div className="st-cat-min-divider" role="separator" />
+                  {serviceItems.map((svc) =>
+                    renderLink(
+                      svc.href,
+                      `st-mobile-min-item ${current === svc.href ? 'is-current' : ''}`,
+                      <>
+                        <span>{svc.title}</span>
+                        <span className="st-cat-min-arrow" aria-hidden="true">
+                          →
+                        </span>
+                      </>,
+                      () => setDrawerOpen(false),
+                      false,
+                      true
                     )
                   )}
                 </div>
